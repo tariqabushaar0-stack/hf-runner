@@ -1,0 +1,111 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "parallel chunks"
+        default: "6"
+        required: true
+      fps:
+        description: "frames per second"
+        default: "30"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      duration: ${{ steps.p.outputs.duration }}
+      version: ${{ steps.p.outputs.version }}
+      chunk: ${{ steps.p.outputs.chunk }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY'
+          import json, math, os, re
+          html = open('project/index.html').read()
+          durs = [float(x) for x in re.findall(r'data-duration="([0-9.]+)"', html)]
+          dur = max(durs) if durs else 60.0
+          ver = '0.10.2'
+          try:
+              pkg = open('project/package.json').read()
+              m = re.search(r'hyperframes@([0-9.]+)', pkg)
+              if m:
+                  ver = m.group(1)
+          except FileNotFoundError:
+              pass
+          want = int('${{ inputs.chunks }}')
+          n = max(1, min(want, int(dur // 15)))
+          chunk = math.ceil(dur / n * 100) / 100
+          matrix = json.dumps({"i": list(range(n))})
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"duration={dur}\nversion={ver}\nchunk={chunk}\nmatrix={matrix}\n")
+          print(f"duration={dur} hf_version={ver} chunks={n} chunk_len={chunk}")
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - id: r
+        run: |
+          python3 - <<'PY'
+          import os
+          dur = float('${{ needs.plan.outputs.duration }}')
+          chunk = float('${{ needs.plan.outputs.chunk }}')
+          i = int('${{ matrix.i }}')
+          s = round(i * chunk, 2)
+          e = round(min(s + chunk, dur), 2)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"start={s}\nend={e}\n")
+          print(f"chunk {i}: {s} -> {e}")
+          PY
+      - name: render chunk
+        working-directory: project
+        run: |
+          mkdir -p ../out
+          npx --yes hyperframes@${{ needs.plan.outputs.version }} render --start ${{ steps.r.outputs.start }} --end ${{ steps.r.outputs.end }} --fps ${{ inputs.fps }} -o ../out/chunk-${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.i }}
+          path: out/chunk-${{ matrix.i }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: concat
+        run: |
+          ls -la chunks
+          python3 - <<'PY'
+          import glob, os
+          files = sorted(glob.glob('chunks/chunk-*.mp4'), key=lambda p: int(p.split('-')[-1].split('.')[0]))
+          assert files, "no chunks found"
+          with open('list.txt', 'w') as f:
+              for p in files:
+                  f.write(f"file '{os.path.abspath(p)}'\n")
+          print(files)
+          PY
+          ffmpeg -y -f concat -safe 0 -i list.txt -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart final.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: final.mp4
+          retention-days: 3
