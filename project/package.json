@@ -1,11 +1,1 @@
-{
-  "name": "mutah-hf",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "npx --yes hyperframes@0.9.106 preview",
-    "check": "npx --yes hyperframes@0.9.106 check",
-    "render": "npx --yes hyperframes@0.9.106 render",
-    "publish": "npx --yes hyperframes@0.9.106 publish"
-  }
-}
+{"name":"chernobyl-ar","private":true,"scripts":{"check":"npx --yes hyperframes@0.9.106 check","dev":"npx --yes hyperframes@0.9.106 preview","publish":"npx --yes hyperframes@0.9.106 publish","render":"npx --yes hyperframes@0.9.106 render"},"type":"module"}
