@@ -69,12 +69,11 @@ for i, s, e in scenes:
     if i == 3:
         extra = '<svg id="route" viewBox="0 0 1080 1920"><path id="rpath" d="M ' + ' L '.join(f'{x} {y}' for x, y in route['route']) + '" fill="none" stroke="#9a2a1e" stroke-width="12" stroke-dasharray="26 18" stroke-linecap="round"/><circle id="dot" r="20" fill="#9a2a1e" stroke="#fff" stroke-width="5" cx="%d" cy="%d"/></svg>' % tuple(route['route'][0])
     if i == 5: extra = '<div class="chip" id="chip5" style="top:260px">بدون أي حماية من الإشعاع</div>'
-    if i == 9: extra = '<div class="chip" id="chipA" style="top:240px;left:60px;transform:none">الرواية السوفيتية: خطأ المشغّلين</div><div class="chip" id="chipB" style="top:420px;left:60px;transform:none">التقارير الدولية: عيب بالتصميم</div>'
+    if i == 9: extra = '<div class="chip" id="chipA" style="top:290px">الرواية السوفيتية: خطأ المشغّلين</div><div class="chip" id="chipB" style="top:290px">التقارير الدولية: عيب بالتصميم</div>'
     shade = '' if i == 3 else '<div class="shade"></div>'
     H.append(f'<div class="scene clip" id="sc{i}" data-start="{s-0.35 if i>1 else 0:.2f}" data-duration="{e-(s-0.35 if i>1 else 0)+0.35:.2f}" data-track-index="{i}"><img class="bg" id="bg{i}" src="assets/img/s{i}.jpg" />{extra}<div class="vig"></div>{shade}</div>')
 for k, (st, d, c, si) in enumerate(subs):
-    pos = ' style="top:110px;bottom:auto"' if si == 3 else ''
-    H.append(f'<div class="sub clip" id="sb{k}"{pos} data-start="{st:.2f}" data-duration="{d:.2f}" data-track-index="20">{c}</div>')
+    H.append(f'<div class="sub clip" id="sb{k}" data-start="{st:.2f}" data-duration="{d:.2f}" data-track-index="20">{c}</div>')
 H.append(f'<audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="{round(TOTAL-TAIL,2)}" data-track-index="30" data-volume="1"></audio>')
 H.append(f'<audio id="mus" src="assets/audio/music.mp3" data-start="0" data-duration="{TOTAL}" data-track-index="31" data-volume="0.16" data-fade-in="1.5" data-fade-out="3"></audio>')
 H.append('</div>\n<script>\nwindow.__timelines=window.__timelines||{};\nconst tl=gsap.timeline({paused:true});')
@@ -92,7 +91,7 @@ H.append(f'tl.fromTo("#rpath",{{strokeDashoffset:0,opacity:0}},{{opacity:1,durat
 H.append('const rp=document.getElementById("rpath");const rl=rp.getTotalLength();const dot=document.getElementById("dot");const prog={p:0};')
 H.append(f'rp.style.strokeDasharray="26 18";tl.fromTo(prog,{{p:0}},{{p:1,duration:{dur[3]*0.8:.2f},ease:"none",onUpdate:function(){{const pt=rp.getPointAtLength(prog.p*rl);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);}}}},{s3+0.5:.2f});')
 H.append(f'tl.fromTo("#chip5",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.5}},{starts[5]+dur[5]*0.6:.2f});')
-H.append(f'tl.fromTo("#chipA",{{opacity:0}},{{opacity:1,duration:0.5}},{starts[9]+dur[9]*0.25:.2f});tl.fromTo("#chipB",{{opacity:0}},{{opacity:1,duration:0.5}},{starts[9]+dur[9]*0.55:.2f});')
+H.append(f'tl.fromTo("#chipA",{{opacity:0,y:-16}},{{opacity:1,y:0,duration:0.5}},{starts[9]+dur[9]*0.22:.2f});tl.to("#chipA",{{opacity:0,duration:0.4}},{starts[9]+dur[9]*0.5:.2f});tl.fromTo("#chipB",{{opacity:0,y:-16}},{{opacity:1,y:0,duration:0.5}},{starts[9]+dur[9]*0.56:.2f});')
 H.append('window.__timelines["main"]=tl;tl.seek(0);\n</script>\n</body></html>')
 open(f'{ROOT}/index.html', 'w').write('\n'.join(H))
 json.dump({'starts': starts, 'durations': dur, 'total': TOTAL, 'estimated': est}, open(f'{ROOT}/src/timing.json', 'w'), indent=1)

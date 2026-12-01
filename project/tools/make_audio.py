@@ -5,7 +5,7 @@ Mirrors the reference project's tools/make_audio.py (tempo 1.07, lead 0.6, gap 0
 import subprocess, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = f'{ROOT}/assets/audio'
-GAP = 0.5; LEAD = 0.6; TAIL = 2.0; TEMPO = 1.12
+GAP = 0.5; LEAD = 0.6; TAIL = 2.0; TEMPO = 1.0
 def run(*a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).decode())
 ds = {}
