@@ -1,12 +1,11 @@
 {
-  "name": "pharos-ar",
+  "name": "mutah-hf",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 tools/art.py && python3 tools/build.py",
-    "check": "npm exec --yes --package=hyperframes@0.9.106 -- hyperframes check",
-    "lint": "npm exec --yes --package=hyperframes@0.9.106 -- hyperframes lint",
-    "dev": "npm exec --yes --package=hyperframes@0.9.106 -- hyperframes preview",
-    "render": "npm exec --yes --package=hyperframes@0.9.106 -- hyperframes render --fps 30 -o renders/pharos.mp4"
+    "dev": "npx --yes hyperframes@0.9.106 preview",
+    "check": "npx --yes hyperframes@0.9.106 check",
+    "render": "npx --yes hyperframes@0.9.106 render",
+    "publish": "npx --yes hyperframes@0.9.106 publish"
   }
 }
