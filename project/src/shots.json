@@ -1,0 +1,326 @@
+[
+  {
+    "start": 0,
+    "end": 5.6,
+    "image": 1,
+    "chapter": 1,
+    "framing": "wide",
+    "kind": "title",
+    "title": "معركة مؤتة"
+  },
+  {
+    "start": 5.6,
+    "end": 11.1,
+    "image": 1,
+    "chapter": 1,
+    "framing": "detail",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 11.1,
+    "end": 16.35,
+    "image": 5,
+    "chapter": 1,
+    "framing": "wide",
+    "kind": "label",
+    "title": "مواجهة مع البيزنطيين"
+  },
+  {
+    "start": 16.35,
+    "end": 22.8,
+    "image": 2,
+    "chapter": 2,
+    "framing": "wide",
+    "kind": "label",
+    "title": "قبل المعركة"
+  },
+  {
+    "start": 22.8,
+    "end": 30.0,
+    "image": 2,
+    "chapter": 2,
+    "framing": "detail",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 30.0,
+    "end": 36.7,
+    "image": 2,
+    "chapter": 2,
+    "framing": "side",
+    "kind": "label",
+    "title": "الحارث بن عمير"
+  },
+  {
+    "start": 36.7,
+    "end": 42.0,
+    "image": 3,
+    "chapter": 3,
+    "framing": "map",
+    "kind": "map",
+    "title": "من المدينة إلى مؤتة"
+  },
+  {
+    "start": 42.0,
+    "end": 46.8,
+    "image": 6,
+    "chapter": 3,
+    "framing": "wide",
+    "kind": "commander",
+    "title": "زيد بن حارثة"
+  },
+  {
+    "start": 46.8,
+    "end": 50.0,
+    "image": 6,
+    "chapter": 3,
+    "framing": "detail",
+    "kind": "commander",
+    "title": "جعفر بن أبي طالب"
+  },
+  {
+    "start": 50.0,
+    "end": 54.2,
+    "image": 6,
+    "chapter": 3,
+    "framing": "side",
+    "kind": "commander",
+    "title": "عبد الله بن رواحة"
+  },
+  {
+    "start": 54.2,
+    "end": 59.7,
+    "image": 4,
+    "chapter": 4,
+    "framing": "wide",
+    "kind": "label",
+    "title": "معان"
+  },
+  {
+    "start": 59.7,
+    "end": 64.8,
+    "image": 4,
+    "chapter": 4,
+    "framing": "detail",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 64.8,
+    "end": 70.2,
+    "image": 4,
+    "chapter": 4,
+    "framing": "side",
+    "kind": "label",
+    "title": "قرار مواصلة المسير"
+  },
+  {
+    "start": 70.2,
+    "end": 73.15,
+    "image": 1,
+    "chapter": 4,
+    "framing": "wide",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 73.15,
+    "end": 78.6,
+    "image": 5,
+    "chapter": 5,
+    "framing": "wide",
+    "kind": "label",
+    "title": "مشارف"
+  },
+  {
+    "start": 78.6,
+    "end": 82.4,
+    "image": 5,
+    "chapter": 5,
+    "framing": "detail",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 82.4,
+    "end": 88.0,
+    "image": 1,
+    "chapter": 5,
+    "framing": "side",
+    "kind": "label",
+    "title": "وادي مؤتة"
+  },
+  {
+    "start": 88.0,
+    "end": 93.85,
+    "image": 5,
+    "chapter": 5,
+    "framing": "wide",
+    "kind": "number",
+    "title": "العدد الدقيق غير معروف"
+  },
+  {
+    "start": 93.85,
+    "end": 96.85,
+    "image": 6,
+    "chapter": 6,
+    "framing": "wide",
+    "kind": "commander",
+    "title": "زيد بن حارثة"
+  },
+  {
+    "start": 96.85,
+    "end": 99.6,
+    "image": 6,
+    "chapter": 6,
+    "framing": "detail",
+    "kind": "commander",
+    "title": "جعفر بن أبي طالب"
+  },
+  {
+    "start": 99.6,
+    "end": 103.1,
+    "image": 7,
+    "chapter": 6,
+    "framing": "wide",
+    "kind": "commander",
+    "title": "عبد الله بن رواحة"
+  },
+  {
+    "start": 103.1,
+    "end": 108.0,
+    "image": 7,
+    "chapter": 6,
+    "framing": "detail",
+    "kind": "label",
+    "title": "صحيح البخاري · ٤٢٦٢"
+  },
+  {
+    "start": 108.0,
+    "end": 113.8,
+    "image": 7,
+    "chapter": 7,
+    "framing": "wide",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 113.8,
+    "end": 118.3,
+    "image": 7,
+    "chapter": 7,
+    "framing": "detail",
+    "kind": "label",
+    "title": "عشرات الجراح"
+  },
+  {
+    "start": 118.3,
+    "end": 123.0,
+    "image": 7,
+    "chapter": 7,
+    "framing": "side",
+    "kind": "label",
+    "title": "رواية عبد الله بن عمر"
+  },
+  {
+    "start": 123.0,
+    "end": 129.0,
+    "image": 8,
+    "chapter": 8,
+    "framing": "wide",
+    "kind": "label",
+    "title": "خالد بن الوليد"
+  },
+  {
+    "start": 129.0,
+    "end": 133.55,
+    "image": 8,
+    "chapter": 8,
+    "framing": "detail",
+    "kind": "label",
+    "title": "ثابت بن أقرم"
+  },
+  {
+    "start": 133.55,
+    "end": 139.4,
+    "image": 8,
+    "chapter": 8,
+    "framing": "side",
+    "kind": "swords",
+    "title": "تسعة سيوف"
+  },
+  {
+    "start": 139.4,
+    "end": 144.3,
+    "image": 3,
+    "chapter": 8,
+    "framing": "map",
+    "kind": "return",
+    "title": "العودة إلى المدينة"
+  },
+  {
+    "start": 144.3,
+    "end": 150.0,
+    "image": 9,
+    "chapter": 9,
+    "framing": "wide",
+    "kind": "compare",
+    "title": "اختلاف الروايات"
+  },
+  {
+    "start": 150.0,
+    "end": 154.5,
+    "image": 9,
+    "chapter": 9,
+    "framing": "detail",
+    "kind": "compare",
+    "title": "اختلاف الروايات"
+  },
+  {
+    "start": 154.5,
+    "end": 160.0,
+    "image": 9,
+    "chapter": 9,
+    "framing": "side",
+    "kind": "count",
+    "title": "١٢ شهيدًا بحسب المصادر الإسلامية"
+  },
+  {
+    "start": 160.0,
+    "end": 164.25,
+    "image": 9,
+    "chapter": 9,
+    "framing": "wide",
+    "kind": "label",
+    "title": "العدد محل خلاف"
+  },
+  {
+    "start": 164.25,
+    "end": 170.6,
+    "image": 10,
+    "chapter": 10,
+    "framing": "wide",
+    "kind": "",
+    "title": ""
+  },
+  {
+    "start": 170.6,
+    "end": 174.0,
+    "image": 8,
+    "chapter": 10,
+    "framing": "wide",
+    "kind": "label",
+    "title": "سيف من سيوف الله"
+  },
+  {
+    "start": 174.0,
+    "end": 180.06,
+    "image": 10,
+    "chapter": 10,
+    "framing": "detail",
+    "kind": "end",
+    "title": "مؤتة · الأردن"
+  }
+]

@@ -1,140 +1,78 @@
 #!/usr/bin/env python3
-"""Builds index.html from src/subtitles.json + src/durations.json. Adapted from the reference
-project's tools/build.py: same layout, subtitle chunking, camera grammar and timing model;
-Chernobyl title and chips. Run: python3 tools/build.py (after tools/make_audio.py)."""
-import json, os, re
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sub = json.load(open(f'{ROOT}/src/subtitles.json'))
-mp = json.load(open(f'{ROOT}/src/map_paths.json'))
-def smooth_path(pts):
-    """Catmull-Rom -> cubic bezier path string through pts."""
-    d = f'M {pts[0][0]} {pts[0][1]}'
-    for i in range(len(pts) - 1):
-        p0 = pts[max(i - 1, 0)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(i + 2, len(pts) - 1)]
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        d += f' C {c1[0]:.0f} {c1[1]:.0f}, {c2[0]:.0f} {c2[1]:.0f}, {p2[0]} {p2[1]}'
-    return d
-_pt = mp['points']
-def marker(p, core, r1, r2):
-    return f'<circle cx="{p[0]}" cy="{p[1]}" r="{r1}" fill="#fffdf2"/><circle cx="{p[0]}" cy="{p[1]}" r="{r2}" fill="{core}"/>'
-def lab(x, y, text, size=42, fill='#341b10', anchor='middle'):
-    return f'<text class="mlab" x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{text}</text>'
-mapsvg = (
- '<svg class="bg" id="bg3" viewBox="0 0 1080 1920" preserveAspectRatio="none">'
- '<rect x="0" y="0" width="1080" height="1920" fill="#ead9ac"/>'
- f'<path d="{mp["countries"]["belarus"]}" fill="#efe3ba" stroke="#8a6a44" stroke-width="2.5" stroke-linejoin="round"/>'
- f'<path d="{mp["countries"]["russia"]}" fill="#ead9ae" stroke="#8a6a44" stroke-width="2.5" stroke-linejoin="round"/>'
- f'<path d="{mp["countries"]["ukraine"]}" fill="#e6d49c" stroke="#8a6a44" stroke-width="2.5" stroke-linejoin="round"/>'
- f'<path d="{mp["lakes"]["kiev_reservoir"]}" fill="#6f9fbc"/>'
- f'<path d="{mp["rivers"]["dnipro"]}" fill="none" stroke="#6f9fbc" stroke-width="12" stroke-linecap="round" opacity="0.9"/>'
- f'<path d="{mp["rivers"]["desna"]}" fill="none" stroke="#6f9fbc" stroke-width="6" stroke-linecap="round" opacity="0.8"/>'
- f'<path d="{mp["rivers"]["pripyat"]}" fill="none" stroke="#6f9fbc" stroke-width="7" stroke-linecap="round" opacity="0.9"/>'
- f'<circle cx="{_pt["plant"][0]}" cy="{_pt["plant"][1]}" r="{_pt["zone_r"]}" fill="rgba(178,52,34,0.12)"/>'
- f'<circle cx="{_pt["plant"][0]}" cy="{_pt["plant"][1]}" r="{_pt["zone_r"]}" fill="none" stroke="#a02c1c" stroke-width="5" stroke-dasharray="14 10"/>'
- f'<path id="rpath" d="{smooth_path(_pt["route"])}" fill="none" stroke="#9a2a1e" stroke-width="9" stroke-linecap="round"/>'
- f'<circle id="dot" r="17" fill="#9a2a1e" stroke="#fff" stroke-width="5" cx="{_pt["route"][0][0]}" cy="{_pt["route"][0][1]}"/>'
- + marker(_pt['pripyat'], '#3e2216', 14, 8.5)
- + marker(_pt['kyiv'], '#3e2216', 15, 10)
- + marker(_pt['plant'], '#a8261a', 17, 11)
- + lab(655, 908, 'محطة تشرنوبل', 46)
- + lab(392, 836, 'بريبيات', 40)
- + lab(_pt['kyiv'][0], _pt['kyiv'][1] + 62, 'كييف', 44)
- + lab(499, 756, 'المنطقة المحظورة', 37, '#a02c1c')
- + lab(300, 290, 'بيلاروس', 44, '#6b5636')
- + lab(830, 1520, 'أوكرانيا', 44, '#6b5636')
- + lab(185, 940, 'نهر بريبيات', 32, '#2f5a72')
- + lab(712, 1058, 'نهر دنيبر', 33, '#2f5a72')
- + '<rect x="30" y="30" width="1020" height="1860" fill="none" stroke="#6e4628" stroke-width="8"/>'
- '<rect x="48" y="48" width="984" height="1824" fill="none" stroke="#6e4628" stroke-width="2"/>'
- '</svg>')
-dp = f'{ROOT}/src/durations.json'
-if os.path.exists(dp): dur = {int(k): v for k, v in json.load(open(dp)).items()}; est = False
-else: dur = {int(k): len(v.split()) / 2.3 for k, v in sub.items()}; est = True
-GAP = 0.5; LEAD = 0.6; TAIL = 2.0
-starts = {}; t = LEAD
-for i in range(1, 11):
-    starts[i] = t; t += dur[i] + GAP
-TOTAL = round(t - GAP + TAIL, 2)
-def chunks(text):
-    parts = [p.strip() for p in re.split(r'(?<=[.:؟!])\s+', text) if p.strip()]
-    out = []
-    for p in parts:
-        if len(p) > 75:
-            s = [x.strip() for x in re.split(r'(?<=،)\s+', p) if x.strip()]
-            cur = ''
-            for x in s:
-                if cur and len(cur) + len(x) > 75: out.append(cur); cur = x
-                else: cur = (cur + ' ' + x).strip()
-            if cur: out.append(cur)
-        else: out.append(p)
-    return out
-scenes = []; subs = []
-for i in range(1, 11):
-    s = starts[i]; d = dur[i]
-    end = (starts[i + 1] if i < 10 else TOTAL)
-    scenes.append((i, s, end))
-    cs = chunks(sub[str(i)]); tot = sum(len(c) for c in cs); cur = s
-    for c in cs:
-        cd = d * len(c) / tot
-        subs.append((cur, cd, c, i)); cur += cd
-H = []
-H.append(f'''<!doctype html>
-<html lang="ar" dir="rtl" data-resolution="portrait">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1080, height=1920" />
-<script src="assets/gsap.min.js"></script>
-<style>
-@font-face{{font-family:"KufiB";src:url("assets/fonts/NotoKufiArabic-Bold.ttf");font-weight:700}}
-@font-face{{font-family:"KufiBlack";src:url("assets/fonts/NotoKufiArabic-Black.ttf");font-weight:900}}
-*{{margin:0;padding:0;box-sizing:border-box}}
-html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
-#root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"KufiB",sans-serif}}
-.scene{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}}
-.scene img.bg{{position:absolute;left:-60px;top:-100px;width:1200px;height:2120px;object-fit:cover;transform-origin:50% 50%}}
-.vig{{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}}
-.shade{{position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0))}}
-.sub{{position:absolute;left:60px;right:60px;bottom:150px;text-align:center;color:#fff;font-size:58px;line-height:1.55;font-weight:700;direction:rtl;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9);opacity:0}}
-.title{{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff3d6;font-family:"KufiBlack";font-size:122px;font-weight:900;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.85);opacity:0}}
-.title2{{position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff;font-size:56px;text-shadow:0 4px 20px rgba(0,0,0,.9);opacity:0}}
-.chip{{position:absolute;left:50%;transform:translateX(-50%);background:rgba(20,10,5,.78);color:#ffe9b8;border:3px solid #d9a441;border-radius:30px;padding:16px 40px;font-size:50px;white-space:nowrap;opacity:0}}
-#route{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
-.mlab{{font-family:"KufiB",sans-serif;paint-order:stroke;stroke:#ead9ac;stroke-width:7px;stroke-linejoin:round}}
-</style>
-</head>
-<body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
-''')
-for i, s, e in scenes:
-    extra = ''
-    if i == 1: extra = '<div class="title" id="t1">كارثة تشرنوبل</div><div class="title2" id="t1b">٢٦ أبريل ١٩٨٦</div>'
-    shade = '' if i == 3 else '<div class="shade"></div>'
-    if i == 3:
-        H.append(f'<div class="scene clip" id="sc{i}" data-start="{s-0.35:.2f}" data-duration="{e-(s-0.35)+0.35:.2f}" data-track-index="{i}">{mapsvg}<div class="vig"></div></div>')
-    else:
-        H.append(f'<div class="scene clip" id="sc{i}" data-start="{s-0.35 if i>1 else 0:.2f}" data-duration="{e-(s-0.35 if i>1 else 0)+0.35:.2f}" data-track-index="{i}"><img class="bg" id="bg{i}" src="assets/img/s{i}.jpg" />{extra}<div class="vig"></div>{shade}</div>')
-for k, (st, d, c, si) in enumerate(subs):
-    H.append(f'<div class="sub clip" id="sb{k}" data-start="{st:.2f}" data-duration="{d:.2f}" data-track-index="20">{c}</div>')
-H.append(f'<audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="{round(TOTAL-TAIL,2)}" data-track-index="30" data-volume="1"></audio>')
-H.append(f'<audio id="mus" src="assets/audio/music.mp3" data-start="0" data-duration="{TOTAL}" data-track-index="31" data-volume="0.16" data-fade-in="1.5" data-fade-out="3"></audio>')
-H.append('</div>\n<script>\nwindow.__timelines=window.__timelines||{};\nconst tl=gsap.timeline({paused:true});')
-for i, s, e in scenes:
-    s0 = (s - 0.35 if i > 1 else 0); L = e - s0 + 0.35
-    pan = [(-30, -20), (30, -30), (-20, 30), (25, 20)][i % 4]
-    H.append(f'tl.fromTo("#sc{i}",{{opacity:{0 if i>1 else 1}}},{{opacity:1,duration:0.35,ease:"power1.inOut"}},{s0:.2f});')
-    H.append(f'tl.fromTo("#bg{i}",{{scale:1.0,x:0,y:0}},{{scale:1.1,x:{pan[0]},y:{pan[1]},duration:{L:.2f},ease:"none"}},{s0:.2f});')
-for k, (st, d, c, si) in enumerate(subs):
-    H.append(f'tl.to("#sb{k}",{{opacity:1,duration:0.2}},{st:.2f});tl.to("#sb{k}",{{opacity:0,duration:0.15}},{st+d-0.15:.2f});')
-s1 = starts[1]
-H.append(f'tl.fromTo("#t1",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.9,ease:"power2.out"}},0.3);tl.fromTo("#t1b",{{opacity:0}},{{opacity:1,duration:0.8}},0.9);tl.to("#t1",{{opacity:0,duration:0.8}},{s1+dur[1]-0.2:.2f});tl.to("#t1b",{{opacity:0,duration:0.8}},{s1+dur[1]-0.2:.2f});')
-s3 = starts[3]
-H.append(f'tl.fromTo("#rpath",{{strokeDashoffset:0,opacity:0}},{{opacity:1,duration:0.4}},{s3+0.5:.2f});')
-H.append('const rp=document.getElementById("rpath");const rl=rp.getTotalLength();const dot=document.getElementById("dot");const prog={p:0};')
-H.append(f'rp.style.strokeDasharray="26 18";tl.fromTo(prog,{{p:0}},{{p:1,duration:{dur[3]*0.8:.2f},ease:"none",onUpdate:function(){{const pt=rp.getPointAtLength(prog.p*rl);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);}}}},{s3+0.5:.2f});')
-H.append(f'tl.fromTo("#chip5",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.5}},{starts[5]+dur[5]*0.6:.2f});')
-H.append(f'tl.fromTo("#chipA",{{opacity:0,y:-16}},{{opacity:1,y:0,duration:0.5}},{starts[9]+dur[9]*0.22:.2f});tl.to("#chipA",{{opacity:0,duration:0.4}},{starts[9]+dur[9]*0.5:.2f});tl.fromTo("#chipB",{{opacity:0,y:-16}},{{opacity:1,y:0,duration:0.5}},{starts[9]+dur[9]*0.56:.2f});')
-H.append('window.__timelines["main"]=tl;tl.seek(0);\n</script>\n</body></html>')
-open(f'{ROOT}/index.html', 'w').write('\n'.join(H))
-json.dump({'starts': starts, 'durations': dur, 'total': TOTAL, 'estimated': est}, open(f'{ROOT}/src/timing.json', 'w'), indent=1)
-print('total', TOTAL, 'estimated' if est else 'measured')
+"""Rebuild the deterministic HyperFrames composition from the supplied narration and artwork."""
+import json, html, re, subprocess, pathlib
+R=pathlib.Path(__file__).resolve().parent.parent
+TOTAL=180.06
+original=json.loads((R/'src/captions_original.json').read_text())
+# Refine original phrase estimates against actual acoustic gaps, conservatively.
+log=subprocess.run(['ffmpeg','-hide_banner','-i',str(R/'assets/audio/vo.mp3'),'-af','silencedetect=n=-34dB:d=0.20','-f','null','-'],capture_output=True,text=True,check=True).stderr
+pauses=[]; left=None
+for line in log.splitlines():
+ m=re.search(r'silence_start: ([\d.]+)',line)
+ if m:left=float(m[1])
+ m=re.search(r'silence_end: ([\d.]+)',line)
+ if m and left is not None: pauses.append((left,float(m[1])));left=None
+caps=[]
+for i,c in enumerate(original):
+ if i==10:continue
+ c=dict(c)
+ if i==11:c['start']=original[10]['start'];c['text']='وقال: '+c['text']
+ if i==31:continue
+ if i==30:c['end']=original[31]['end'];c['text']+=' '+original[31]['text']
+ caps.append(c)
+for i,c in enumerate(caps):
+ if i and abs(c['start']-caps[i-1]['end'])<.06:
+  t=c['start']; nearby=[((a+b)/2,a,b) for a,b in pauses if abs((a+b)/2-t)<.65]
+  if nearby:
+   m,a,b=min(nearby,key=lambda x:abs(x[0]-t)-.12*(x[2]-x[1]))
+   if m-caps[i-1]['start']>1.15 and c['end']-m>1.15: caps[i-1]['end']=c['start']=round(m,3)
+(R/'src/captions.json').write_text(json.dumps(caps,ensure_ascii=False,indent=2))
+# Start, image, chapter, framing (wide/detail/side), graphic and title (no extra historical assertions).
+plan=[
+(0,1,1,'wide','title','معركة مؤتة'),(5.6,1,1,'detail','',''),(11.1,5,1,'wide','label','مواجهة مع البيزنطيين'),
+(16.35,2,2,'wide','label','قبل المعركة'),(22.8,2,2,'detail','',''),(30.0,2,2,'side','label','الحارث بن عمير'),
+(36.7,3,3,'map','map','من المدينة إلى مؤتة'),(42.0,6,3,'wide','commander','زيد بن حارثة'),(46.8,6,3,'detail','commander','جعفر بن أبي طالب'),(50.0,6,3,'side','commander','عبد الله بن رواحة'),
+(54.2,4,4,'wide','label','معان'),(59.7,4,4,'detail','',''),(64.8,4,4,'side','label','قرار مواصلة المسير'),(70.2,1,4,'wide','',''),
+(73.15,5,5,'wide','label','مشارف'),(78.6,5,5,'detail','',''),(82.4,1,5,'side','label','وادي مؤتة'),(88.0,5,5,'wide','number','العدد الدقيق غير معروف'),
+(93.85,6,6,'wide','commander','زيد بن حارثة'),(96.85,6,6,'detail','commander','جعفر بن أبي طالب'),(99.6,7,6,'wide','commander','عبد الله بن رواحة'),(103.1,7,6,'detail','label','صحيح البخاري · ٤٢٦٢'),
+(108.0,7,7,'wide','',''),(113.8,7,7,'detail','label','عشرات الجراح'),(118.3,7,7,'side','label','رواية عبد الله بن عمر'),
+(123.0,8,8,'wide','label','خالد بن الوليد'),(129.0,8,8,'detail','label','ثابت بن أقرم'),(133.55,8,8,'side','swords','تسعة سيوف'),(139.4,3,8,'map','return','العودة إلى المدينة'),
+(144.3,9,9,'wide','compare','اختلاف الروايات'),(150.0,9,9,'detail','compare','اختلاف الروايات'),(154.5,9,9,'side','count','١٢ شهيدًا بحسب المصادر الإسلامية'),(160.0,9,9,'wide','label','العدد محل خلاف'),
+(164.25,10,10,'wide','',''),(170.6,8,10,'wide','label','سيف من سيوف الله'),(174.0,10,10,'detail','end','مؤتة · الأردن')]
+chapters=['مقدمة','خلفية الأحداث','المسير إلى الشام','عند معان','المواجهة','القادة الثلاثة','بعد القتال','خالد بن الوليد','الروايات التاريخية','أثر مؤتة']
+shots=[]
+for j,(st,im,ch,fr,kind,title) in enumerate(plan):
+ end=plan[j+1][0] if j+1<len(plan) else TOTAL
+ shots.append(dict(start=st,end=end,image=im,chapter=ch,framing=fr,kind=kind,title=title))
+(R/'src/shots.json').write_text(json.dumps(shots,ensure_ascii=False,indent=2))
+route=json.loads((R/'src/route.json').read_text())
+path='M '+' L '.join(f'{x} {y}' for x,y in route['route'])
+E=html.escape
+css=(R/'src/style.css').read_text(); js=(R/'src/motion.js').read_text()
+def graphic(i,s):
+ k=s['kind']; t=E(s['title']);
+ if k=='title':return '<div class="intro graphic"><div class="kicker">من صفحات التاريخ</div><div class="hero">معركة مؤتة</div><div class="rule"></div><div class="date">٨ هـ &nbsp; | &nbsp; ٦٢٩ م</div></div>'
+ if k in ('map','return'):
+  rev='1' if k=='return' else '0'
+  return f'<div class="map graphic"><h2>{t}</h2><div class="mapframe"><img src="assets/img/s3.jpg"/><svg viewBox="0 0 1080 1920"><path class="routebase" d="{path}"/><path class="routeactive" d="{path}"/><circle class="routepoint" data-reverse="{rev}" r="17" cx="853" cy="1639"/></svg></div><small>مسار توضيحي تقريبي — لا يمثل طريقًا تاريخيًا موثقًا</small></div>'
+ if k=='commander':return f'<div class="graphic info commander"><span class="eyebrow">القادة الثلاثة</span><div class="flag"><svg viewBox="0 0 100 80"><path d="M20 75V5" fill="none" stroke="#d6b27a" stroke-width="3"/><path class="flagcloth" d="M22 7Q56 1 90 12L84 48Q53 38 22 46Z" fill="#1b2021" stroke="#b99a66" stroke-width="1.5"/></svg></div><h2>{t}</h2></div>'
+ if k=='swords':return f'<div class="graphic info"><span class="eyebrow">رواية خالد · البخاري ٤٢٦٥</span><div class="swordrow">'+''.join('<svg viewBox="0 0 44 100"><path d="M20 6L26 17L23 55L18 51L20 33Z M18 63L23 57L25 76L20 81Z" fill="#e2c28f"/><path d="M9 75H33M21 75V94" stroke="#e2c28f" stroke-width="4"/></svg>' for _ in range(9))+'</div><h2>'+t+'</h2></div>'
+ if k=='compare':return '<div class="graphic comparison"><span class="eyebrow">اختلاف الروايات</span><div class="comparebox"><div><b>رواية البخاري</b><small>فتح الله على خالد</small></div><div><b>رواية بيزنطية</b><small>هزيمة المسلمين</small></div></div></div>'
+ if k=='count':return '<div class="graphic info"><span class="eyebrow">بحسب المصادر الإسلامية</span><div class="big">١٢</div><h2>شهيدًا</h2><div class="mini">٤ من المهاجرين &nbsp; · &nbsp; ٨ من الأنصار</div></div>'
+ if k=='number':return '<div class="graphic info"><span class="eyebrow">الجيش البيزنطي</span><div class="big">؟</div><h2>العدد الدقيق غير معروف</h2></div>'
+ if k=='end':return '<div class="graphic closing"><div class="kicker">ذاكرة المكان</div><h2>مؤتة</h2><div class="rule"></div><div class="date">الأردن</div></div>'
+ if k=='label':return f'<div class="graphic placard"><span></span>{t}</div>'
+ return ''
+parts=[f'<!doctype html><html lang="ar" dir="rtl" data-resolution="portrait"><head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920"><script src="assets/gsap.min.js"></script><style>{css}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">']
+for i,s in enumerate(shots):
+ st=s['start']; end=s['end']; fade=.34 if i<len(shots)-1 else 0
+ parts.append(f'<div class="scene clip {s["framing"]}" id="shot{i}" style="z-index:{i+1}" data-start="{st:.3f}" data-duration="{end-st+fade:.3f}" data-track-index="{1+i%2}" data-frame="{s["framing"]}" data-image="{s["image"]}">')
+ parts.append(f'<div class="camera"><img class="bg" src="assets/img/s{s["image"]}.jpg" alt=""/></div><div class="grade"></div><div class="vignette"></div><div class="haze"></div><div class="dust"></div>')
+ if s['kind'] in ('map','return'):parts.append('<div class="mapback"></div>')
+ parts.append(graphic(i,s));parts.append(f'<div class="chapter"><span class="chapter-num">{s["chapter"]:02d}</span><span>{chapters[s["chapter"]-1]}</span></div></div>')
+for i,c in enumerate(caps):
+ parts.append(f'<div id="cap{i}" class="sub clip" data-start="{c["start"]:.3f}" data-duration="{c["end"]-c["start"]:.3f}" data-track-index="20"><span>{E(c["text"])}</span></div>')
+parts.append(f'<div class="progress clip" data-start="0" data-duration="{TOTAL}" data-track-index="21"><div id="progressfill"></div></div>')
+parts.append(f'<audio id="mix" src="assets/audio/mix.mp3" data-start="0" data-duration="{TOTAL}" data-track-index="30" data-volume="1"></audio></div><script>{js}</script></body></html>')
+(R/'index.html').write_text('\n'.join(parts))
+print(f'{len(shots)} shots, {len(caps)} captions, {TOTAL}s')
