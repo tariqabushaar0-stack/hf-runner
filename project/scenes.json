@@ -1,0 +1,307 @@
+{
+  "series": "معركة بدر الكبرى",
+  "serial": "BADR",
+  "year": "624 CE",
+  "era": "7th-century Arabia, 624 CE — Mecca and the caravan road from Syria, the wells and valley of Badr at dawn",
+  "highlight_terms": [
+    "قريش",
+    "بدر",
+    "الملائكة",
+    "الحباب بن المنذر",
+    "أبو جهل",
+    "الأسرى"
+  ],
+  "job": {
+    "voiceEngine": "colab",
+    "voiceId": "andrew_ar_v1",
+    "voiceLang": "ar",
+    "targetSeconds": 200,
+    "music": true,
+    "fps": 30,
+    "renderVia": "github",
+    "renderOut": "render/BADR.mp4"
+  },
+  "fx": {
+    "profile": "warm-dust",
+    "battle_from": 7,
+    "battle_to": 12,
+    "warm_before": 5,
+    "warm_from": 15
+  },
+  "scenes": [
+    {
+      "title": "قافلة الشام",
+      "fact": "أبو سفيان بن حرب · قائد القافلة",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.0,
+        "fx": 0,
+        "tx": 0,
+        "fy": 0,
+        "ty": 0
+      },
+      "narration": "فِي رَمَضَانَ مِنَ السَّنَةِ الثَّانِيَةِ لِلْهِجْرَةِ، خَرَجَتْ قَافِلَةُ أَبِي سُفْيَانَ مِنَ الشَّامِ إِلَى مَكَّةَ، تَحْمِلُ أَمْوَالَ قُرَيْشٍ. فَبَلَغَ الْخَبَرُ الْمَدِينَةَ، فَخَرَجَ الْمُسْلِمُونَ.",
+      "prompt": "A painted antique map of western Arabia, vertical composition on aged parchment in warm ochre: the Red Sea a deep blue band down the whole left edge, the rocky Hijaz spine running from the top of the frame to the bottom right, Mecca low in the lower right, Medina right of centre in the upper middle; a faint caravan road draws itself from the top edge down the left side, past the wells of Badr at the centre of the frame just below the middle, toward Mecca; small painted camels and palm tufts as landmarks, painterly historical illustration, no text, no labels, no lettering, no compass rose.",
+      "device": {
+        "type": "map-route",
+        "route": [
+          [
+            430,
+            210
+          ],
+          [
+            408,
+            400
+          ],
+          [
+            392,
+            600
+          ],
+          [
+            388,
+            800
+          ],
+          [
+            402,
+            980
+          ],
+          [
+            442,
+            1115
+          ],
+          [
+            505,
+            1255
+          ]
+        ],
+        "pin_mid": [
+          388,
+          800
+        ],
+        "pin_end": [
+          505,
+          1255
+        ],
+        "commanders": [
+          {
+            "name": "أبو سفيان بن حرب",
+            "role": "قائد القافلة",
+            "cue": "أبي سفيان",
+            "at": 0.12
+          },
+          {
+            "name": "المسلمون",
+            "role": "خرجوا من المدينة",
+            "cue": "فبلغ",
+            "at": 0.78
+          }
+        ]
+      }
+    },
+    {
+      "title": "جيش مكة",
+      "fact": "عمرو بن هشام · أبو جهل",
+      "cam": {
+        "sx": 1.06,
+        "ex": 1.0,
+        "fx": 50,
+        "tx": 50,
+        "fy": 62,
+        "ty": 45
+      },
+      "narration": "وَلَكِنَّ أَبَا سُفْيَانَ فَطِنَ لِلْمُسْلِمِينَ، فَانْحَرَفَ بِالْقَافِلَةِ نَحْوَ السَّاحِلِ وَنَجَا. وَخَرَجَتْ قُرَيْشٌ بِجَيْشٍ نَحْوَ أَلْفِ مُقَاتِلٍ، لَا يَطْلُبُونَ تِجَارَةً بَلْ يَطْلُبُونَ الْحَرْبَ.",
+      "prompt": "Seen from a high ridge, the caravan of Abu Sufyan hurrying away along the low coastal track in the bottom fifth of the frame, small and bright against the pale sea haze; filling the upper two thirds the host of Quraysh pouring out of the mountain pass above Mecca, a dense column of about a thousand men on foot, on horses and on camels, tall banners and a forest of spears, red dust rising behind them; vertical composition, wide view, no faces in detail, no text."
+    },
+    {
+      "title": "مشورة الحباب",
+      "fact": "الحباب بن المنذر · من الخزرج",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.06,
+        "fx": 45,
+        "tx": 55,
+        "fy": 55,
+        "ty": 45
+      },
+      "narration": "وَنَزَلَ الْمُسْلِمُونَ بِبَدْرٍ، فَقَالَ الْحُبَابُ بْنُ الْمُنْذِرِ: أَمَنْزِلٌ أَنْزَلَكَهُ اللَّهُ أَمْ رَأْيٌ وَحَرْبٌ؟ قَالَ: بَلْ رَأْيٌ وَحَرْبٌ، فَانْزِلْ عَلَى أَدْنَى مَاءٍ، وَغَوِّرْ سَائِرَ الْآبَارِ.",
+      "prompt": "The wells of Badr at dusk, low camera near the sand: in the near ground one stone well-mouth is being worked, men hauling a skin of water and pouring it into a new basin walled with trodden earth and palm trunks; further off the other wells stand filled in and covered; a tight cluster of companions in wool cloaks and patched shields surrounds one man who points with a staff toward the water; the dark ridge closes the top of the frame; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "القلّة",
+      "fact": "الزبير والمقداد · فرسا المسلمين",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.09,
+        "fx": 55,
+        "tx": 45,
+        "fy": 50,
+        "ty": 58
+      },
+      "narration": "وَكَانُوا ثَلَاثَ مِئَةٍ وَثَلَاثَةَ عَشَرَ رَجُلًا، مَعَهُمْ فَرَسَانِ وَسَبْعُونَ بَعِيرًا. قِلَّةٌ تَنْزِلُ إِلَى الْمَيْدَانِ، وَأَمَامَهَا جَيْشٌ أَكْبَرُ مِنْهَا أَضْعَافًا.",
+      "prompt": "The Muslim army drawn up on the sand of Badr, seen from behind and slightly above: a thin line of three hundred and thirteen men in worn cloaks, spears upright, a handful of short swords and patched shields; only two horses at the two flanks and seventy camels kneeling behind the line; beyond them the immense empty desert plain and, far off at the top edge, the dark dust cloud of the enemy host; vertical composition, small figures, faces not in detail, no text."
+    },
+    {
+      "title": "ليلة المطر",
+      "fact": "ليلة السابع عشر من رمضان · ٢ هـ",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.05,
+        "fx": 50,
+        "tx": 50,
+        "fy": 40,
+        "ty": 52
+      },
+      "narration": "وَفِي اللَّيْلَةِ السَّابِقَةِ، أَنْزَلَ اللَّهُ الْمَطَرَ فَطَهَّرَ الْأَرْضَ وَثَبَّتَ الْأَقْدَامَ، وَغَشِيَهُمُ النُّعَاسُ أَمَنَةً مِنْهُ، فَنَامُوا.",
+      "prompt": "Night over the valley of Badr: fine rain falling as silver threads through the dark, shallow pools shining between black stones, the low palm scrub bent by the wind; the Muslim camp asleep on the wet ground wrapped in cloaks under the open sky, two sentries standing still with spears at the edge of the camp; the clouds breaking apart above the ridge to show a field of stars; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "دعاء العريش",
+      "fact": "العريش · على نشزٍ في طرف الوادي",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.04,
+        "fx": 50,
+        "tx": 50,
+        "fy": 55,
+        "ty": 47
+      },
+      "narration": "وَفِي الْعَرِيشِ، دَعَا رَسُولُ اللَّهِ رَبَّهُ: اللَّهُمَّ أَنْجِزْ لِي مَا وَعَدْتَنِي، اللَّهُمَّ إِنْ تُهْلِكْ هَذِهِ الْعِصَابَةَ لَا يُعْبَدْ لَكَ فِي الْأَرْضِ. فَسَقَطَ رِدَاؤُهُ عَنْ كَتِفَيْهِ.",
+      "prompt": "A small shelter of palm branches and stitched skins on a low hill east of Badr at night, seen from outside at a respectful distance: the whole interior of the shelter is filled with a tall column of soft golden light that rises through the open roof into the black sky, the glow spilling onto the sand around it; no figure, no body, no silhouette, no face inside the light; a ring of companions stands far off with raised hands, looking toward the shelter; vertical composition, no text."
+    },
+    {
+      "title": "المبارزة",
+      "fact": "عتبة وشيبة ابنا ربيعة · والوليد بن عتبة",
+      "cam": {
+        "sx": 1.05,
+        "ex": 1.0,
+        "fx": 52,
+        "tx": 48,
+        "fy": 48,
+        "ty": 56
+      },
+      "narration": "ثُمَّ بَرَزَ عُتْبَةُ وَشَيْبَةُ وَالْوَلِيدُ مِنْ قُرَيْشٍ، فَبَرَزَ لَهُمْ حَمْزَةُ وَعَلِيٌّ وَعُبَيْدَةُ. فَصَرَعَ حَمْزَةُ عُتْبَةَ، وَقَتَلَ عَلِيٌّ الْوَلِيدَ، وَجُرِحَ عُبَيْدَةُ.",
+      "prompt": "The single combat before the two armies at Badr, seen side-on and low: on the right three champions of Quraysh in bright mail and plumed helms, on the left three Muslims in plain cloaks and old armour, the two groups facing each other across a narrow strip of sand; spears and swords lowered, dust at their feet, the two armies standing in long dark lines behind each side; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "رمي الحصى",
+      "fact": "بدر · نحو ١٥٠ كم جنوب غرب المدينة",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.08,
+        "fx": 48,
+        "tx": 52,
+        "fy": 58,
+        "ty": 44
+      },
+      "narration": "وَأَخَذَ رَسُولُ اللَّهِ كَفًّا مِنَ الْحَصَى فَرَمَى بِهِ فِي وُجُوهِهِمْ، وَقَالَ: شَاهَتِ الْوُجُوهُ. فَمَا رَمَيْتَ إِذْ رَمَيْتَ وَلَكِنَّ اللَّهَ رَمَى.",
+      "prompt": "The moment the handful of gravel flies: a low, wide view of the battlefield as a cloud of small stones and blinding sand bursts across the faces of the advancing Quraysh line, men flinching and turning away, shields raised too late; behind them the Muslim line stands firm with spears levelled; warm dust light through the whole frame, the ridge and palms blurred beyond; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "أبو جهل",
+      "fact": "ابنا عفراء · معاذ ومعوذ",
+      "cam": {
+        "sx": 1.07,
+        "ex": 1.0,
+        "fx": 50,
+        "tx": 50,
+        "fy": 50,
+        "ty": 55
+      },
+      "narration": "وَسَقَطَ أَبُو جَهْلٍ، عَمْرُو بْنُ هِشَامٍ، مِنْ ضَرْبَةِ غُلَامَيْنِ مِنَ الْأَنْصَارِ، ابْنَيْ عَفْرَاءَ، ثُمَّ أَجْهَزَ عَلَيْهِ عَبْدُ اللَّهِ بْنُ مَسْعُودٍ.",
+      "prompt": "Close, ground-level view inside the battle: a fallen commander of Quraysh lies on the sand in gilded armour and a plumed helm, his sword and banner dropped beside him, two young men of the Ansar standing over him with bloody spears, and a third man kneeling at his side; trampled sand, broken arrows, the legs and spears of the battle moving past in the background; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "الملائكة",
+      "fact": "الأنفال · الآية ٩",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.06,
+        "fx": 50,
+        "tx": 50,
+        "fy": 62,
+        "ty": 38
+      },
+      "narration": "وَنَزَلَتِ الْمَلَائِكَةُ تُمْدِدُ الْمُؤْمِنِينَ، أَلْفٌ مِنْ عِنْدِ اللَّهِ، يَرَاهُمُ الْمُسْلِمُونَ فِي السَّمَاءِ، فَثَبَتُوا وَلَمْ يَتَرَاجَعُوا.",
+      "prompt": "Looking up from the battlefield: the sky above Badr opening into long ranks of radiant figures on white and grey horses, a thousand strong, their forms dissolving into shafts of light and cloud, banners of light between them; below the luminous sky the small Muslim line stands fixed on the sand, spears raised, dust hanging in the air; vertical composition, the heavenly host filling the upper two thirds, figures without facial detail, no text."
+    },
+    {
+      "title": "انهيار الصف",
+      "fact": "ماء بدر · بيد المسلمين",
+      "cam": {
+        "sx": 1.09,
+        "ex": 1.0,
+        "fx": 50,
+        "tx": 50,
+        "fy": 44,
+        "ty": 56
+      },
+      "narration": "وَانْهَارَ صَفُّ قُرَيْشٍ، وَتَرَاكَمُوا فِي الْوَادِي بِلَا مَاءٍ، ثُمَّ فَرُّوا إِلَى مَكَّةَ، وَتَرَكُوا مَتَاعَهُمْ وَأَسْلِحَتَهُمْ.",
+      "prompt": "The Quraysh line breaking apart: men throwing down spears and running up the dry wadi, fallen banners and abandoned camels, bundles, armour and water-skins left scattered on the sand, a broken howdah on its side; the Muslim line advancing in good order behind them with spears level; warm dust and evening light across the valley, the ridge closing the frame; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "الحصيلة",
+      "fact": "الأنفال · نزلت في شأن بدر",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.05,
+        "fx": 48,
+        "tx": 52,
+        "fy": 52,
+        "ty": 46
+      },
+      "narration": "وَفِي نِهَايَةِ الْيَوْمِ، سَبْعُونَ قَتِيلًا مِنْ قُرَيْشٍ، وَسَبْعُونَ أَسِيرًا فِي يَدِ الْمُسْلِمِينَ، وَفِيهِمْ صَنَادِيدُ الْقَوْمِ وَقَادَتُهُمْ.",
+      "prompt": "The field of Badr late in the afternoon: a long line of about seventy bound prisoners kneeling on the sand under the guard of spearmen, their rich cloaks and gilt helms now dust-stained; behind them the captured camels, bundles, armour and banners heaped together; fallen men and broken weapons lying across the near ground, long shadows reaching toward the wells and palms; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "الشهداء",
+      "fact": "حارثة بن سراقة · وعمير بن الحمام",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.04,
+        "fx": 50,
+        "tx": 50,
+        "fy": 46,
+        "ty": 54
+      },
+      "narration": "وَمِنَ الْمُسْلِمِينَ أَرْبَعَةَ عَشَرَ شَهِيدًا، سِتَّةٌ مِنَ الْمُهَاجِرِينَ وَثَمَانِيَةٌ مِنَ الْأَنْصَارِ، حُفِرَتْ لَهُمْ قُبُورٌ فِي تُرَابِ بَدْرٍ، وَوَقَفَ الْمُسْلِمُونَ عَلَيْهَا صَامِتِينَ.",
+      "prompt": "Fourteen low graves dug in a single long row in the red sand of Badr, each marked with a simple stone; the Muslim army stands in a still line before them, heads bowed, hands folded, spears grounded, cloaks moving slightly in the evening wind; the empty battlefield and the dark ridge behind, the first gold of sunset on the sand; vertical composition, seen from behind and above the graves, faces not in detail, no text."
+    },
+    {
+      "title": "الأسرى والكتابة",
+      "fact": "سبعون أسيرًا · فيهم العباس",
+      "cam": {
+        "sx": 1.05,
+        "ex": 1.0,
+        "fx": 52,
+        "tx": 48,
+        "fy": 58,
+        "ty": 48
+      },
+      "narration": "وَفِي الْمَدِينَةِ، فَدَى كُلُّ أَسِيرٍ نَفْسَهُ بِمَالٍ، وَمَنْ لَمْ يَجِدْ مَالًا عَلَّمَ عَشَرَةً مِنْ صِبْيَانِ الْمَدِينَةِ الْكِتَابَةَ، فَكَانَ ذَلِكَ فِدَاءَهُ.",
+      "prompt": "A courtyard in Medina built of mudbrick and palm-trunk pillars: a row of prisoners seated on the packed earth, still in their travel-worn clothes; before them ten young boys of Medina sit cross-legged holding wooden writing boards and cut reeds, and one older prisoner leans down to trace letters in the sand between them; palm shade falls across the yard, a well and a water jar at the side; vertical composition, faces not in detail, no text."
+    },
+    {
+      "title": "العودة",
+      "fact": "١٧ رمضان ٢ هـ · ٣١٣ هزموا ألفًا",
+      "cam": {
+        "sx": 1.0,
+        "ex": 1.06,
+        "fx": 50,
+        "tx": 50,
+        "fy": 56,
+        "ty": 46
+      },
+      "narration": "ثُمَّ رَجَعَ الْمُسْلِمُونَ إِلَى الْمَدِينَةِ بِنَصْرٍ كَبِيرٍ، وَكَانَ يَوْمَ فَرْقٍ بَيْنَ الْحَقِّ وَالْبَاطِلِ، وَعَرَفَتِ الْجَزِيرَةُ أَنَّ عِصَابَةً صَغِيرَةً صَارَتْ أُمَّةً عَظِيمَةً.",
+      "prompt": "The return to Medina in the gold of late afternoon: the column of the Muslim army comes up the road between the date-palm groves toward the mudbrick gate of the city, banners and spears standing above the dust, riders leading captured camels; people crowd the road and the flat rooftops to watch, some raising their hands; the palm crowns catch the low sun; vertical composition, faces not in detail, no text.",
+      "device": {
+        "type": "sources",
+        "title": "المصادر",
+        "lines": [
+          "سيرة ابن هشام",
+          "صحيح البخاري — كتاب المغازي",
+          "القرآن الكريم — الأنفال وآل عمران"
+        ]
+      }
+    }
+  ]
+}

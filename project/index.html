@@ -14,6 +14,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070605}
 /* Scene containers & Ken Burns framing */
 .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
 .scene img.bg{position:absolute;left:-70px;top:-120px;width:1220px;height:2160px;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.scene.map-scene img.bg{left:0;top:0;width:1080px;height:1920px;transform-origin:50% 45%}
 
 /* Cinematic lighting, vignette & gradient scrims */
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,rgba(0,0,0,0) 48%,rgba(8,5,3,.58) 100%)}
@@ -44,236 +45,221 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070605}
 .sub-box{display:inline-block;max-width:960px;padding:18px 24px 21px;border-radius:12px;background:rgba(10,7,4,.88);border-bottom:3px solid #cda772;box-shadow:0 14px 36px rgba(0,0,0,.5);text-align:center;color:#fffaf0;font-size:50px;line-height:1.65;font-weight:700;direction:rtl;text-shadow:0 2px 5px rgba(0,0,0,.45)}
 .sub-box .hl{color:#f7cc6f;font-family:"KufiBlack"}
 
+/* Shared device typography (in-scene diagrams only — no floating cards) */
+.card-title{font-family:"KufiBlack";font-size:40px;color:#f7cc6f;line-height:1.35}
+.card-desc{font-size:32px;color:#f5ecda;margin-top:6px;line-height:1.4}
+
+/* Map Route & Commander Chain device */
+#route-svg{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:15}
+.cmd-stack{position:absolute;left:44px;bottom:450px;width:460px;display:flex;flex-direction:column;gap:12px;z-index:38}
+.cmd-item{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:20px;background:rgba(18,12,7,.88);border:2px solid rgba(217,164,65,.65);box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0}
+.cmd-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e2ad47,#b0741c);color:#120b05;font-family:"KufiBlack";font-size:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cmd-name{font-size:34px;color:#fff3d6;font-family:"KufiBlack"}
+.cmd-role{font-size:24px;color:#dfc38a}
+
+/* Closing Sources device */
+.sources-card{position:absolute;left:70px;right:70px;top:520px;background:rgba(12,8,5,.86);border:2px solid rgba(217,164,65,.55);border-radius:28px;padding:28px 34px;text-align:center;z-index:38;opacity:0;box-shadow:0 18px 46px rgba(0,0,0,.72)}
+
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="200.77" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="201.09" data-width="1080" data-height="1920">
 <div class="letter-top"></div>
 <div class="letter-bot"></div>
 
-<div class="scene clip" id="sc1" data-start="0.00" data-duration="26.45" data-track-index="1"><img class="bg" id="bg1" src="assets/img/s1.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading open-h" id="hd1"><div class="chapter"><span class="ccount">٠١ / ١٠</span><span>معركة أحد</span></div><h2>خروج قريش</h2><div class="bar"></div><small>أبو سفيان بن حرب يقود الجيش</small></div></div>
-<div class="scene clip" id="sc2" data-start="25.55" data-duration="21.18" data-track-index="2"><img class="bg" id="bg2" src="assets/img/s2.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd2"><div class="chapter"><span class="ccount">٠٢ / ١٠</span><span>معركة أحد</span></div><h2>الطريق إلى أحد</h2><div class="bar"></div><small>عبد الله بن أبيّ · سيّد الخزرج</small></div></div>
-<div class="scene clip" id="sc3" data-start="45.84" data-duration="20.16" data-track-index="3"><img class="bg" id="bg3" src="assets/img/s3.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd3"><div class="chapter"><span class="ccount">٠٣ / ١٠</span><span>معركة أحد</span></div><h2>جبل الرماة</h2><div class="bar"></div><small>٧ شوّال ٣ هـ</small></div></div>
-<div class="scene clip" id="sc4" data-start="65.09" data-duration="18.67" data-track-index="4"><img class="bg" id="bg4" src="assets/img/s4.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd4"><div class="chapter"><span class="ccount">٠٤ / ١٠</span><span>معركة أحد</span></div><h2>بداية المعركة</h2><div class="bar"></div><small>٧٠٠ مقابل ٣٠٠٠</small></div></div>
-<div class="scene clip" id="sc5" data-start="82.86" data-duration="20.68" data-track-index="5"><img class="bg" id="bg5" src="assets/img/s5.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd5"><div class="chapter"><span class="ccount">٠٥ / ١٠</span><span>معركة أحد</span></div><h2>حمزة بن عبد المطلب</h2><div class="bar"></div><small>استشهاده قبل انقلاب المعركة</small></div></div>
-<div class="scene clip" id="sc6" data-start="102.65" data-duration="19.94" data-track-index="6"><img class="bg" id="bg6" src="assets/img/s6.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd6"><div class="chapter"><span class="ccount">٠٦ / ١٠</span><span>معركة أحد</span></div><h2>نزول الرماة</h2><div class="bar"></div><small>الثغرة تُفتح على ظهر الجيش</small></div></div>
-<div class="scene clip" id="sc7" data-start="121.69" data-duration="18.64" data-track-index="7"><img class="bg" id="bg7" src="assets/img/s7.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd7"><div class="chapter"><span class="ccount">٠٧ / ١٠</span><span>معركة أحد</span></div><h2>الثغرة</h2><div class="bar"></div><small>خالد بن الوليد · قبل إسلامه</small></div></div>
-<div class="scene clip" id="sc8" data-start="139.43" data-duration="21.71" data-track-index="8"><img class="bg" id="bg8" src="assets/img/s8.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd8"><div class="chapter"><span class="ccount">٠٨ / ١٠</span><span>معركة أحد</span></div><h2>الانقلاب</h2><div class="bar"></div><small>طلحة بن عبيد الله · من الثابتين</small></div></div>
-<div class="scene clip" id="sc9" data-start="160.24" data-duration="18.51" data-track-index="9"><img class="bg" id="bg9" src="assets/img/s9.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd9"><div class="chapter"><span class="ccount">٠٩ / ١٠</span><span>معركة أحد</span></div><h2>الثبات</h2><div class="bar"></div><small>أبو بكر وعمر حول النبي صلى الله عليه وسلم</small></div></div>
-<div class="scene clip" id="sc10" data-start="177.84" data-duration="22.93" data-track-index="10"><img class="bg" id="bg10" src="assets/img/s10.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading final-h" id="hd10"><div class="chapter"><span class="ccount">١٠ / ١٠</span><span>معركة أحد</span></div><h2>سبعون شهيدًا</h2><div class="bar"></div><small>أُحد · شمال المدينة</small></div></div>
+<div class="scene clip map-scene" id="sc1" data-start="0.00" data-duration="16.16" data-track-index="1"><img class="bg" id="bg1" src="assets/img/s1.jpg" /><div class="topshade"></div><div class="vig"></div><svg id="route-svg" viewBox="0 0 1080 1920"><defs><filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="rpathGlow" d="M 430 210 L 408 400 L 392 600 L 388 800 L 402 980 L 442 1115 L 505 1255" fill="none" stroke="rgba(218,148,46,0.5)" stroke-width="20" stroke-linecap="round" filter="url(#glow)" opacity="0"/><path id="rpath" d="M 430 210 L 408 400 L 392 600 L 388 800 L 402 980 L 442 1115 L 505 1255" fill="none" stroke="#9e261c" stroke-width="10" stroke-dasharray="22 14" stroke-linecap="round" opacity="0"/><circle id="pin-mid" cx="388.0" cy="800.0" r="14" fill="#d9a441" stroke="#fff" stroke-width="3" opacity="0"/><circle id="pin-end-ring" cx="505.0" cy="1255.0" r="18" fill="none" stroke="#b92a1e" stroke-width="4" opacity="0"/><circle id="dot-halo" cx="430" cy="210" r="34" fill="rgba(217,164,65,0.32)" opacity="0"/><circle id="dot" cx="430" cy="210" r="16" fill="#a8281c" stroke="#fff5dc" stroke-width="4" opacity="0"/></svg><div class="cmd-stack"><div class="cmd-item" id="cmd1-1"><div class="cmd-num">٠١</div><div><div class="cmd-name">أبو سفيان بن حرب</div><div class="cmd-role">قائد القافلة</div></div></div><div class="cmd-item" id="cmd1-2"><div class="cmd-num">٠٢</div><div><div class="cmd-name">المسلمون</div><div class="cmd-role">خرجوا من المدينة</div></div></div></div><div class="heading open-h" id="hd1"><div class="chapter"><span class="ccount">٠١ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>قافلة الشام</h2><div class="bar"></div><small>أبو سفيان بن حرب · قائد القافلة</small></div></div>
+<div class="scene clip" id="sc2" data-start="15.26" data-duration="16.73" data-track-index="2"><img class="bg" id="bg2" src="assets/img/s2.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd2"><div class="chapter"><span class="ccount">٠٢ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>جيش مكة</h2><div class="bar"></div><small>عمرو بن هشام · أبو جهل</small></div></div>
+<div class="scene clip" id="sc3" data-start="31.09" data-duration="16.48" data-track-index="3"><img class="bg" id="bg3" src="assets/img/s3.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd3"><div class="chapter"><span class="ccount">٠٣ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>مشورة الحباب</h2><div class="bar"></div><small>الحباب بن المنذر · من الخزرج</small></div></div>
+<div class="scene clip" id="sc4" data-start="46.67" data-duration="14.57" data-track-index="4"><img class="bg" id="bg4" src="assets/img/s4.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd4"><div class="chapter"><span class="ccount">٠٤ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>القلّة</h2><div class="bar"></div><small>الزبير والمقداد · فرسا المسلمين</small></div></div>
+<div class="scene clip" id="sc5" data-start="60.34" data-duration="12.51" data-track-index="5"><img class="bg" id="bg5" src="assets/img/s5.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd5"><div class="chapter"><span class="ccount">٠٥ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>ليلة المطر</h2><div class="bar"></div><small>ليلة السابع عشر من رمضان · ٢ هـ</small></div></div>
+<div class="scene clip" id="sc6" data-start="71.95" data-duration="15.85" data-track-index="6"><img class="bg" id="bg6" src="assets/img/s6.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd6"><div class="chapter"><span class="ccount">٠٦ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>دعاء العريش</h2><div class="bar"></div><small>العريش · على نشزٍ في طرف الوادي</small></div></div>
+<div class="scene clip" id="sc7" data-start="86.90" data-duration="14.14" data-track-index="7"><img class="bg" id="bg7" src="assets/img/s7.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd7"><div class="chapter"><span class="ccount">٠٧ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>المبارزة</h2><div class="bar"></div><small>عتبة وشيبة ابنا ربيعة · والوليد بن عتبة</small></div></div>
+<div class="scene clip" id="sc8" data-start="100.13" data-duration="12.81" data-track-index="8"><img class="bg" id="bg8" src="assets/img/s8.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd8"><div class="chapter"><span class="ccount">٠٨ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>رمي الحصى</h2><div class="bar"></div><small>بدر · نحو ١٥٠ كم جنوب غرب المدينة</small></div></div>
+<div class="scene clip" id="sc9" data-start="112.05" data-duration="12.74" data-track-index="9"><img class="bg" id="bg9" src="assets/img/s9.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd9"><div class="chapter"><span class="ccount">٠٩ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>أبو جهل</h2><div class="bar"></div><small>ابنا عفراء · معاذ ومعوذ</small></div></div>
+<div class="scene clip" id="sc10" data-start="123.88" data-duration="12.32" data-track-index="10"><img class="bg" id="bg10" src="assets/img/s10.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd10"><div class="chapter"><span class="ccount">١٠ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>الملائكة</h2><div class="bar"></div><small>الأنفال · الآية ٩</small></div></div>
+<div class="scene clip" id="sc11" data-start="135.31" data-duration="11.18" data-track-index="11"><img class="bg" id="bg11" src="assets/img/s11.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd11"><div class="chapter"><span class="ccount">١١ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>انهيار الصف</h2><div class="bar"></div><small>ماء بدر · بيد المسلمين</small></div></div>
+<div class="scene clip" id="sc12" data-start="145.59" data-duration="12.48" data-track-index="12"><img class="bg" id="bg12" src="assets/img/s12.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd12"><div class="chapter"><span class="ccount">١٢ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>الحصيلة</h2><div class="bar"></div><small>الأنفال · نزلت في شأن بدر</small></div></div>
+<div class="scene clip" id="sc13" data-start="157.17" data-duration="16.02" data-track-index="13"><img class="bg" id="bg13" src="assets/img/s13.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd13"><div class="chapter"><span class="ccount">١٣ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>الشهداء</h2><div class="bar"></div><small>حارثة بن سراقة · وعمير بن الحمام</small></div></div>
+<div class="scene clip" id="sc14" data-start="172.28" data-duration="13.33" data-track-index="14"><img class="bg" id="bg14" src="assets/img/s14.jpg" /><div class="topshade"></div><div class="vig"></div><div class="heading" id="hd14"><div class="chapter"><span class="ccount">١٤ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>الأسرى والكتابة</h2><div class="bar"></div><small>سبعون أسيرًا · فيهم العباس</small></div></div>
+<div class="scene clip" id="sc15" data-start="184.71" data-duration="16.38" data-track-index="15"><img class="bg" id="bg15" src="assets/img/s15.jpg" /><div class="topshade"></div><div class="vig"></div><div class="sources-card" id="sc15-src" style="top:560px"><div class="card-title" style="font-size:34px">المصادر</div><div class="card-desc" style="font-size:27px;line-height:1.65;color:#e6dac2">سيرة ابن هشام<br/>صحيح البخاري — كتاب المغازي<br/>القرآن الكريم — الأنفال وآل عمران</div></div><div class="heading final-h" id="hd15"><div class="chapter"><span class="ccount">١٥ / ١٥</span><span>معركة بدر الكبرى</span></div><h2>العودة</h2><div class="bar"></div><small>١٧ رمضان ٢ هـ · ٣١٣ هزموا ألفًا</small></div></div>
 <canvas id="fx" width="1080" height="1920"></canvas>
-<div class="footer"><span class="serial">UHUD</span><div class="track"><div class="fill" id="prog-fill"></div></div><span>625 CE</span></div>
-<div class="sub clip" id="sb0" data-start="0.60" data-duration="3.05" data-track-index="20"><div class="sub-box">فِي السَّنَةِ الثَّالِثَةِ لِلْهِجْرَةِ،</div></div>
-<div class="sub clip" id="sb1" data-start="3.65" data-duration="4.34" data-track-index="20"><div class="sub-box">سَنَةِ سِتِّ مِئَةٍ وَخَمْسَةٍ وَعِشْرِينَ مِيلَادِيًّا ،</div></div>
-<div class="sub clip" id="sb2" data-start="7.99" data-duration="3.66" data-track-index="20"><div class="sub-box">خَرَجَتْ <span class="hl">قُرَيْش</span>ٌ مِنْ مَكَّةَ بِجَيْشٍ عَظِيمٍ:</div></div>
-<div class="sub clip" id="sb3" data-start="11.64" data-duration="4.65" data-track-index="20"><div class="sub-box"><span class="hl">ثَلَاثَةُ آلَافِ مُقَاتِل</span>ٍ ، مَعَهُمُ الْخَيْلُ وَالْجِمَالُ،</div></div>
-<div class="sub clip" id="sb4" data-start="16.29" data-duration="3.05" data-track-index="20"><div class="sub-box">وَمَعَهُمُ <span class="hl">الْأَحَابِيش</span>ُ وَالْحُلَفَاءُ.</div></div>
-<div class="sub clip" id="sb5" data-start="19.33" data-duration="2.97" data-track-index="20"><div class="sub-box">خَرَجُوا لِلثَّأْرِ مِنْ يَوْمِ بَدْرٍ،</div></div>
-<div class="sub clip" id="sb6" data-start="22.30" data-duration="3.20" data-track-index="20"><div class="sub-box">وَهَدَفُهُمْ أَنْ يَمْحُوا هَزِيمَتَهُمْ .</div></div>
-<div class="sub clip" id="sb7" data-start="26.00" data-duration="4.65" data-track-index="20"><div class="sub-box">أَمَّا الْمُسْلِمُونَ فَلَمْ يَكُونُوا إِلَّا أَلْفَ مُقَاتِلٍ.</div></div>
-<div class="sub clip" id="sb8" data-start="30.65" data-duration="5.02" data-track-index="20"><div class="sub-box">وَفِي الطَّرِيقِ إِلَى <span class="hl">أُحُد</span>ٍ انْسَحَبَ <span class="hl">عَبْدُ اللَّهِ بْنُ أُبَي</span>ٍّ،</div></div>
-<div class="sub clip" id="sb9" data-start="35.67" data-duration="3.62" data-track-index="20"><div class="sub-box">رَئِيسُ الْمُنَافِقِينَ، بِ<span class="hl">ثَلَاثِ مِئَة</span>ِ رَجُلٍ،</div></div>
-<div class="sub clip" id="sb10" data-start="39.29" data-duration="6.50" data-track-index="20"><div class="sub-box">فَبَقِيَ مَعَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ <span class="hl">سَبْعُ مِئَة</span>ِ رَجُلٍ فَقَطْ .</div></div>
-<div class="sub clip" id="sb11" data-start="46.29" data-duration="5.49" data-track-index="20"><div class="sub-box">وَكَانَتْ خُطَّةُ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ دَقِيقَةً :</div></div>
-<div class="sub clip" id="sb12" data-start="51.77" data-duration="3.93" data-track-index="20"><div class="sub-box"><span class="hl">خَمْسُونَ رَامِيًا</span> يَقِفُونَ عَلَى <span class="hl">جَبَلِ الرُّمَاة</span>ِ،</div></div>
-<div class="sub clip" id="sb13" data-start="55.70" data-duration="5.12" data-track-index="20"><div class="sub-box">بِقِيَادَةِ <span class="hl">عَبْدِ اللَّهِ بْنِ جُبَيْر</span>ٍ ، وَأَمْرُهُ لَهُمْ صَرِيحٌ:</div></div>
-<div class="sub clip" id="sb14" data-start="60.82" data-duration="4.23" data-track-index="20"><div class="sub-box">«لَا تَبْرَحُوا مَكَانَكُمْ، حَتَّى تَرَوْنَا نُصْرَعُ» .</div></div>
-<div class="sub clip" id="sb15" data-start="65.54" data-duration="3.23" data-track-index="20"><div class="sub-box">وَبَدَأَتِ الْمَعْرَكَةُ فِي صَبَاحٍ صَافٍ ،</div></div>
-<div class="sub clip" id="sb16" data-start="68.78" data-duration="2.94" data-track-index="20"><div class="sub-box">وَزَحَفَ الْمُسْلِمُونَ نَحْوَ <span class="hl">قُرَيْش</span>ٍ،</div></div>
-<div class="sub clip" id="sb17" data-start="71.72" data-duration="4.12" data-track-index="20"><div class="sub-box">وَفِي أَوَّلِ الْأَمْرِ كَانُوا هُمُ الْمُتَقَدِّمِينَ ،</div></div>
-<div class="sub clip" id="sb18" data-start="75.83" data-duration="3.31" data-track-index="20"><div class="sub-box">وَ<span class="hl">قُرَيْش</span>ٌ تَتَرَاجَعُ أَمَامَ ضَرَبَاتِهِمْ،</div></div>
-<div class="sub clip" id="sb19" data-start="79.14" data-duration="3.67" data-track-index="20"><div class="sub-box">وَتَرَكَتْ خَلْفَهَا الْأَمْوَالَ وَ<span class="hl">الْغَنَائِم</span>َ .</div></div>
-<div class="sub clip" id="sb20" data-start="83.31" data-duration="4.64" data-track-index="20"><div class="sub-box">وَفِي قَلْبِ الْقِتَالِ كَانَ <span class="hl">حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِب</span>ِ،</div></div>
-<div class="sub clip" id="sb21" data-start="87.95" data-duration="3.84" data-track-index="20"><div class="sub-box">عَمُّ النَّبِيِّ، <span class="hl">أَسَدَ اللَّهِ وَأَسَدَ رَسُولِه</span>ِ ،</div></div>
-<div class="sub clip" id="sb22" data-start="91.79" data-duration="4.93" data-track-index="20"><div class="sub-box">يَضْرِبُ بِسَيْفِهِ فِي الصُّفُوفِ، وَيَحْمِي ظَهْرَ الْمُسْلِمِينَ.</div></div>
-<div class="sub clip" id="sb23" data-start="96.72" data-duration="2.54" data-track-index="20"><div class="sub-box">وَمَا لَبِثَ أَنْ سَقَطَ شَهِيدًا ،</div></div>
-<div class="sub clip" id="sb24" data-start="99.26" data-duration="3.33" data-track-index="20"><div class="sub-box">بِرُمْحِ وَحْشِيٍّ طُعِنَ بِهِ مِنْ خَلْفِهِ .</div></div>
-<div class="sub clip" id="sb25" data-start="103.10" data-duration="4.06" data-track-index="20"><div class="sub-box">وَلَكِنَّ أَكْثَرَ الرُّمَاةِ نَزَلُوا عَنِ الْجَبَلِ ،</div></div>
-<div class="sub clip" id="sb26" data-start="107.16" data-duration="3.47" data-track-index="20"><div class="sub-box">لِجَمْعِ <span class="hl">الْغَنَائِم</span>ِ مَعَ بَقِيَّةِ الْجَيْشِ،</div></div>
-<div class="sub clip" id="sb27" data-start="110.63" data-duration="1.92" data-track-index="20"><div class="sub-box">وَتَرَكُوا مَوَاقِعَهُمْ .</div></div>
-<div class="sub clip" id="sb28" data-start="112.55" data-duration="3.32" data-track-index="20"><div class="sub-box">وَمَا بَقِيَ عَلَى الْقِمَّةِ إِلَّا قَلِيلٌ،</div></div>
-<div class="sub clip" id="sb29" data-start="115.88" data-duration="2.51" data-track-index="20"><div class="sub-box">مَعَ <span class="hl">عَبْدِ اللَّهِ بْنِ جُبَيْر</span>ٍ،</div></div>
-<div class="sub clip" id="sb30" data-start="118.39" data-duration="3.25" data-track-index="20"><div class="sub-box">يَدْعُوهُمْ لِلثَّبَاتِ وَهُمْ يَنْزِلُونَ .</div></div>
-<div class="sub clip" id="sb31" data-start="122.14" data-duration="4.52" data-track-index="20"><div class="sub-box">وَعِنْدَهَا رَأَى <span class="hl">خَالِدُ بْنُ الْوَلِيد</span>ِ، عَلَى خَيْلِ <span class="hl">قُرَيْش</span>ٍ،</div></div>
-<div class="sub clip" id="sb32" data-start="126.66" data-duration="2.92" data-track-index="20"><div class="sub-box"><span class="hl">الثُّغْرَة</span>َ الَّتِي تَرَكَهَا الرُّمَاةُ .</div></div>
-<div class="sub clip" id="sb33" data-start="129.58" data-duration="3.06" data-track-index="20"><div class="sub-box">فَالْتَفَّ حَوْلَ الْجَبَلِ بِالْفُرْسَانِ ،</div></div>
-<div class="sub clip" id="sb34" data-start="132.63" data-duration="3.13" data-track-index="20"><div class="sub-box">وَطَلَعَ عَلَى الْمُسْلِمِينَ مِنَ الْخَلْفِ،</div></div>
-<div class="sub clip" id="sb35" data-start="135.76" data-duration="3.61" data-track-index="20"><div class="sub-box">وَضَرَبَ صُفُوفَهُمْ مِنْ حَيْثُ لَا يَنْتَظِرُونَ .</div></div>
-<div class="sub clip" id="sb36" data-start="139.88" data-duration="3.54" data-track-index="20"><div class="sub-box">وَانْقَلَبَتِ الْمَعْرَكَةُ فِي لَحَظَاتٍ .</div></div>
-<div class="sub clip" id="sb37" data-start="143.41" data-duration="4.11" data-track-index="20"><div class="sub-box">وَانْتَشَرَتْ بَيْنَ النَّاسِ <span class="hl">إِشَاعَة</span>ٌ كَاذِبَةٌ:</div></div>
-<div class="sub clip" id="sb38" data-start="147.52" data-duration="1.64" data-track-index="20"><div class="sub-box">«قُتِلَ مُحَمَّدٌ» .</div></div>
-<div class="sub clip" id="sb39" data-start="149.17" data-duration="4.03" data-track-index="20"><div class="sub-box">فَوَقَعَتِ الْفَوْضَى فِي صُفُوفِ الْمُسْلِمِينَ،</div></div>
-<div class="sub clip" id="sb40" data-start="153.20" data-duration="3.04" data-track-index="20"><div class="sub-box">وَتَفَرَّقَ بَعْضُهُمْ فِي الْوَادِي،</div></div>
-<div class="sub clip" id="sb41" data-start="156.24" data-duration="3.95" data-track-index="20"><div class="sub-box">وَبَقِيَ الثَّابِتُونَ يُقَاتِلُونَ وَحْدَهُمْ .</div></div>
-<div class="sub clip" id="sb42" data-start="160.69" data-duration="4.83" data-track-index="20"><div class="sub-box">وَجُرِحَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي وَجْهِهِ ،</div></div>
-<div class="sub clip" id="sb43" data-start="165.51" data-duration="1.85" data-track-index="20"><div class="sub-box">وَكُسِرَتْ رَبَاعِيَتُهُ ،</div></div>
-<div class="sub clip" id="sb44" data-start="167.36" data-duration="3.98" data-track-index="20"><div class="sub-box">وَثَبَتَ حَوْلَهُ طَلْحَةُ وَغَيْرُهُ مِنَ الصَّحَابَةِ،</div></div>
-<div class="sub clip" id="sb45" data-start="171.33" data-duration="2.56" data-track-index="20"><div class="sub-box">وَدَافَعُوا عَنْهُ بِأَجْسَادِهِمْ ،</div></div>
-<div class="sub clip" id="sb46" data-start="173.89" data-duration="2.70" data-track-index="20"><div class="sub-box">وَرَدُّوا الْ<span class="hl">إِشَاعَة</span>َ بِصَوْتٍ عَالٍ:</div></div>
-<div class="sub clip" id="sb47" data-start="176.59" data-duration="1.21" data-track-index="20"><div class="sub-box">النَّبِيُّ حَيٌّ.</div></div>
-<div class="sub clip" id="sb48" data-start="178.29" data-duration="5.06" data-track-index="20"><div class="sub-box">وَفِي نِهَايَةِ الْيَوْمِ، <span class="hl">سَبْعُونَ شَهِيدًا</span> مِنَ الْمُسْلِمِينَ،</div></div>
-<div class="sub clip" id="sb49" data-start="183.35" data-duration="1.61" data-track-index="20"><div class="sub-box">وَمِنْهُمْ حَمْزَةُ .</div></div>
-<div class="sub clip" id="sb50" data-start="184.96" data-duration="1.92" data-track-index="20"><div class="sub-box">وَنَادَى <span class="hl">أَبُو سُفْيَان</span>َ:</div></div>
-<div class="sub clip" id="sb51" data-start="186.88" data-duration="1.99" data-track-index="20"><div class="sub-box">«يَوْمٌ بِيَوْمِ بَدْرٍ» .</div></div>
-<div class="sub clip" id="sb52" data-start="188.87" data-duration="2.07" data-track-index="20"><div class="sub-box">فَأَجَابَهُ الْمُسْلِمُونَ،</div></div>
-<div class="sub clip" id="sb53" data-start="190.94" data-duration="3.30" data-track-index="20"><div class="sub-box">وَارْتَفَعَتْ أَصْوَاتُهُمْ فِي الْوَادِي .</div></div>
-<div class="sub clip" id="sb54" data-start="194.24" data-duration="4.14" data-track-index="20"><div class="sub-box">ثُمَّ سَكَنَتْ <span class="hl">أُحُد</span>ٌ، وَبَقِيَتِ الْقُبُورُ تَشْهَدُ.</div></div>
-<audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="198.37" data-track-index="30" data-volume="1"></audio>
-<audio id="mus" src="assets/audio/music.mp3" data-start="0" data-duration="200.77" data-track-index="31" data-volume="0.22" data-fade-in="1.8" data-fade-out="3.2"></audio>
+<div class="footer"><span class="serial">BADR</span><div class="track"><div class="fill" id="prog-fill"></div></div><span>624 CE</span></div>
+<div class="sub clip" id="sb0" data-start="0.60" data-duration="3.95" data-track-index="20"><div class="sub-box">في رمضان من السنة الثانية للهجرة،</div></div>
+<div class="sub clip" id="sb1" data-start="4.55" data-duration="6.59" data-track-index="20"><div class="sub-box">خرجت قافلة أبي سفيان من الشام إلى مكة، تحمل أموال <span class="hl">قريش</span>.</div></div>
+<div class="sub clip" id="sb2" data-start="11.14" data-duration="4.07" data-track-index="20"><div class="sub-box">فبلغ الخبر المدينة، فخرج المسلمون.</div></div>
+<div class="sub clip" id="sb3" data-start="15.71" data-duration="7.54" data-track-index="20"><div class="sub-box">ولكن أبا سفيان فطن للمسلمين، فانحرف بالقافلة نحو الساحل ونجا.</div></div>
+<div class="sub clip" id="sb4" data-start="23.25" data-duration="7.79" data-track-index="20"><div class="sub-box">وخرجت <span class="hl">قريش</span> بجيش نحو ألف مقاتل، لا يطلبون تجارة بل يطلبون الحرب.</div></div>
+<div class="sub clip" id="sb5" data-start="31.54" data-duration="5.03" data-track-index="20"><div class="sub-box">ونزل المسلمون ب<span class="hl">بدر</span>، فقال <span class="hl">الحباب بن المنذر</span>:</div></div>
+<div class="sub clip" id="sb6" data-start="36.57" data-duration="3.59" data-track-index="20"><div class="sub-box">أمنزل أنزلكه الله أم رأي وحرب؟</div></div>
+<div class="sub clip" id="sb7" data-start="40.16" data-duration="0.48" data-track-index="20"><div class="sub-box">قال:</div></div>
+<div class="sub clip" id="sb8" data-start="40.64" data-duration="5.99" data-track-index="20"><div class="sub-box">بل رأي وحرب، فانزل على أدنى ماء، وغور سائر الآبار.</div></div>
+<div class="sub clip" id="sb9" data-start="47.12" data-duration="6.95" data-track-index="20"><div class="sub-box">وكانوا ثلاث مئة وثلاثة عشر رجلا، معهم فرسان وسبعون بعيرا.</div></div>
+<div class="sub clip" id="sb10" data-start="54.07" data-duration="6.22" data-track-index="20"><div class="sub-box">قلة تنزل إلى الميدان، وأمامها جيش أكبر منها أضعافا.</div></div>
+<div class="sub clip" id="sb11" data-start="60.79" data-duration="7.32" data-track-index="20"><div class="sub-box">وفي الليلة السابقة، أنزل الله المطر فطهر الأرض وثبت الأقدام،</div></div>
+<div class="sub clip" id="sb12" data-start="68.11" data-duration="3.78" data-track-index="20"><div class="sub-box">وغشيهم النعاس أمنة منه، فناموا.</div></div>
+<div class="sub clip" id="sb13" data-start="72.40" data-duration="3.61" data-track-index="20"><div class="sub-box">وفي العريش، دعا رسول الله ربه:</div></div>
+<div class="sub clip" id="sb14" data-start="76.01" data-duration="2.89" data-track-index="20"><div class="sub-box">اللهم أنجز لي ما وعدتني،</div></div>
+<div class="sub clip" id="sb15" data-start="78.90" data-duration="5.54" data-track-index="20"><div class="sub-box">اللهم إن تهلك هذه العصابة لا يعبد لك في الأرض.</div></div>
+<div class="sub clip" id="sb16" data-start="84.44" data-duration="2.41" data-track-index="20"><div class="sub-box">فسقط رداؤه عن كتفيه.</div></div>
+<div class="sub clip" id="sb17" data-start="87.35" data-duration="7.40" data-track-index="20"><div class="sub-box">ثم برز عتبة وشيبة والوليد من <span class="hl">قريش</span>، فبرز لهم حمزة وعلي وعبيدة.</div></div>
+<div class="sub clip" id="sb18" data-start="94.75" data-duration="5.34" data-track-index="20"><div class="sub-box">فصرع حمزة عتبة، وقتل علي الوليد، وجرح عبيدة.</div></div>
+<div class="sub clip" id="sb19" data-start="100.58" data-duration="6.25" data-track-index="20"><div class="sub-box">وأخذ رسول الله كفا من الحصى فرمى به في وجوههم، وقال:</div></div>
+<div class="sub clip" id="sb20" data-start="106.83" data-duration="1.44" data-track-index="20"><div class="sub-box">شاهت الوجوه.</div></div>
+<div class="sub clip" id="sb21" data-start="108.27" data-duration="3.72" data-track-index="20"><div class="sub-box">فما رميت إذ رميت ولكن الله رمى.</div></div>
+<div class="sub clip" id="sb22" data-start="112.50" data-duration="7.71" data-track-index="20"><div class="sub-box">وسقط <span class="hl">أبو جهل</span>، عمرو بن هشام، من ضربة غلامين من الأنصار، ابني عفراء،</div></div>
+<div class="sub clip" id="sb23" data-start="120.21" data-duration="3.62" data-track-index="20"><div class="sub-box">ثم أجهز عليه عبد الله بن مسعود.</div></div>
+<div class="sub clip" id="sb24" data-start="124.33" data-duration="5.46" data-track-index="20"><div class="sub-box">ونزلت <span class="hl">الملائكة</span> تمدد المؤمنين، ألف من عند الله،</div></div>
+<div class="sub clip" id="sb25" data-start="129.79" data-duration="5.46" data-track-index="20"><div class="sub-box">يراهم المسلمون في السماء، فثبتوا ولم يتراجعوا.</div></div>
+<div class="sub clip" id="sb26" data-start="135.76" data-duration="7.07" data-track-index="20"><div class="sub-box">وانهار صف <span class="hl">قريش</span>، وتراكموا في الوادي بلا ماء، ثم فروا إلى مكة،</div></div>
+<div class="sub clip" id="sb27" data-start="142.83" data-duration="2.71" data-track-index="20"><div class="sub-box">وتركوا متاعهم وأسلحتهم.</div></div>
+<div class="sub clip" id="sb28" data-start="146.04" data-duration="7.86" data-track-index="20"><div class="sub-box">وفي نهاية اليوم، سبعون قتيلا من <span class="hl">قريش</span>، وسبعون أسيرا في يد المسلمين،</div></div>
+<div class="sub clip" id="sb29" data-start="153.90" data-duration="3.22" data-track-index="20"><div class="sub-box">وفيهم صناديد القوم وقادتهم.</div></div>
+<div class="sub clip" id="sb30" data-start="157.62" data-duration="8.04" data-track-index="20"><div class="sub-box">ومن المسلمين أربعة عشر شهيدا، ستة من المهاجرين وثمانية من الأنصار،</div></div>
+<div class="sub clip" id="sb31" data-start="165.66" data-duration="6.58" data-track-index="20"><div class="sub-box">حفرت لهم قبور في تراب <span class="hl">بدر</span>، ووقف المسلمون عليها صامتين.</div></div>
+<div class="sub clip" id="sb32" data-start="172.73" data-duration="4.13" data-track-index="20"><div class="sub-box">وفي المدينة، فدى كل أسير نفسه بمال،</div></div>
+<div class="sub clip" id="sb33" data-start="176.87" data-duration="7.79" data-track-index="20"><div class="sub-box">ومن لم يجد مالا علم عشرة من صبيان المدينة الكتابة، فكان ذلك فداءه.</div></div>
+<div class="sub clip" id="sb34" data-start="185.16" data-duration="8.26" data-track-index="20"><div class="sub-box">ثم رجع المسلمون إلى المدينة بنصر كبير، وكان يوم فرق بين الحق والباطل،</div></div>
+<div class="sub clip" id="sb35" data-start="193.42" data-duration="5.27" data-track-index="20"><div class="sub-box">وعرفت الجزيرة أن عصابة صغيرة صارت أمة عظيمة.</div></div>
+<audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="198.69" data-track-index="30" data-volume="1"></audio>
+<audio id="mus" src="assets/audio/music.mp3" data-start="0" data-duration="201.09" data-track-index="31" data-volume="0.22" data-fade-in="1.8" data-fade-out="3.2"></audio>
 </div>
 <script>
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
-tl.fromTo("#prog-fill",{scaleX:0},{scaleX:1,duration:200.77,ease:"none"},0);
+tl.fromTo("#prog-fill",{scaleX:0},{scaleX:1,duration:201.09,ease:"none"},0);
 tl.set("#sc1",{opacity:1},0);
-tl.fromTo("#bg1",{scale:1.0,x:0,y:10},{scale:1.09,x:-22,y:-26,duration:26.45,ease:"sine.inOut"},0.00);
+tl.fromTo("#bg1",{scale:1.0,x:0,y:0},{scale:1.0,x:0,y:0,duration:16.16,ease:"sine.inOut"},0.00);
 tl.fromTo("#hd1",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.35);
-tl.to("#hd1",{opacity:0,y:-10,duration:0.35},25.55);
-tl.fromTo("#sc2",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},25.55);
-tl.fromTo("#bg2",{scale:1.02,x:-24,y:12},{scale:1.11,x:24,y:-14,duration:21.18,ease:"sine.inOut"},25.55);
-tl.fromTo("#hd2",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},26.25);
-tl.to("#hd2",{opacity:0,y:-10,duration:0.35},45.84);
-tl.fromTo("#sc3",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},45.84);
-tl.fromTo("#bg3",{scale:1.0,x:0,y:12},{scale:1.04,x:0,y:-18,duration:20.16,ease:"sine.inOut"},45.84);
-tl.fromTo("#hd3",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},46.54);
-tl.to("#hd3",{opacity:0,y:-10,duration:0.35},65.09);
-tl.fromTo("#sc4",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},65.09);
-tl.fromTo("#bg4",{scale:1.0,x:16,y:18},{scale:1.09,x:-14,y:-20,duration:18.67,ease:"sine.inOut"},65.09);
-tl.fromTo("#hd4",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},65.79);
-tl.to("#hd4",{opacity:0,y:-10,duration:0.35},82.86);
-tl.fromTo("#sc5",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},82.86);
-tl.fromTo("#bg5",{scale:1.04,x:28,y:-10},{scale:1.12,x:-30,y:14,duration:20.68,ease:"sine.inOut"},82.86);
-tl.fromTo("#hd5",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},83.56);
-tl.to("#hd5",{opacity:0,y:-10,duration:0.35},102.65);
-tl.fromTo("#sc6",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},102.65);
-tl.fromTo("#bg6",{scale:1.01,x:-18,y:18},{scale:1.11,x:18,y:-18,duration:19.94,ease:"sine.inOut"},102.65);
-tl.fromTo("#hd6",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},103.35);
-tl.to("#hd6",{opacity:0,y:-10,duration:0.35},121.69);
-tl.fromTo("#sc7",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},121.69);
-tl.fromTo("#bg7",{scale:1.02,x:12,y:26},{scale:1.1,x:-12,y:-22,duration:18.64,ease:"sine.inOut"},121.69);
-tl.fromTo("#hd7",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},122.39);
-tl.to("#hd7",{opacity:0,y:-10,duration:0.35},139.43);
-tl.fromTo("#sc8",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},139.43);
-tl.fromTo("#bg8",{scale:1.0,x:-16,y:20},{scale:1.12,x:16,y:-24,duration:21.71,ease:"sine.inOut"},139.43);
-tl.fromTo("#hd8",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},140.13);
-tl.to("#hd8",{opacity:0,y:-10,duration:0.35},160.24);
-tl.fromTo("#sc9",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},160.24);
-tl.fromTo("#bg9",{scale:1.01,x:0,y:12},{scale:1.07,x:0,y:-12,duration:18.51,ease:"sine.inOut"},160.24);
-tl.fromTo("#hd9",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},160.94);
-tl.to("#hd9",{opacity:0,y:-10,duration:0.35},177.84);
-tl.fromTo("#sc10",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},177.84);
-tl.fromTo("#bg10",{scale:1.1,x:14,y:-14},{scale:1.01,x:-10,y:10,duration:22.93,ease:"sine.inOut"},177.84);
-tl.fromTo("#hd10",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},178.54);
+tl.to("#hd1",{opacity:0,y:-10,duration:0.35},15.26);
+tl.fromTo("#sc2",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},15.26);
+tl.fromTo("#bg2",{scale:1.06,x:50,y:62},{scale:1.0,x:50,y:45,duration:16.73,ease:"sine.inOut"},15.26);
+tl.fromTo("#hd2",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},15.96);
+tl.to("#hd2",{opacity:0,y:-10,duration:0.35},31.09);
+tl.fromTo("#sc3",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},31.09);
+tl.fromTo("#bg3",{scale:1.0,x:45,y:55},{scale:1.06,x:55,y:45,duration:16.48,ease:"sine.inOut"},31.09);
+tl.fromTo("#hd3",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},31.79);
+tl.to("#hd3",{opacity:0,y:-10,duration:0.35},46.67);
+tl.fromTo("#sc4",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},46.67);
+tl.fromTo("#bg4",{scale:1.0,x:55,y:50},{scale:1.09,x:45,y:58,duration:14.57,ease:"sine.inOut"},46.67);
+tl.fromTo("#hd4",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},47.37);
+tl.to("#hd4",{opacity:0,y:-10,duration:0.35},60.34);
+tl.fromTo("#sc5",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},60.34);
+tl.fromTo("#bg5",{scale:1.0,x:50,y:40},{scale:1.05,x:50,y:52,duration:12.51,ease:"sine.inOut"},60.34);
+tl.fromTo("#hd5",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},61.04);
+tl.to("#hd5",{opacity:0,y:-10,duration:0.35},71.95);
+tl.fromTo("#sc6",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},71.95);
+tl.fromTo("#bg6",{scale:1.0,x:50,y:55},{scale:1.04,x:50,y:47,duration:15.85,ease:"sine.inOut"},71.95);
+tl.fromTo("#hd6",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},72.65);
+tl.to("#hd6",{opacity:0,y:-10,duration:0.35},86.90);
+tl.fromTo("#sc7",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},86.90);
+tl.fromTo("#bg7",{scale:1.05,x:52,y:48},{scale:1.0,x:48,y:56,duration:14.14,ease:"sine.inOut"},86.90);
+tl.fromTo("#hd7",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},87.60);
+tl.to("#hd7",{opacity:0,y:-10,duration:0.35},100.13);
+tl.fromTo("#sc8",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},100.13);
+tl.fromTo("#bg8",{scale:1.0,x:48,y:58},{scale:1.08,x:52,y:44,duration:12.81,ease:"sine.inOut"},100.13);
+tl.fromTo("#hd8",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},100.83);
+tl.to("#hd8",{opacity:0,y:-10,duration:0.35},112.05);
+tl.fromTo("#sc9",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},112.05);
+tl.fromTo("#bg9",{scale:1.07,x:50,y:50},{scale:1.0,x:50,y:55,duration:12.74,ease:"sine.inOut"},112.05);
+tl.fromTo("#hd9",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},112.75);
+tl.to("#hd9",{opacity:0,y:-10,duration:0.35},123.88);
+tl.fromTo("#sc10",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},123.88);
+tl.fromTo("#bg10",{scale:1.0,x:50,y:62},{scale:1.06,x:50,y:38,duration:12.32,ease:"sine.inOut"},123.88);
+tl.fromTo("#hd10",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},124.58);
+tl.to("#hd10",{opacity:0,y:-10,duration:0.35},135.31);
+tl.fromTo("#sc11",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},135.31);
+tl.fromTo("#bg11",{scale:1.09,x:50,y:44},{scale:1.0,x:50,y:56,duration:11.18,ease:"sine.inOut"},135.31);
+tl.fromTo("#hd11",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},136.01);
+tl.to("#hd11",{opacity:0,y:-10,duration:0.35},145.59);
+tl.fromTo("#sc12",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},145.59);
+tl.fromTo("#bg12",{scale:1.0,x:48,y:52},{scale:1.05,x:52,y:46,duration:12.48,ease:"sine.inOut"},145.59);
+tl.fromTo("#hd12",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},146.29);
+tl.to("#hd12",{opacity:0,y:-10,duration:0.35},157.17);
+tl.fromTo("#sc13",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},157.17);
+tl.fromTo("#bg13",{scale:1.0,x:50,y:46},{scale:1.04,x:50,y:54,duration:16.02,ease:"sine.inOut"},157.17);
+tl.fromTo("#hd13",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},157.87);
+tl.to("#hd13",{opacity:0,y:-10,duration:0.35},172.28);
+tl.fromTo("#sc14",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},172.28);
+tl.fromTo("#bg14",{scale:1.05,x:52,y:58},{scale:1.0,x:48,y:48,duration:13.33,ease:"sine.inOut"},172.28);
+tl.fromTo("#hd14",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},172.98);
+tl.to("#hd14",{opacity:0,y:-10,duration:0.35},184.71);
+tl.fromTo("#sc15",{opacity:0},{opacity:1,duration:0.45,ease:"power2.inOut"},184.71);
+tl.fromTo("#bg15",{scale:1.0,x:50,y:56},{scale:1.06,x:50,y:46,duration:16.38,ease:"sine.inOut"},184.71);
+tl.fromTo("#hd15",{opacity:0,y:-14},{opacity:1,y:0,duration:0.5,ease:"power2.out"},185.41);
 tl.fromTo("#sb0",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},0.60);
-tl.to("#sb0",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},3.49);
-tl.fromTo("#sb1",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},3.65);
-tl.to("#sb1",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},7.83);
-tl.fromTo("#sb2",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},7.99);
-tl.to("#sb2",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},11.48);
-tl.fromTo("#sb3",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},11.64);
-tl.to("#sb3",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},16.13);
-tl.fromTo("#sb4",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},16.29);
-tl.to("#sb4",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},19.17);
-tl.fromTo("#sb5",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},19.33);
-tl.to("#sb5",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},22.14);
-tl.fromTo("#sb6",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},22.30);
-tl.to("#sb6",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},25.34);
-tl.fromTo("#sb7",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},26.00);
-tl.to("#sb7",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},30.49);
-tl.fromTo("#sb8",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},30.65);
-tl.to("#sb8",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},35.51);
-tl.fromTo("#sb9",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},35.67);
-tl.to("#sb9",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},39.13);
-tl.fromTo("#sb10",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},39.29);
-tl.to("#sb10",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},45.63);
-tl.fromTo("#sb11",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},46.29);
-tl.to("#sb11",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},51.61);
-tl.fromTo("#sb12",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},51.77);
-tl.to("#sb12",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},55.54);
-tl.fromTo("#sb13",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},55.70);
-tl.to("#sb13",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},60.66);
-tl.fromTo("#sb14",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},60.82);
-tl.to("#sb14",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},64.88);
-tl.fromTo("#sb15",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},65.54);
-tl.to("#sb15",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},68.62);
-tl.fromTo("#sb16",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},68.78);
-tl.to("#sb16",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},71.56);
-tl.fromTo("#sb17",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},71.72);
-tl.to("#sb17",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},75.67);
-tl.fromTo("#sb18",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},75.83);
-tl.to("#sb18",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},78.98);
-tl.fromTo("#sb19",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},79.14);
-tl.to("#sb19",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},82.65);
-tl.fromTo("#sb20",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},83.31);
-tl.to("#sb20",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},87.79);
-tl.fromTo("#sb21",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},87.95);
-tl.to("#sb21",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},91.63);
-tl.fromTo("#sb22",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},91.79);
-tl.to("#sb22",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},96.56);
-tl.fromTo("#sb23",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},96.72);
-tl.to("#sb23",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},99.10);
-tl.fromTo("#sb24",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},99.26);
-tl.to("#sb24",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},102.44);
-tl.fromTo("#sb25",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},103.10);
-tl.to("#sb25",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},107.00);
-tl.fromTo("#sb26",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},107.16);
-tl.to("#sb26",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},110.47);
-tl.fromTo("#sb27",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},110.63);
-tl.to("#sb27",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},112.39);
-tl.fromTo("#sb28",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},112.55);
-tl.to("#sb28",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},115.72);
-tl.fromTo("#sb29",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},115.88);
-tl.to("#sb29",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},118.23);
-tl.fromTo("#sb30",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},118.39);
-tl.to("#sb30",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},121.48);
-tl.fromTo("#sb31",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},122.14);
-tl.to("#sb31",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},126.50);
-tl.fromTo("#sb32",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},126.66);
-tl.to("#sb32",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},129.42);
-tl.fromTo("#sb33",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},129.58);
-tl.to("#sb33",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},132.47);
-tl.fromTo("#sb34",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},132.63);
-tl.to("#sb34",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},135.60);
-tl.fromTo("#sb35",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},135.76);
-tl.to("#sb35",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},139.22);
-tl.fromTo("#sb36",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},139.88);
-tl.to("#sb36",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},143.25);
-tl.fromTo("#sb37",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},143.41);
-tl.to("#sb37",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},147.36);
-tl.fromTo("#sb38",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},147.52);
-tl.to("#sb38",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},149.01);
-tl.fromTo("#sb39",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},149.17);
-tl.to("#sb39",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},153.04);
-tl.fromTo("#sb40",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},153.20);
-tl.to("#sb40",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},156.08);
-tl.fromTo("#sb41",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},156.24);
-tl.to("#sb41",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},160.03);
-tl.fromTo("#sb42",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},160.69);
-tl.to("#sb42",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},165.35);
-tl.fromTo("#sb43",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},165.51);
-tl.to("#sb43",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},167.20);
-tl.fromTo("#sb44",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},167.36);
-tl.to("#sb44",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},171.17);
-tl.fromTo("#sb45",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},171.33);
-tl.to("#sb45",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},173.73);
-tl.fromTo("#sb46",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},173.89);
-tl.to("#sb46",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},176.43);
-tl.fromTo("#sb47",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},176.59);
-tl.to("#sb47",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},177.63);
-tl.fromTo("#sb48",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},178.29);
-tl.to("#sb48",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},183.19);
-tl.fromTo("#sb49",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},183.35);
-tl.to("#sb49",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},184.80);
-tl.fromTo("#sb50",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},184.96);
-tl.to("#sb50",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},186.72);
-tl.fromTo("#sb51",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},186.88);
-tl.to("#sb51",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},188.71);
-tl.fromTo("#sb52",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},188.87);
-tl.to("#sb52",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},190.78);
-tl.fromTo("#sb53",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},190.94);
-tl.to("#sb53",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},194.08);
-tl.fromTo("#sb54",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},194.24);
-tl.to("#sb54",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},198.21);
+tl.to("#sb0",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},4.39);
+tl.fromTo("#sb1",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},4.55);
+tl.to("#sb1",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},10.98);
+tl.fromTo("#sb2",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},11.14);
+tl.to("#sb2",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},15.05);
+tl.fromTo("#sb3",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},15.71);
+tl.to("#sb3",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},23.09);
+tl.fromTo("#sb4",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},23.25);
+tl.to("#sb4",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},30.88);
+tl.fromTo("#sb5",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},31.54);
+tl.to("#sb5",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},36.41);
+tl.fromTo("#sb6",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},36.57);
+tl.to("#sb6",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},40.00);
+tl.fromTo("#sb7",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},40.16);
+tl.to("#sb7",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},40.48);
+tl.fromTo("#sb8",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},40.64);
+tl.to("#sb8",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},46.46);
+tl.fromTo("#sb9",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},47.12);
+tl.to("#sb9",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},53.91);
+tl.fromTo("#sb10",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},54.07);
+tl.to("#sb10",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},60.13);
+tl.fromTo("#sb11",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},60.79);
+tl.to("#sb11",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},67.95);
+tl.fromTo("#sb12",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},68.11);
+tl.to("#sb12",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},71.74);
+tl.fromTo("#sb13",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},72.40);
+tl.to("#sb13",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},75.85);
+tl.fromTo("#sb14",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},76.01);
+tl.to("#sb14",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},78.74);
+tl.fromTo("#sb15",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},78.90);
+tl.to("#sb15",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},84.28);
+tl.fromTo("#sb16",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},84.44);
+tl.to("#sb16",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},86.69);
+tl.fromTo("#sb17",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},87.35);
+tl.to("#sb17",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},94.59);
+tl.fromTo("#sb18",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},94.75);
+tl.to("#sb18",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},99.92);
+tl.fromTo("#sb19",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},100.58);
+tl.to("#sb19",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},106.67);
+tl.fromTo("#sb20",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},106.83);
+tl.to("#sb20",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},108.11);
+tl.fromTo("#sb21",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},108.27);
+tl.to("#sb21",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},111.84);
+tl.fromTo("#sb22",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},112.50);
+tl.to("#sb22",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},120.05);
+tl.fromTo("#sb23",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},120.21);
+tl.to("#sb23",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},123.67);
+tl.fromTo("#sb24",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},124.33);
+tl.to("#sb24",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},129.63);
+tl.fromTo("#sb25",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},129.79);
+tl.to("#sb25",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},135.10);
+tl.fromTo("#sb26",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},135.76);
+tl.to("#sb26",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},142.67);
+tl.fromTo("#sb27",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},142.83);
+tl.to("#sb27",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},145.38);
+tl.fromTo("#sb28",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},146.04);
+tl.to("#sb28",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},153.74);
+tl.fromTo("#sb29",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},153.90);
+tl.to("#sb29",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},156.96);
+tl.fromTo("#sb30",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},157.62);
+tl.to("#sb30",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},165.50);
+tl.fromTo("#sb31",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},165.66);
+tl.to("#sb31",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},172.07);
+tl.fromTo("#sb32",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},172.73);
+tl.to("#sb32",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},176.71);
+tl.fromTo("#sb33",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},176.87);
+tl.to("#sb33",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},184.50);
+tl.fromTo("#sb34",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},185.16);
+tl.to("#sb34",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},193.26);
+tl.fromTo("#sb35",{opacity:0,y:16},{opacity:1,y:0,duration:0.22,ease:"power2.out"},193.42);
+tl.to("#sb35",{opacity:0,y:-6,duration:0.16,ease:"power1.in"},198.53);
+const rp=document.getElementById("rpath");const rpg=document.getElementById("rpathGlow");const rl=rp.getTotalLength();const dot=document.getElementById("dot");const halo=document.getElementById("dot-halo");const prog={p:0};rpg.style.strokeDasharray=rl; rpg.style.strokeDashoffset=rl;tl.fromTo(["#rpath","#rpathGlow","#dot","#dot-halo"],{opacity:0},{opacity:1,duration:0.45},0.90);tl.fromTo(prog,{p:0},{p:1,duration:10.52,ease:"power1.inOut",onUpdate:function(){const pt=rp.getPointAtLength(prog.p*rl);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);halo.setAttribute("cx",pt.x);halo.setAttribute("cy",pt.y);rpg.style.strokeDashoffset=(1-prog.p)*rl;}},1.10);tl.fromTo("#pin-mid",{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},7.61);tl.fromTo("#pin-end-ring",{opacity:0,scale:0.6},{opacity:0.9,scale:1.4,duration:0.7,repeat:2,yoyo:true},11.12);tl.fromTo("#cmd1-1",{opacity:0,x:-32},{opacity:1,x:0,duration:0.48,ease:"power2.out"},4.55);tl.fromTo("#cmd1-2",{opacity:0,x:-32},{opacity:1,x:0,duration:0.48,ease:"power2.out"},11.14);
+tl.fromTo("#sc15-src",{opacity:0,y:22},{opacity:1,y:0,duration:0.75,ease:"power2.out"},196.69);
 
 const fxCanvas=document.getElementById("fx");
 const ctx=fxCanvas.getContext("2d");
@@ -284,8 +270,8 @@ const MOTES=Array.from({length:46},()=>({x:R()*1080,y:R()*1920,r:1.4+R()*3.2,vx:
 function renderFX(t){
   ctx.clearRect(0,0,1080,1920);
   // Warm golden dust motes / battle embers for all other scenes
-  const isBattle=(t>=65.54 && t<178.29);
-  const isWarmSun=(t<26.00 || t>=178.29);
+  const isBattle=(t>=87.35 && t<146.04);
+  const isWarmSun=(t<60.79 || t>=185.16);
   if(isWarmSun){
     const grd=ctx.createRadialGradient(840,420,40,840,420,820);
     const pulse=0.11+0.04*Math.sin(t*1.1);

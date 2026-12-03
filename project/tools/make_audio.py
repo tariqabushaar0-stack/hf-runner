@@ -234,7 +234,7 @@ def main():
         "acompressor=threshold=-19dB:ratio=2.6:attack=10:release=140:makeup=2.2,"
         "alimiter=limit=0.92"
     )
-    for i in range(1, 11):
+    for i in range(1, 16):
         out_wav = f"{A}/scene{i}.wav"
         run(FFMPEG, "-y", "-i", f"{A}/original/scene{i}.flac", "-filter:a", vocal_filter, "-ar", "48000", "-ac", "1", out_wav)
         ds[i] = dur(out_wav)
@@ -244,9 +244,9 @@ def main():
     run(FFMPEG, "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", str(LEAD), f"{A}/_lead.wav")
     run(FFMPEG, "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", str(GAP), f"{A}/_gap.wav")
     lst = ["_lead.wav"]
-    for i in range(1, 11):
+    for i in range(1, 16):
         lst.append(f"scene{i}.wav")
-        if i < 10:
+        if i < 15:
             lst.append("_gap.wav")
     with open(f"{A}/_list.txt", "w") as f:
         f.write("".join(f"file '{x}'\n" for x in lst))
