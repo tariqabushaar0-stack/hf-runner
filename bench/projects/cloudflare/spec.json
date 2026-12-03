@@ -1,0 +1,27 @@
+{
+ "fps": 24,
+ "lead": 0.15,
+ "tail": 0.1,
+ "staticBg": true,
+ "zoomSteps": 60,
+ "logos": {
+  "shot": "assets/cf-home.png"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "header": "Real capture",
+   "say": "This is a real page. | Captured from cloudflare dot com | with a headless browser, | and no login."
+  },
+  {
+   "type": "cursor",
+   "header": "Move",
+   "say": "Now move the cursor | and click the main call to action."
+  },
+  {
+   "type": "zoom",
+   "header": "Zoom",
+   "say": "Then zoom in | on the call to action. | One capture, one take. | Every word here | was rendered by the live site."
+  }
+ ]
+}

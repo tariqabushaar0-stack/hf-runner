@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<!-- Scene-library regression harness: the same engine the projects use, a fixed config and
+     one scene per library component. `fonts` is a symlink to ../../fonts so glyph metrics
+     match a real project byte for byte. Driven by tools/scene_regress.mjs. -->
+<script src="./config.js"></script>
+<script src="../../src/clean.js"></script>
+<script src="../../src/lib/motion.js"></script>
+<script src="../../src/lib/ui.js"></script>
+<script src="./scenes.js"></script>
+</body></html>

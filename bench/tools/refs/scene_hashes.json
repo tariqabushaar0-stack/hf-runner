@@ -1,0 +1,97 @@
+{
+ "engine": "clean.js+motion.js+ui.js",
+ "frac": 0.55,
+ "at": "2026-12-03",
+ "scenes": [
+  {
+   "beat": 1,
+   "name": "uiList",
+   "t": 1.1,
+   "sig": 1541308828,
+   "px": "1d58c08c322f074e",
+   "ink": 7812,
+   "sampled": 414720
+  },
+  {
+   "beat": 2,
+   "name": "planPicker",
+   "t": 3.1,
+   "sig": -1484582370,
+   "px": "32be32e47e6db1e5",
+   "ink": 7195,
+   "sampled": 414720
+  },
+  {
+   "beat": 3,
+   "name": "codeTyping",
+   "t": 5.1,
+   "sig": 371539185,
+   "px": "6810ce6ca4c990e8",
+   "ink": 214020,
+   "sampled": 414720
+  },
+  {
+   "beat": 4,
+   "name": "tableEvents",
+   "t": 7.1,
+   "sig": 1053368664,
+   "px": "806e8224711991e8",
+   "ink": 7363,
+   "sampled": 414720
+  },
+  {
+   "beat": 5,
+   "name": "mapCard",
+   "t": 9.1,
+   "sig": -1609076550,
+   "px": "7b3f922ddddf70d2",
+   "ink": 2357,
+   "sampled": 414720
+  },
+  {
+   "beat": 6,
+   "name": "timelineDots",
+   "t": 11.1,
+   "sig": 1719587405,
+   "px": "1d8e1590bfd84eae",
+   "ink": 4709,
+   "sampled": 414720
+  },
+  {
+   "beat": 7,
+   "name": "progressiveCards",
+   "t": 13.1,
+   "sig": -1811416653,
+   "px": "b8ad54209f05163f",
+   "ink": 10048,
+   "sampled": 414720
+  },
+  {
+   "beat": 8,
+   "name": "dotArmy",
+   "t": 15.1,
+   "sig": 2131791108,
+   "px": "4dcaef2db5b71709",
+   "ink": 1969,
+   "sampled": 414720
+  },
+  {
+   "beat": 9,
+   "name": "personChips",
+   "t": 17.1,
+   "sig": -331703565,
+   "px": "baacf3a41ccb6721",
+   "ink": 7841,
+   "sampled": 414720
+  },
+  {
+   "beat": 10,
+   "name": "statCards",
+   "t": 19.1,
+   "sig": 635181211,
+   "px": "4015b1037bca9a02",
+   "ink": 4311,
+   "sampled": 414720
+  }
+ ]
+}

@@ -1,0 +1,609 @@
+{
+ "voice": "en-US-AriaNeural",
+ "scenes": [
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "The Dead Sea sits   in the lowest basin on Earth.   And it has no outlet at all.   Water can only leave it as vapour.",
+   "pills": [
+    "The Dead Sea sits",
+    "in the lowest basin on Earth.",
+    "And it has no outlet at all.",
+    "Water can only leave it as vapour."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 8.856,
+   "dur_wav": 8.856,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.175,
+     "w": "The"
+    },
+    {
+     "t": 0.288,
+     "d": 0.275,
+     "w": "Dead"
+    },
+    {
+     "t": 0.575,
+     "d": 0.213,
+     "w": "Sea"
+    },
+    {
+     "t": 0.8,
+     "d": 0.3,
+     "w": "sits"
+    },
+    {
+     "t": 1.113,
+     "d": 0.063,
+     "w": "in"
+    },
+    {
+     "t": 1.188,
+     "d": 0.113,
+     "w": "the"
+    },
+    {
+     "t": 1.313,
+     "d": 0.388,
+     "w": "lowest"
+    },
+    {
+     "t": 1.713,
+     "d": 0.363,
+     "w": "basin"
+    },
+    {
+     "t": 2.088,
+     "d": 0.15,
+     "w": "on"
+    },
+    {
+     "t": 2.25,
+     "d": 0.4,
+     "w": "Earth"
+    },
+    {
+     "t": 3.525,
+     "d": 0.188,
+     "w": "And"
+    },
+    {
+     "t": 3.725,
+     "d": 0.063,
+     "w": "it"
+    },
+    {
+     "t": 3.8,
+     "d": 0.25,
+     "w": "has"
+    },
+    {
+     "t": 4.063,
+     "d": 0.263,
+     "w": "no"
+    },
+    {
+     "t": 4.338,
+     "d": 0.413,
+     "w": "outlet"
+    },
+    {
+     "t": 4.763,
+     "d": 0.075,
+     "w": "at"
+    },
+    {
+     "t": 4.85,
+     "d": 0.363,
+     "w": "all"
+    },
+    {
+     "t": 6.088,
+     "d": 0.438,
+     "w": "Water"
+    },
+    {
+     "t": 6.538,
+     "d": 0.188,
+     "w": "can"
+    },
+    {
+     "t": 6.738,
+     "d": 0.263,
+     "w": "only"
+    },
+    {
+     "t": 7.013,
+     "d": 0.238,
+     "w": "leave"
+    },
+    {
+     "t": 7.263,
+     "d": 0.075,
+     "w": "it"
+    },
+    {
+     "t": 7.35,
+     "d": 0.138,
+     "w": "as"
+    },
+    {
+     "t": 7.5,
+     "d": 0.488,
+     "w": "vapour"
+    }
+   ],
+   "spans": [
+    [
+     "The Dead Sea sits",
+     0.08,
+     1.03
+    ],
+    [
+     "in the lowest basin on Earth.",
+     1.09,
+     2.75
+    ],
+    [
+     "And it has no outlet at all.",
+     3.5,
+     5.31
+    ],
+    [
+     "Water can only leave it as vapour.",
+     6.07,
+     8.09
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Rivers and springs   keep flowing in.   And every drop carries   dissolved salt from the rocks they pass.",
+   "pills": [
+    "Rivers and springs",
+    "keep flowing in.",
+    "And every drop carries",
+    "dissolved salt from the rocks they pass."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 7.344,
+   "dur_wav": 7.344,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.475,
+     "w": "Rivers"
+    },
+    {
+     "t": 0.588,
+     "d": 0.125,
+     "w": "and"
+    },
+    {
+     "t": 0.725,
+     "d": 0.463,
+     "w": "springs"
+    },
+    {
+     "t": 1.2,
+     "d": 0.238,
+     "w": "keep"
+    },
+    {
+     "t": 1.45,
+     "d": 0.4,
+     "w": "flowing"
+    },
+    {
+     "t": 1.863,
+     "d": 0.3,
+     "w": "in"
+    },
+    {
+     "t": 3.025,
+     "d": 0.263,
+     "w": "And"
+    },
+    {
+     "t": 3.3,
+     "d": 0.263,
+     "w": "every"
+    },
+    {
+     "t": 3.575,
+     "d": 0.338,
+     "w": "drop"
+    },
+    {
+     "t": 3.925,
+     "d": 0.425,
+     "w": "carries"
+    },
+    {
+     "t": 4.363,
+     "d": 0.438,
+     "w": "dissolved"
+    },
+    {
+     "t": 4.813,
+     "d": 0.35,
+     "w": "salt"
+    },
+    {
+     "t": 5.175,
+     "d": 0.163,
+     "w": "from"
+    },
+    {
+     "t": 5.35,
+     "d": 0.088,
+     "w": "the"
+    },
+    {
+     "t": 5.45,
+     "d": 0.325,
+     "w": "rocks"
+    },
+    {
+     "t": 5.788,
+     "d": 0.113,
+     "w": "they"
+    },
+    {
+     "t": 5.913,
+     "d": 0.55,
+     "w": "pass"
+    }
+   ],
+   "spans": [
+    [
+     "Rivers and springs",
+     0.08,
+     1.12
+    ],
+    [
+     "keep flowing in.",
+     1.18,
+     2.26
+    ],
+    [
+     "And every drop carries",
+     3.0,
+     4.28
+    ],
+    [
+     "dissolved salt from the rocks they pass.",
+     4.34,
+     6.56
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "In the desert heat,   that water evaporates fast.   The salt cannot evaporate,   so it stays behind.",
+   "pills": [
+    "In the desert heat,",
+    "that water evaporates fast.",
+    "The salt cannot evaporate,",
+    "so it stays behind."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 7.656,
+   "dur_wav": 7.656,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.163,
+     "w": "In"
+    },
+    {
+     "t": 0.275,
+     "d": 0.1,
+     "w": "the"
+    },
+    {
+     "t": 0.388,
+     "d": 0.313,
+     "w": "desert"
+    },
+    {
+     "t": 0.713,
+     "d": 0.313,
+     "w": "heat"
+    },
+    {
+     "t": 1.263,
+     "d": 0.188,
+     "w": "that"
+    },
+    {
+     "t": 1.463,
+     "d": 0.325,
+     "w": "water"
+    },
+    {
+     "t": 1.8,
+     "d": 0.7,
+     "w": "evaporates"
+    },
+    {
+     "t": 2.513,
+     "d": 0.55,
+     "w": "fast"
+    },
+    {
+     "t": 3.925,
+     "d": 0.188,
+     "w": "The"
+    },
+    {
+     "t": 4.125,
+     "d": 0.263,
+     "w": "salt"
+    },
+    {
+     "t": 4.4,
+     "d": 0.3,
+     "w": "cannot"
+    },
+    {
+     "t": 4.713,
+     "d": 0.588,
+     "w": "evaporate"
+    },
+    {
+     "t": 5.525,
+     "d": 0.163,
+     "w": "so"
+    },
+    {
+     "t": 5.7,
+     "d": 0.113,
+     "w": "it"
+    },
+    {
+     "t": 5.825,
+     "d": 0.338,
+     "w": "stays"
+    },
+    {
+     "t": 6.175,
+     "d": 0.6,
+     "w": "behind"
+    }
+   ],
+   "spans": [
+    [
+     "In the desert heat,",
+     0.08,
+     1.13
+    ],
+    [
+     "that water evaporates fast.",
+     1.24,
+     3.16
+    ],
+    [
+     "The salt cannot evaporate,",
+     3.9,
+     5.4
+    ],
+    [
+     "so it stays behind.",
+     5.51,
+     6.87
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "The result is about   thirty-four percent salinity.   That is roughly   ten times the average ocean.",
+   "pills": [
+    "The result is about",
+    "thirty-four percent salinity.",
+    "That is roughly",
+    "ten times the average ocean."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 6.984,
+   "dur_wav": 6.984,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.188,
+     "w": "The"
+    },
+    {
+     "t": 0.3,
+     "d": 0.45,
+     "w": "result"
+    },
+    {
+     "t": 0.763,
+     "d": 0.088,
+     "w": "is"
+    },
+    {
+     "t": 0.863,
+     "d": 0.313,
+     "w": "about"
+    },
+    {
+     "t": 1.188,
+     "d": 0.55,
+     "w": "thirty-four"
+    },
+    {
+     "t": 1.75,
+     "d": 0.375,
+     "w": "percent"
+    },
+    {
+     "t": 2.138,
+     "d": 0.638,
+     "w": "salinity"
+    },
+    {
+     "t": 3.638,
+     "d": 0.263,
+     "w": "That"
+    },
+    {
+     "t": 3.913,
+     "d": 0.125,
+     "w": "is"
+    },
+    {
+     "t": 4.05,
+     "d": 0.35,
+     "w": "roughly"
+    },
+    {
+     "t": 4.413,
+     "d": 0.275,
+     "w": "ten"
+    },
+    {
+     "t": 4.7,
+     "d": 0.4,
+     "w": "times"
+    },
+    {
+     "t": 5.113,
+     "d": 0.113,
+     "w": "the"
+    },
+    {
+     "t": 5.238,
+     "d": 0.375,
+     "w": "average"
+    },
+    {
+     "t": 5.625,
+     "d": 0.463,
+     "w": "ocean"
+    }
+   ],
+   "spans": [
+    [
+     "The result is about",
+     0.08,
+     1.11
+    ],
+    [
+     "thirty-four percent salinity.",
+     1.17,
+     2.88
+    ],
+    [
+     "That is roughly",
+     3.62,
+     4.33
+    ],
+    [
+     "ten times the average ocean.",
+     4.39,
+     6.19
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "And because less water   reaches the sea each year,   it keeps getting saltier.",
+   "pills": [
+    "And because less water",
+    "reaches the sea each year,",
+    "it keeps getting saltier."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 4.992,
+   "dur_wav": 4.992,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.188,
+     "w": "And"
+    },
+    {
+     "t": 0.3,
+     "d": 0.325,
+     "w": "because"
+    },
+    {
+     "t": 0.638,
+     "d": 0.25,
+     "w": "less"
+    },
+    {
+     "t": 0.9,
+     "d": 0.375,
+     "w": "water"
+    },
+    {
+     "t": 1.288,
+     "d": 0.35,
+     "w": "reaches"
+    },
+    {
+     "t": 1.65,
+     "d": 0.113,
+     "w": "the"
+    },
+    {
+     "t": 1.775,
+     "d": 0.238,
+     "w": "sea"
+    },
+    {
+     "t": 2.025,
+     "d": 0.25,
+     "w": "each"
+    },
+    {
+     "t": 2.288,
+     "d": 0.325,
+     "w": "year"
+    },
+    {
+     "t": 2.825,
+     "d": 0.1,
+     "w": "it"
+    },
+    {
+     "t": 2.938,
+     "d": 0.3,
+     "w": "keeps"
+    },
+    {
+     "t": 3.25,
+     "d": 0.288,
+     "w": "getting"
+    },
+    {
+     "t": 3.55,
+     "d": 0.575,
+     "w": "saltier"
+    }
+   ],
+   "spans": [
+    [
+     "And because less water",
+     0.08,
+     1.21
+    ],
+    [
+     "reaches the sea each year,",
+     1.27,
+     2.71
+    ],
+    [
+     "it keeps getting saltier.",
+     2.81,
+     4.22
+    ]
+   ]
+  }
+ ]
+}

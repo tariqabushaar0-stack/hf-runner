@@ -1,0 +1,36 @@
+{
+ "fps": 24,
+ "lead": 0.15,
+ "tail": 0.1,
+ "logos": {},
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "The Dead Sea sits | in the lowest basin on Earth. | And it has no outlet at all. | Water can only leave it as vapour.",
+   "header": "Dead Sea",
+   "kicker": "Why is the Dead Sea so salty?"
+  },
+  {
+   "type": "inflow",
+   "say": "Rivers and springs | keep flowing in. | And every drop carries | dissolved salt from the rocks they pass.",
+   "header": "Salt comes in",
+   "river": "Jordan River"
+  },
+  {
+   "type": "evap",
+   "say": "In the desert heat, | that water evaporates fast. | The salt cannot evaporate, | so it stays behind.",
+   "header": "Water goes out, salt does not"
+  },
+  {
+   "type": "numbers",
+   "say": "The result is about | thirty-four percent salinity. | That is roughly | ten times the average ocean.",
+   "header": "How salty, exactly?"
+  },
+  {
+   "type": "outro",
+   "say": "And because less water | reaches the sea each year, | it keeps getting saltier.",
+   "header": "Still getting saltier",
+   "credit": "Sources: USGS EROS Earthshots · NASA Earth Observatory"
+  }
+ ]
+}

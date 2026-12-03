@@ -1,0 +1,419 @@
+{
+ "voice": "en-US-AriaNeural",
+ "scenes": [
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Four logos.   Not redrawn, not typed.   Each one is a real file   from Wikimedia Commons.",
+   "pills": [
+    "Four logos.",
+    "Not redrawn, not typed.",
+    "Each one is a real file",
+    "from Wikimedia Commons."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 8.376,
+   "dur_wav": 8.376,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.225,
+     "w": "Four"
+    },
+    {
+     "t": 0.338,
+     "d": 0.688,
+     "w": "logos"
+    },
+    {
+     "t": 1.888,
+     "d": 0.338,
+     "w": "Not"
+    },
+    {
+     "t": 2.238,
+     "d": 0.538,
+     "w": "redrawn"
+    },
+    {
+     "t": 3.038,
+     "d": 0.263,
+     "w": "not"
+    },
+    {
+     "t": 3.313,
+     "d": 0.513,
+     "w": "typed"
+    },
+    {
+     "t": 4.688,
+     "d": 0.275,
+     "w": "Each"
+    },
+    {
+     "t": 4.975,
+     "d": 0.263,
+     "w": "one"
+    },
+    {
+     "t": 5.25,
+     "d": 0.088,
+     "w": "is"
+    },
+    {
+     "t": 5.35,
+     "d": 0.075,
+     "w": "a"
+    },
+    {
+     "t": 5.438,
+     "d": 0.25,
+     "w": "real"
+    },
+    {
+     "t": 5.7,
+     "d": 0.388,
+     "w": "file"
+    },
+    {
+     "t": 6.1,
+     "d": 0.163,
+     "w": "from"
+    },
+    {
+     "t": 6.275,
+     "d": 0.575,
+     "w": "Wikimedia"
+    },
+    {
+     "t": 6.863,
+     "d": 0.638,
+     "w": "Commons"
+    }
+   ],
+   "spans": [
+    [
+     "Four logos.",
+     0.08,
+     1.13
+    ],
+    [
+     "Not redrawn, not typed.",
+     1.87,
+     3.93
+    ],
+    [
+     "Each one is a real file",
+     4.67,
+     6.02
+    ],
+    [
+     "from Wikimedia Commons.",
+     6.08,
+     7.6
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Cloudflare, Notion,   Figma, and VS Code.   Each file comes from Wikimedia Commons,   and each mark is a trademark of its owner.",
+   "pills": [
+    "Cloudflare, Notion,",
+    "Figma, and VS Code.",
+    "Each file comes from Wikimedia Commons,",
+    "and each mark is a trademark of its owner."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 9.816,
+   "dur_wav": 9.816,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.75,
+     "w": "Cloudflare"
+    },
+    {
+     "t": 1.025,
+     "d": 0.475,
+     "w": "Notion"
+    },
+    {
+     "t": 1.675,
+     "d": 0.45,
+     "w": "Figma"
+    },
+    {
+     "t": 2.288,
+     "d": 0.163,
+     "w": "and"
+    },
+    {
+     "t": 2.463,
+     "d": 0.388,
+     "w": "VS"
+    },
+    {
+     "t": 2.863,
+     "d": 0.45,
+     "w": "Code"
+    },
+    {
+     "t": 4.175,
+     "d": 0.313,
+     "w": "Each"
+    },
+    {
+     "t": 4.5,
+     "d": 0.325,
+     "w": "file"
+    },
+    {
+     "t": 4.838,
+     "d": 0.3,
+     "w": "comes"
+    },
+    {
+     "t": 5.15,
+     "d": 0.113,
+     "w": "from"
+    },
+    {
+     "t": 5.275,
+     "d": 0.575,
+     "w": "Wikimedia"
+    },
+    {
+     "t": 5.863,
+     "d": 0.55,
+     "w": "Commons"
+    },
+    {
+     "t": 6.725,
+     "d": 0.175,
+     "w": "and"
+    },
+    {
+     "t": 6.913,
+     "d": 0.263,
+     "w": "each"
+    },
+    {
+     "t": 7.188,
+     "d": 0.325,
+     "w": "mark"
+    },
+    {
+     "t": 7.525,
+     "d": 0.1,
+     "w": "is"
+    },
+    {
+     "t": 7.638,
+     "d": 0.063,
+     "w": "a"
+    },
+    {
+     "t": 7.713,
+     "d": 0.538,
+     "w": "trademark"
+    },
+    {
+     "t": 8.263,
+     "d": 0.075,
+     "w": "of"
+    },
+    {
+     "t": 8.35,
+     "d": 0.15,
+     "w": "its"
+    },
+    {
+     "t": 8.513,
+     "d": 0.438,
+     "w": "owner"
+    }
+   ],
+   "spans": [
+    [
+     "Cloudflare, Notion,",
+     0.08,
+     1.6
+    ],
+    [
+     "Figma, and VS Code.",
+     1.66,
+     3.41
+    ],
+    [
+     "Each file comes from Wikimedia Commons,",
+     4.16,
+     6.51
+    ],
+    [
+     "and each mark is a trademark of its owner.",
+     6.71,
+     9.05
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Here is the receipt:   the exact file,   and where it came from.",
+   "pills": [
+    "Here is the receipt:",
+    "the exact file,",
+    "and where it came from."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 4.32,
+   "dur_wav": 4.32,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.25,
+     "w": "Here"
+    },
+    {
+     "t": 0.362,
+     "d": 0.125,
+     "w": "is"
+    },
+    {
+     "t": 0.5,
+     "d": 0.087,
+     "w": "the"
+    },
+    {
+     "t": 0.6,
+     "d": 0.438,
+     "w": "receipt"
+    },
+    {
+     "t": 1.225,
+     "d": 0.075,
+     "w": "the"
+    },
+    {
+     "t": 1.312,
+     "d": 0.463,
+     "w": "exact"
+    },
+    {
+     "t": 1.788,
+     "d": 0.438,
+     "w": "file"
+    },
+    {
+     "t": 2.4,
+     "d": 0.113,
+     "w": "and"
+    },
+    {
+     "t": 2.525,
+     "d": 0.163,
+     "w": "where"
+    },
+    {
+     "t": 2.7,
+     "d": 0.075,
+     "w": "it"
+    },
+    {
+     "t": 2.788,
+     "d": 0.237,
+     "w": "came"
+    },
+    {
+     "t": 3.038,
+     "d": 0.388,
+     "w": "from"
+    }
+   ],
+   "spans": [
+    [
+     "Here is the receipt:",
+     0.08,
+     1.14
+    ],
+    [
+     "the exact file,",
+     1.21,
+     2.32
+    ],
+    [
+     "and where it came from.",
+     2.38,
+     3.53
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Nothing here is a font pretending to be a logo.",
+   "pills": [
+    "Nothing here is a font pretending to be a logo."
+   ],
+   "mode": "word-exact",
+   "dur_mp3": 3.6,
+   "dur_wav": 3.6,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.438,
+     "w": "Nothing"
+    },
+    {
+     "t": 0.55,
+     "d": 0.237,
+     "w": "here"
+    },
+    {
+     "t": 0.8,
+     "d": 0.1,
+     "w": "is"
+    },
+    {
+     "t": 0.912,
+     "d": 0.075,
+     "w": "a"
+    },
+    {
+     "t": 1.0,
+     "d": 0.375,
+     "w": "font"
+    },
+    {
+     "t": 1.387,
+     "d": 0.487,
+     "w": "pretending"
+    },
+    {
+     "t": 1.887,
+     "d": 0.075,
+     "w": "to"
+    },
+    {
+     "t": 1.975,
+     "d": 0.113,
+     "w": "be"
+    },
+    {
+     "t": 2.1,
+     "d": 0.075,
+     "w": "a"
+    },
+    {
+     "t": 2.188,
+     "d": 0.525,
+     "w": "logo"
+    }
+   ],
+   "spans": [
+    [
+     "Nothing here is a font pretending to be a logo.",
+     0.08,
+     2.81
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "Cloudflare_Logo": {
+  "title": "File:Cloudflare Logo.svg",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Cloudflare_Logo.svg",
+  "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cloudflare_Logo.svg/960px-Cloudflare_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Cloudflare",
+  "credit": "Own work using: <a rel=\"nofollow\" class=\"external free\" href=\"https://www.cloudflare.com/logo/\">https://www.cloudflare.com/logo/</a>",
+  "mime": "image/svg+xml",
+  "bytes": 21355
+ },
+ "Notion-logo": {
+  "title": "File:Notion-logo.svg",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Notion-logo.svg",
+  "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Notion-logo.svg/960px-Notion-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Notion Labs, Inc.",
+  "credit": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.notion.so\">Notion</a>",
+  "mime": "image/svg+xml",
+  "bytes": 20572
+ },
+ "Figma-logo": {
+  "title": "File:Figma-logo.svg",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Figma-logo.svg",
+  "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Figma-logo.svg/960px-Figma-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Figma",
+  "credit": "figma.com",
+  "mime": "image/svg+xml",
+  "bytes": 39728
+ },
+ "Visual_Studio_Code_1.35_icon": {
+  "title": "File:Visual Studio Code 1.35 icon.svg",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Visual_Studio_Code_1.35_icon.svg",
+  "direct_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/960px-Visual_Studio_Code_1.35_icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/Microsoft\" class=\"extiw\" title=\"w:Microsoft\">Microsoft</a>",
+  "credit": "<a rel=\"nofollow\" class=\"external free\" href=\"https://code.visualstudio.com/brand\">https://code.visualstudio.com/brand</a>",
+  "mime": "image/svg+xml",
+  "bytes": 53221
+ }
+}

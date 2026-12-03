@@ -1,0 +1,80 @@
+{
+ "fps": 24,
+ "lead": 0.12,
+ "tail": 0.08,
+ "staticBg": true,
+ "zoomSteps": 60,
+ "logos": {},
+ "scenes": [
+  {
+   "type": "beat",
+   "header": "Vaccines",
+   "say": "Your immune system has to learn a virus."
+  },
+  {
+   "type": "beat",
+   "header": "The lesson",
+   "say": "A vaccine is that lesson: a harmless piece."
+  },
+  {
+   "type": "beat",
+   "header": "The antigen",
+   "say": "That piece is called an antigen."
+  },
+  {
+   "type": "beat",
+   "header": "Safe by design",
+   "say": "It cannot cause the disease."
+  },
+  {
+   "type": "beat",
+   "header": "Step 2",
+   "say": "Immune cells pick it up"
+  },
+  {
+   "type": "beat",
+   "header": "The lymph node",
+   "say": "and carry it to a lymph node."
+  },
+  {
+   "type": "beat",
+   "header": "Waiting there",
+   "say": "B cells and T cells are already waiting."
+  },
+  {
+   "type": "beat",
+   "header": "Step 3",
+   "say": "B cells make antibodies"
+  },
+  {
+   "type": "beat",
+   "header": "Step 3",
+   "say": "that lock onto that antigen."
+  },
+  {
+   "type": "beat",
+   "header": "Killers",
+   "say": "T cells destroy the infected cell."
+  },
+  {
+   "type": "beat",
+   "header": "Memory",
+   "say": "Some of them stay as memory cells."
+  },
+  {
+   "type": "beat",
+   "header": "Second exposure",
+   "say": "If the real virus arrives,"
+  },
+  {
+   "type": "beat",
+   "header": "Second exposure",
+   "say": "antibodies are already waiting."
+  },
+  {
+   "type": "beat",
+   "header": "Why it works",
+   "say": "So the second time, you do not get sick."
+  }
+ ]
+}

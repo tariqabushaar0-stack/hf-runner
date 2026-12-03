@@ -1,0 +1,778 @@
+{
+ "voice": "en-US-AriaNeural",
+ "scenes": [
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Not stored. Measured, every second.",
+   "pills": [
+    "Not stored.",
+    "Measured, every second."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 3.288,
+   "dur_wav": 2.905,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.269,
+     "w": "Not"
+    },
+    {
+     "t": 0.367,
+     "d": 0.433,
+     "w": "stored"
+    },
+    {
+     "t": 1.452,
+     "d": 0.394,
+     "w": "Measured"
+    },
+    {
+     "t": 1.962,
+     "d": 0.192,
+     "w": "every"
+    },
+    {
+     "t": 2.163,
+     "d": 0.442,
+     "w": "second"
+    }
+   ],
+   "spans": [
+    [
+     "Not stored.",
+     0.07,
+     0.9
+    ],
+    [
+     "Measured, every second.",
+     1.43,
+     2.71
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Thirty-one satellites six planes, twice a day.",
+   "pills": [
+    "Thirty-one satellites",
+    "six planes, twice a day."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 3.072,
+   "dur_wav": 2.686,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.442,
+     "w": "Thirty-one"
+    },
+    {
+     "t": 0.54,
+     "d": 0.452,
+     "w": "satellites"
+    },
+    {
+     "t": 1.002,
+     "d": 0.202,
+     "w": "six"
+    },
+    {
+     "t": 1.213,
+     "d": 0.365,
+     "w": "planes"
+    },
+    {
+     "t": 1.742,
+     "d": 0.24,
+     "w": "twice"
+    },
+    {
+     "t": 1.992,
+     "d": 0.067,
+     "w": "a"
+    },
+    {
+     "t": 2.069,
+     "d": 0.317,
+     "w": "day"
+    }
+   ],
+   "spans": [
+    [
+     "Thirty-one satellites",
+     0.07,
+     0.92
+    ],
+    [
+     "six planes, twice a day.",
+     0.98,
+     2.49
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Its clock and its orbit to the nanosecond.",
+   "pills": [
+    "Its clock and its orbit",
+    "to the nanosecond."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.52,
+   "dur_wav": 2.138,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.183,
+     "w": "Its"
+    },
+    {
+     "t": 0.281,
+     "d": 0.288,
+     "w": "clock"
+    },
+    {
+     "t": 0.579,
+     "d": 0.077,
+     "w": "and"
+    },
+    {
+     "t": 0.665,
+     "d": 0.096,
+     "w": "its"
+    },
+    {
+     "t": 0.771,
+     "d": 0.279,
+     "w": "orbit"
+    },
+    {
+     "t": 1.06,
+     "d": 0.067,
+     "w": "to"
+    },
+    {
+     "t": 1.137,
+     "d": 0.077,
+     "w": "the"
+    },
+    {
+     "t": 1.223,
+     "d": 0.615,
+     "w": "nanosecond"
+    }
+   ],
+   "spans": [
+    [
+     "Its clock and its orbit",
+     0.07,
+     0.98
+    ],
+    [
+     "to the nanosecond.",
+     1.04,
+     1.94
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "It takes 0.067 seconds to arrive.",
+   "pills": [
+    "It takes 0.067 seconds",
+    "to arrive."
+   ],
+   "mode": "word-grouped",
+   "job_id": null,
+   "dur_mp3": 3.336,
+   "dur_wav": 2.965,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.144,
+     "w": "It"
+    },
+    {
+     "t": 0.242,
+     "d": 0.221,
+     "w": "takes"
+    },
+    {
+     "t": 0.473,
+     "d": 1.635,
+     "w": "0.067 seconds"
+    },
+    {
+     "t": 2.117,
+     "d": 0.087,
+     "w": "to"
+    },
+    {
+     "t": 2.213,
+     "d": 0.452,
+     "w": "arrive"
+    }
+   ],
+   "spans": [
+    [
+     "It takes 0.067 seconds",
+     0.07,
+     2.04
+    ],
+    [
+     "to arrive.",
+     2.1,
+     2.77
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "One nanosecond late thirty centimetres off.",
+   "pills": [
+    "One nanosecond late",
+    "thirty centimetres off."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.784,
+   "dur_wav": 2.408,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.24,
+     "w": "One"
+    },
+    {
+     "t": 0.338,
+     "d": 0.548,
+     "w": "nanosecond"
+    },
+    {
+     "t": 0.896,
+     "d": 0.183,
+     "w": "late"
+    },
+    {
+     "t": 1.088,
+     "d": 0.221,
+     "w": "thirty"
+    },
+    {
+     "t": 1.319,
+     "d": 0.471,
+     "w": "centimetres"
+    },
+    {
+     "t": 1.8,
+     "d": 0.308,
+     "w": "off"
+    }
+   ],
+   "spans": [
+    [
+     "One nanosecond late",
+     0.07,
+     1.01
+    ],
+    [
+     "thirty centimetres off.",
+     1.07,
+     2.21
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Quartz, not caesium.",
+   "pills": [
+    "Quartz, not caesium."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 1.944,
+   "dur_wav": 1.571,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.394,
+     "w": "Quartz"
+    },
+    {
+     "t": 0.569,
+     "d": 0.221,
+     "w": "not"
+    },
+    {
+     "t": 0.8,
+     "d": 0.471,
+     "w": "caesium"
+    }
+   ],
+   "spans": [
+    [
+     "Quartz, not caesium.",
+     0.07,
+     1.37
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Three satellites pin you to two points.",
+   "pills": [
+    "Three satellites pin you",
+    "to two points."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.424,
+   "dur_wav": 2.042,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.192,
+     "w": "Three"
+    },
+    {
+     "t": 0.29,
+     "d": 0.481,
+     "w": "satellites"
+    },
+    {
+     "t": 0.781,
+     "d": 0.163,
+     "w": "pin"
+    },
+    {
+     "t": 0.954,
+     "d": 0.087,
+     "w": "you"
+    },
+    {
+     "t": 1.05,
+     "d": 0.067,
+     "w": "to"
+    },
+    {
+     "t": 1.127,
+     "d": 0.163,
+     "w": "two"
+    },
+    {
+     "t": 1.3,
+     "d": 0.442,
+     "w": "points"
+    }
+   ],
+   "spans": [
+    [
+     "Three satellites pin you",
+     0.07,
+     0.97
+    ],
+    [
+     "to two points.",
+     1.03,
+     1.84
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "The fourth solves your clock not position.",
+   "pills": [
+    "The fourth solves your clock",
+    "not position."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.496,
+   "dur_wav": 2.11,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.125,
+     "w": "The"
+    },
+    {
+     "t": 0.223,
+     "d": 0.24,
+     "w": "fourth"
+    },
+    {
+     "t": 0.473,
+     "d": 0.269,
+     "w": "solves"
+    },
+    {
+     "t": 0.752,
+     "d": 0.087,
+     "w": "your"
+    },
+    {
+     "t": 0.848,
+     "d": 0.298,
+     "w": "clock"
+    },
+    {
+     "t": 1.156,
+     "d": 0.192,
+     "w": "not"
+    },
+    {
+     "t": 1.358,
+     "d": 0.452,
+     "w": "position"
+    }
+   ],
+   "spans": [
+    [
+     "The fourth solves your clock",
+     0.07,
+     1.08
+    ],
+    [
+     "not position.",
+     1.14,
+     1.91
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Orbiting clocks gain 38 microseconds daily.",
+   "pills": [
+    "Orbiting clocks gain",
+    "38 microseconds daily."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 3.048,
+   "dur_wav": 2.657,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.337,
+     "w": "Orbiting"
+    },
+    {
+     "t": 0.435,
+     "d": 0.317,
+     "w": "clocks"
+    },
+    {
+     "t": 0.762,
+     "d": 0.212,
+     "w": "gain"
+    },
+    {
+     "t": 0.983,
+     "d": 0.413,
+     "w": "38"
+    },
+    {
+     "t": 1.406,
+     "d": 0.577,
+     "w": "microseconds"
+    },
+    {
+     "t": 1.992,
+     "d": 0.365,
+     "w": "daily"
+    }
+   ],
+   "spans": [
+    [
+     "Orbiting clocks gain",
+     0.07,
+     0.9
+    ],
+    [
+     "38 microseconds daily.",
+     0.96,
+     2.46
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Uncorrected eleven km a day.",
+   "pills": [
+    "Uncorrected",
+    "eleven km a day."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.328,
+   "dur_wav": 1.946,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.529,
+     "w": "Uncorrected"
+    },
+    {
+     "t": 0.627,
+     "d": 0.327,
+     "w": "eleven"
+    },
+    {
+     "t": 0.963,
+     "d": 0.308,
+     "w": "km"
+    },
+    {
+     "t": 1.281,
+     "d": 0.048,
+     "w": "a"
+    },
+    {
+     "t": 1.338,
+     "d": 0.308,
+     "w": "day"
+    }
+   ],
+   "spans": [
+    [
+     "Uncorrected",
+     0.07,
+     0.55
+    ],
+    [
+     "eleven km a day.",
+     0.61,
+     1.75
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "1978 launched, 1995 operational. 2000 unlocked.",
+   "pills": [
+    "1978 launched, 1995 operational.",
+    "2000 unlocked."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 5.304,
+   "dur_wav": 4.915,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.904,
+     "w": "1978"
+    },
+    {
+     "t": 1.002,
+     "d": 0.356,
+     "w": "launched"
+    },
+    {
+     "t": 1.502,
+     "d": 0.827,
+     "w": "1995"
+    },
+    {
+     "t": 2.338,
+     "d": 0.606,
+     "w": "operational"
+    },
+    {
+     "t": 3.606,
+     "d": 0.529,
+     "w": "2000"
+    },
+    {
+     "t": 4.144,
+     "d": 0.471,
+     "w": "unlocked"
+    }
+   ],
+   "spans": [
+    [
+     "1978 launched, 1995 operational.",
+     0.07,
+     3.04
+    ],
+    [
+     "2000 unlocked.",
+     3.59,
+     4.71
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "45 metres down to 6.3.",
+   "pills": [
+    "45 metres",
+    "down to 6.3."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.712,
+   "dur_wav": 2.331,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.51,
+     "w": "45"
+    },
+    {
+     "t": 0.608,
+     "d": 0.308,
+     "w": "metres"
+    },
+    {
+     "t": 0.925,
+     "d": 0.212,
+     "w": "down"
+    },
+    {
+     "t": 1.146,
+     "d": 0.067,
+     "w": "to"
+    },
+    {
+     "t": 1.223,
+     "d": 0.808,
+     "w": "6.3"
+    }
+   ],
+   "spans": [
+    [
+     "45 metres",
+     0.07,
+     0.85
+    ],
+    [
+     "down to 6.3.",
+     0.91,
+     2.13
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "A phone: 4.9 metres open sky.",
+   "pills": [
+    "A phone: 4.9 metres",
+    "open sky."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 2.952,
+   "dur_wav": 2.561,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.106,
+     "w": "A"
+    },
+    {
+     "t": 0.204,
+     "d": 0.298,
+     "w": "phone"
+    },
+    {
+     "t": 0.694,
+     "d": 0.596,
+     "w": "4.9"
+    },
+    {
+     "t": 1.3,
+     "d": 0.308,
+     "w": "metres"
+    },
+    {
+     "t": 1.617,
+     "d": 0.24,
+     "w": "open"
+    },
+    {
+     "t": 1.867,
+     "d": 0.394,
+     "w": "sky"
+    }
+   ],
+   "spans": [
+    [
+     "A phone: 4.9 metres",
+     0.07,
+     1.54
+    ],
+    [
+     "open sky.",
+     1.6,
+     2.36
+    ]
+   ]
+  },
+  {
+   "voice": "en-US-AriaNeural",
+   "say": "Standard: two metres 95% of the time.",
+   "pills": [
+    "Standard: two metres",
+    "95% of the time."
+   ],
+   "mode": "word-exact",
+   "job_id": null,
+   "dur_mp3": 3.144,
+   "dur_wav": 2.773,
+   "words": [
+    {
+     "t": 0.088,
+     "d": 0.452,
+     "w": "Standard"
+    },
+    {
+     "t": 0.733,
+     "d": 0.163,
+     "w": "two"
+    },
+    {
+     "t": 0.906,
+     "d": 0.308,
+     "w": "metres"
+    },
+    {
+     "t": 1.223,
+     "d": 0.75,
+     "w": "95%"
+    },
+    {
+     "t": 1.983,
+     "d": 0.058,
+     "w": "of"
+    },
+    {
+     "t": 2.05,
+     "d": 0.058,
+     "w": "the"
+    },
+    {
+     "t": 2.117,
+     "d": 0.356,
+     "w": "time"
+    }
+   ],
+   "spans": [
+    [
+     "Standard: two metres",
+     0.07,
+     1.14
+    ],
+    [
+     "95% of the time.",
+     1.2,
+     2.57
+    ]
+   ]
+  }
+ ]
+}

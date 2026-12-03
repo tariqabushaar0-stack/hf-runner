@@ -1,0 +1,3 @@
+#!/bin/sh
+# User-space launcher for Chrome for Testing (no system install, no sudo).
+exec "/home/tariq/.hermes/profiles/reels-instinct/demo-template/.chrome/chrome-linux64/chrome" "$@"

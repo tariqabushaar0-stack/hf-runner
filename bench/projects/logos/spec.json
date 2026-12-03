@@ -1,0 +1,35 @@
+{
+ "fps": 24,
+ "lead": 0.15,
+ "tail": 0.1,
+ "staticBg": true,
+ "zoomSteps": 60,
+ "logos": {
+  "cf": "assets/brand/Cloudflare_Logo.png",
+  "notion": "assets/brand/Notion-logo.png",
+  "figma": "assets/brand/Figma-logo.png",
+  "vscode": "assets/brand/Visual_Studio_Code_1.35_icon.png"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "header": "Real files",
+   "say": "Four logos. | Not redrawn, not typed. | Each one is a real file | from Wikimedia Commons."
+  },
+  {
+   "type": "grid",
+   "header": "The four",
+   "say": "Cloudflare, Notion, | Figma, and VS Code. | Each file comes from Wikimedia Commons, | and each mark is a trademark of its owner."
+  },
+  {
+   "type": "receipt",
+   "header": "Receipts",
+   "say": "Here is the receipt: | the exact file, | and where it came from."
+  },
+  {
+   "type": "close",
+   "header": "No placeholders",
+   "say": "Nothing here is a font pretending to be a logo."
+  }
+ ]
+}

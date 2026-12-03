@@ -1,0 +1,90 @@
+{
+ "fps": 24,
+ "lead": 0.12,
+ "tail": 0.08,
+ "staticBg": true,
+ "zoomSteps": 60,
+ "logos": {
+  "city": "assets/gps-city.png",
+  "street": "assets/gps-street.png"
+ },
+ "scenes": [
+  {
+   "type": "beat",
+   "header": "01",
+   "say": "Not stored.|Measured, every second."
+  },
+  {
+   "type": "beat",
+   "header": "02",
+   "say": "Thirty-one satellites|six planes, twice a day."
+  },
+  {
+   "type": "beat",
+   "header": "03",
+   "say": "Its clock and its orbit|to the nanosecond."
+  },
+  {
+   "type": "beat",
+   "header": "04",
+   "say": "It takes 0.067 seconds|to arrive."
+  },
+  {
+   "type": "beat",
+   "header": "05",
+   "say": "One nanosecond late|thirty centimetres off."
+  },
+  {
+   "type": "beat",
+   "header": "06",
+   "say": "Quartz, not caesium."
+  },
+  {
+   "type": "beat",
+   "header": "07",
+   "say": "Three satellites pin you|to two points."
+  },
+  {
+   "type": "beat",
+   "header": "08",
+   "say": "The fourth solves your clock|not position."
+  },
+  {
+   "type": "beat",
+   "header": "09",
+   "say": "Orbiting clocks gain|38 microseconds daily."
+  },
+  {
+   "type": "beat",
+   "header": "10",
+   "say": "Uncorrected|eleven km a day."
+  },
+  {
+   "type": "beat",
+   "header": "11",
+   "say": "1978 launched, 1995 operational.|2000 unlocked."
+  },
+  {
+   "type": "beat",
+   "header": "12",
+   "say": "45 metres|down to 6.3."
+  },
+  {
+   "type": "beat",
+   "header": "13",
+   "say": "A phone: 4.9 metres|open sky."
+  },
+  {
+   "type": "beat",
+   "header": "14",
+   "say": "Standard: two metres|95% of the time."
+  }
+ ],
+ "rate": "+30%",
+ "tts": {
+  "backend": "edge",
+  "lang": "en",
+  "parked_voice": "the_librarian",
+  "colab_parked": "2026-12-02 22:10 owner decision"
+ }
+}
