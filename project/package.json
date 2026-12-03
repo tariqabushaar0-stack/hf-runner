@@ -1,11 +1,11 @@
 {
-  "name": "mutah-hf-v2",
+  "name": "tariq711-hf",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "npx --yes hyperframes@0.9.106 preview",
     "check": "npx --yes hyperframes@0.9.106 check",
-    "lint": "npx --yes hyperframes@0.9.106 lint",
-    "render": "node tools/render.mjs"
+    "render": "npx --yes hyperframes@0.9.106 render",
+    "publish": "npx --yes hyperframes@0.9.106 publish"
   }
 }
