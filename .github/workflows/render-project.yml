@@ -1,0 +1,81 @@
+name: render-project
+
+# Bench-project render (the reels-instinct bot's own engine).
+# RENDER ONLY: the project's voice is produced locally and arrives staged in
+# bench/out/mix.wav + bench/src/config.js. This workflow never runs tts.py
+# and never generates voice — it runs build.sh (frames + mux) and the gate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "bench project name (bench/projects/<project>)"
+        required: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pillow (tools/check.py imports PIL — the only pip dep on this path)
+        run: pip install --quiet Pillow
+      - name: ffmpeg (static build, apt fallback)
+        run: |
+          if curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz; then
+            tar -xJf /tmp/ff.tar.xz -C /tmp
+            sudo install -m755 /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
+          else
+            sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - name: Chrome for the bench (runner checkout only — the bench itself is never edited)
+        run: |
+          CHROME=""
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null 2>&1; then CHROME=$(command -v "$c"); break; fi
+          done
+          if [ -z "$CHROME" ]; then
+            VER=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | python3 -c "import json,sys; print(json.load(sys.stdin)['channels']['Stable']['version'])")
+            curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-linux64.zip" -o /tmp/chrome.zip
+            sudo apt-get update -qq && sudo apt-get install -y -qq unzip >/dev/null
+            unzip -q /tmp/chrome.zip -d /tmp
+            CHROME=/tmp/chrome-linux64/chrome
+          fi
+          echo "chrome: $CHROME"
+          # The bench wrapper hardcodes the laptop's Chrome-for-Testing path.
+          # Repoint it HERE, in the runner checkout only.
+          printf '#!/bin/sh\nexec "%s" "$@"\n' "$CHROME" > bench/bin/google-chrome
+          chmod +x bench/bin/google-chrome
+          bench/bin/google-chrome --version
+      - name: Verify staged voice inputs (fail fast if the voice is not staged)
+        run: |
+          test -s bench/out/mix.wav
+          test -f bench/src/config.js
+          test -f "bench/projects/${{ inputs.project }}/spec.json"
+          cmp bench/spec.json "bench/projects/${{ inputs.project }}/spec.json"
+      - name: Render frames + mux (build.sh only — no voice step exists on this path)
+        working-directory: bench
+        run: ./build.sh 720
+      - name: Gate
+        working-directory: bench
+        run: python3 tools/check.py video_720.mp4 --config src/config.js --sheet out/contact.jpg
+      - name: Collect the project video
+        run: |
+          cp bench/video_720.mp4 "bench/projects/${{ inputs.project }}/video_720.mp4"
+          ls -la "bench/projects/${{ inputs.project }}/video_720.mp4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video
+          path: |
+            bench/projects/${{ inputs.project }}/video_720.mp4
+            bench/out/check.json
+          if-no-files-found: warn
+          retention-days: 3
