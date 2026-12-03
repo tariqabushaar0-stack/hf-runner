@@ -1,0 +1,22 @@
+@font-face{font-family:Kufi;src:url(assets/fonts/NotoKufiArabic-Bold.ttf);font-weight:700;font-display:block}
+@font-face{font-family:Kufi;src:url(assets/fonts/NotoKufiArabic-Black.ttf);font-weight:900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#091a24}
+#root{width:1080px;height:1920px;position:relative;isolation:isolate;overflow:hidden;background:#091a24;color:#fff2dc;font-family:Kufi,sans-serif;direction:rtl}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden;background:#0d2330}
+.art{position:absolute;width:1080px;height:1920px;inset:0;display:block;overflow:hidden}
+.art text{font-family:Kufi,sans-serif;font-weight:700;direction:rtl;unicode-bidi:plaintext}
+.world{transform-origin:540px 960px}
+.topshade{position:absolute;inset:0;background:linear-gradient(180deg,#081b28e8,transparent 29%,transparent 61%,#081b28d4 88%,#081b28ff);pointer-events:none}
+.heading{position:absolute;top:80px;right:76px;left:76px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:right;pointer-events:none}
+.chapter{font-size:27px;display:flex;align-items:center;gap:14px;color:#f4d09b}
+.chapter span:first-child{font:700 27px Arial,sans-serif;direction:ltr;color:#f1d39b;border-right:3px solid #daae70;padding-right:13px}
+.heading h2{font-size:69px;line-height:1.56;color:#fff1d6;font-weight:900;text-shadow:0 4px 18px #00131ab0}
+.heading .bar{width:90px;height:4px;background:#d9aa68;margin:1px 0 4px}
+.heading small{font-size:32px;line-height:1.6;color:#f5d8a6}
+.open .heading h2,.final .heading h2{font-size:95px}
+.open .heading,.final .heading{top:125px}
+.caption{position:absolute;left:64px;right:64px;bottom:154px;z-index:100;opacity:0;text-align:center;display:flex;justify-content:center}
+.caption span{font-weight:700;line-height:1.65;font-size:50px;display:inline-block;max-width:100%;padding:18px 24px 21px;background:#061a26e8;border-bottom:3px solid #cda772;box-shadow:0 14px 36px #0005;border-radius:12px;color:#fffaf0;text-shadow:0 2px 5px #0007}
+.footer{position:absolute;z-index:101;left:76px;right:76px;bottom:72px;display:flex;align-items:center;gap:16px;direction:ltr;color:#b8a989;font:700 23px Arial,sans-serif}
+.footer .track{height:3px;background:#d3c1a333;flex:1}.footer .fill{height:100%;background:#e9b878;transform-origin:left;transform:scaleX(0)}
+.footer .serial{letter-spacing:2px}.notice{position:absolute;left:80px;right:80px;bottom:450px;color:#f8e3ba;font-size:27px;text-align:center;background:#0c212dc9;padding:6px 15px;border-radius:7px}

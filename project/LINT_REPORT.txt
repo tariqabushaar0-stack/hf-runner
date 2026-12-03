@@ -1,0 +1,34 @@
+
+> lint
+> npm exec --yes --package=hyperframes@0.9.106 -- hyperframes lint
+
+◆  Linting pharos-ar/index.html
+
+  ⚠ timeline_track_too_dense: This HTML file has 12 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.
+    Fix: Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:24:1] nested_structure_needs_subcomposition [shot0]: <div id="shot0"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot0"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:40:1] nested_structure_needs_subcomposition [shot1]: <div id="shot1"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot1"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:55:1] nested_structure_needs_subcomposition [shot2]: <div id="shot2"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot2"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:70:1] nested_structure_needs_subcomposition [shot3]: <div id="shot3"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot3"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:85:1] nested_structure_needs_subcomposition [shot4]: <div id="shot4"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot4"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:101:1] nested_structure_needs_subcomposition [shot5]: <div id="shot5"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot5"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:117:1] nested_structure_needs_subcomposition [shot6]: <div id="shot6"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot6"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:132:1] nested_structure_needs_subcomposition [shot7]: <div id="shot7"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot7"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:147:1] nested_structure_needs_subcomposition [shot8]: <div id="shot8"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot8"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:162:1] nested_structure_needs_subcomposition [shot9]: <div id="shot9"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot9"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:177:1] nested_structure_needs_subcomposition [shot10]: <div id="shot10"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="shot10"> and its contents into a sub-composition file and mount it with data-composition-src.
+  ⚠ [/home/tariq/Desktop/Stage/pharos-ar/index.html:193:1] nested_structure_needs_subcomposition [footer]: <div id="footer"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="footer"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 13 warning(s)
