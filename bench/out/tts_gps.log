@@ -1,0 +1,43 @@
+scene 1:  2.91s  words= 5  pills=2  word-exact
+     0.07- 0.90  Not stored.
+     1.43- 2.71  Measured, every second.
+scene 2:  2.69s  words= 7  pills=2  word-exact
+     0.07- 0.92  Thirty-one satellites
+     0.98- 2.49  six planes, twice a day.
+scene 3:  2.14s  words= 8  pills=2  word-exact
+     0.07- 0.98  Its clock and its orbit
+     1.04- 1.94  to the nanosecond.
+scene 4:  2.97s  words= 5  pills=2  word-grouped
+     0.07- 2.04  It takes 0.067 seconds
+     2.10- 2.77  to arrive.
+scene 5:  2.41s  words= 6  pills=2  word-exact
+     0.07- 1.01  One nanosecond late
+     1.07- 2.21  thirty centimetres off.
+scene 6:  1.57s  words= 3  pills=1  word-exact
+     0.07- 1.37  Quartz, not caesium.
+scene 7:  2.04s  words= 7  pills=2  word-exact
+     0.07- 0.97  Three satellites pin you
+     1.03- 1.84  to two points.
+scene 8:  2.11s  words= 7  pills=2  word-exact
+     0.07- 1.08  The fourth solves your clock
+     1.14- 1.91  not position.
+scene 9:  2.66s  words= 6  pills=2  word-exact
+     0.07- 0.90  Orbiting clocks gain
+     0.96- 2.46  38 microseconds daily.
+scene 10:  1.95s  words= 5  pills=2  word-exact
+     0.07- 0.55  Uncorrected
+     0.61- 1.75  eleven km a day.
+scene 11:  4.92s  words= 6  pills=2  word-exact
+     0.07- 3.04  1978 launched, 1995 operational.
+     3.59- 4.71  2000 unlocked.
+scene 12:  2.33s  words= 5  pills=2  word-exact
+     0.07- 0.85  45 metres
+     0.91- 2.13  down to 6.3.
+scene 13:  2.56s  words= 6  pills=2  word-exact
+     0.07- 1.54  A phone: 4.9 metres
+     1.60- 2.36  open sky.
+scene 14:  2.77s  words= 7  pills=2  word-exact
+     0.07- 1.14  Standard: two metres
+     1.20- 2.57  95% of the time.
+
+VOICE=en-US-AriaNeural  scenes=14  speech=36.01s  projected video=38.81s -> out/words.json

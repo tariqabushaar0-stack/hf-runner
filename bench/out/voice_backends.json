@@ -1,0 +1,158 @@
+{
+ "requested": "colab",
+ "used": "edge",
+ "fallback": true,
+ "stall_guard_s": 600.0,
+ "clips": [
+  {
+   "clip": "vo1.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.133
+  },
+  {
+   "clip": "vo2.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.253
+  },
+  {
+   "clip": "vo3.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.877
+  },
+  {
+   "clip": "vo4.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.921
+  },
+  {
+   "clip": "vo5.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.997
+  },
+  {
+   "clip": "vo6.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.407
+  },
+  {
+   "clip": "vo7.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.921
+  },
+  {
+   "clip": "vo8.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.499
+  },
+  {
+   "clip": "vo9.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.153
+  },
+  {
+   "clip": "vo10.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.849
+  },
+  {
+   "clip": "vo11.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 3.927
+  },
+  {
+   "clip": "vo12.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.848
+  },
+  {
+   "clip": "vo13.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.863
+  },
+  {
+   "clip": "vo14.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.591
+  },
+  {
+   "clip": "vo15.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.8
+  },
+  {
+   "clip": "vo16.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 4.156
+  },
+  {
+   "clip": "vo17.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.265
+  },
+  {
+   "clip": "vo18.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.622
+  },
+  {
+   "clip": "vo19.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.838
+  },
+  {
+   "clip": "vo20.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.002
+  },
+  {
+   "clip": "vo21.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.705
+  },
+  {
+   "clip": "vo22.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.201
+  },
+  {
+   "clip": "vo23.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.12
+  },
+  {
+   "clip": "vo24.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 2.178
+  },
+  {
+   "clip": "vo25.wav",
+   "backend": "edge",
+   "job_id": null,
+   "dur": 1.837
+  }
+ ]
+}

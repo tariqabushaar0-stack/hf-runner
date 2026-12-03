@@ -1,0 +1,157 @@
+{
+ "clips": [
+  {
+   "clip": "vo1.wav",
+   "dur": 2.133,
+   "tail": 0.239,
+   "head": 0.0
+  },
+  {
+   "clip": "vo2.wav",
+   "dur": 2.253,
+   "tail": 0.261,
+   "head": 0.0
+  },
+  {
+   "clip": "vo3.wav",
+   "dur": 1.877,
+   "tail": 0.264,
+   "head": 0.0
+  },
+  {
+   "clip": "vo4.wav",
+   "dur": 1.921,
+   "tail": 0.291,
+   "head": 0.0
+  },
+  {
+   "clip": "vo5.wav",
+   "dur": 1.997,
+   "tail": 0.247,
+   "head": 0.0
+  },
+  {
+   "clip": "vo6.wav",
+   "dur": 2.407,
+   "tail": 0.199,
+   "head": 0.0
+  },
+  {
+   "clip": "vo7.wav",
+   "dur": 1.921,
+   "tail": 0.282,
+   "head": 0.0
+  },
+  {
+   "clip": "vo8.wav",
+   "dur": 2.499,
+   "tail": 0.215,
+   "head": 0.0
+  },
+  {
+   "clip": "vo9.wav",
+   "dur": 2.153,
+   "tail": 0.293,
+   "head": 0.0
+  },
+  {
+   "clip": "vo10.wav",
+   "dur": 1.849,
+   "tail": 0.269,
+   "head": 0.0
+  },
+  {
+   "clip": "vo11.wav",
+   "dur": 3.927,
+   "tail": 0.285,
+   "head": 0.0
+  },
+  {
+   "clip": "vo12.wav",
+   "dur": 1.849,
+   "tail": 0.25,
+   "head": 0.0
+  },
+  {
+   "clip": "vo13.wav",
+   "dur": 2.863,
+   "tail": 0.252,
+   "head": 0.0
+  },
+  {
+   "clip": "vo14.wav",
+   "dur": 2.591,
+   "tail": 0.285,
+   "head": 0.0
+  },
+  {
+   "clip": "vo15.wav",
+   "dur": 2.8,
+   "tail": 0.26,
+   "head": 0.0
+  },
+  {
+   "clip": "vo16.wav",
+   "dur": 4.156,
+   "tail": 0.258,
+   "head": 0.0
+  },
+  {
+   "clip": "vo17.wav",
+   "dur": 2.265,
+   "tail": 0.282,
+   "head": 0.0
+  },
+  {
+   "clip": "vo18.wav",
+   "dur": 2.622,
+   "tail": 0.247,
+   "head": 0.0
+  },
+  {
+   "clip": "vo19.wav",
+   "dur": 2.838,
+   "tail": 0.287,
+   "head": 0.0
+  },
+  {
+   "clip": "vo20.wav",
+   "dur": 2.002,
+   "tail": 0.27,
+   "head": 0.0
+  },
+  {
+   "clip": "vo21.wav",
+   "dur": 2.705,
+   "tail": 0.252,
+   "head": 0.0
+  },
+  {
+   "clip": "vo22.wav",
+   "dur": 2.201,
+   "tail": 0.243,
+   "head": 0.0
+  },
+  {
+   "clip": "vo23.wav",
+   "dur": 2.12,
+   "tail": 0.255,
+   "head": 0.0
+  },
+  {
+   "clip": "vo24.wav",
+   "dur": 2.178,
+   "tail": 0.227,
+   "head": 0.0
+  },
+  {
+   "clip": "vo25.wav",
+   "dur": 1.837,
+   "tail": 0.293,
+   "head": 0.0
+  }
+ ],
+ "limit": 0.35,
+ "over": [],
+ "max_tail": 0.293
+}

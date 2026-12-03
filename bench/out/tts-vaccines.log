@@ -1,0 +1,44 @@
+scene 1:  3.24s  words= 8  pills=2  word-exact
+     0.08- 1.03  Your immune system
+     1.09- 2.48  has to learn a virus
+scene 2:  2.21s  words= 5  pills=1  word-exact
+     0.08- 1.43  before it can fight it.
+scene 3:  2.54s  words= 5  pills=1  word-exact
+     0.08- 1.76  A vaccine is that lesson:
+scene 4:  2.78s  words= 6  pills=1  word-exact
+     0.08- 2.00  a harmless piece of the pathogen.
+scene 5:  2.74s  words= 6  pills=2  word-exact
+     0.08- 1.08  That piece is called
+     1.14- 1.96  an antigen.
+scene 6:  2.62s  words= 5  pills=2  word-exact
+     0.08- 0.94  It cannot cause
+     1.00- 1.85  the disease.
+scene 7:  2.50s  words= 5  pills=1  word-exact
+     0.08- 1.73  Immune cells pick it up
+scene 8:  2.66s  words= 7  pills=1  word-exact
+     0.08- 1.88  and carry it to a lymph node.
+scene 9:  2.47s  words= 5  pills=1  word-exact
+     0.08- 1.70  B cells and T cells
+scene 10:  2.38s  words= 4  pills=1  word-exact
+     0.08- 1.60  are already waiting there.
+scene 11:  2.69s  words= 4  pills=1  word-exact
+     0.08- 1.91  B cells make antibodies
+scene 12:  2.69s  words= 5  pills=1  word-exact
+     0.08- 1.90  that lock onto that antigen.
+scene 13:  2.14s  words= 4  pills=1  word-exact
+     0.08- 1.38  T cells help them,
+scene 14:  2.54s  words= 4  pills=1  word-exact
+     0.08- 1.78  and kill infected cells.
+scene 15:  2.90s  words= 7  pills=2  word-exact
+     0.08- 0.88  Some of them stay
+     0.94- 2.12  as memory cells.
+scene 16:  2.57s  words= 5  pills=1  word-exact
+     0.08- 1.80  If the real virus arrives,
+scene 17:  2.23s  words= 3  pills=1  word-exact
+     0.08- 1.45  antibodies are ready.
+scene 18:  2.11s  words= 4  pills=1  word-exact
+     0.08- 1.35  So the second time,
+scene 19:  2.26s  words= 5  pills=1  word-exact
+     0.08- 1.48  you do not get sick.
+
+VOICE=en-US-AriaNeural  scenes=19  speech=48.26s  projected video=52.06s -> out/words.json

@@ -1,0 +1,5 @@
+vaccines | render 65s shards=6 frames 1250/1250 mux 14s  TOTAL 79s 
+cloudflare | render 39s shards=6 frames 500/500 mux 7s  TOTAL 46s 
+logos | render 36s shards=6 frames 651/651 mux 13s  TOTAL 49s 
+deadsea | render 41s shards=6 frames 890/890 mux 8s  TOTAL 50s 
+mutah | render 71s shards=6 frames 1745/1745 mux 15s  TOTAL 86s 

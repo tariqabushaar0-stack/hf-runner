@@ -1,0 +1,44 @@
+scene 1:  2.99s  words= 7  pills=2  word-exact
+     0.07- 1.47  قبل ألفين وثمانمئة سنة
+     1.53- 2.79  سدّوا واديًا كاملًا.
+scene 2:  2.58s  words= 7  pills=2  word-exact
+     0.07- 0.75  على وادي ذنة
+     0.81- 2.38  سبعة كيلومترات قبل مأرب.
+scene 3:  2.33s  words= 7  pills=2  word-exact
+     0.07- 0.82  جسرٌ من تراب
+     0.88- 2.13  بين مدخلين من حجر.
+scene 4:  3.00s  words= 8  pills=2  word-exact
+     0.07- 1.11  أكثر من نصف كيلومتر
+     1.17- 2.80  وخمسة عشر مترًا علوًّا.
+scene 5:  2.84s  words= 6  pills=2  word-exact
+     0.07- 1.34  خمسة مصارف للفيضان
+     1.40- 2.64  وبوابتان من حجر.
+scene 6:  2.45s  words= 5  pills=2  word-exact
+     0.07- 0.96  وقناة كيلومتر
+     1.02- 2.25  إلى خزان التوزيع.
+scene 7:  2.57s  words= 6  pills=2  word-exact
+     0.07- 1.46  أسقت تسعة آلاف هكتار
+     1.52- 2.37  من البساتين.
+scene 8:  2.63s  words= 6  pills=2  word-exact
+     0.07- 0.89  ثم ردمها الطمي
+     0.95- 2.43  ثلاثة وثلاثين مترًا.
+scene 9:  2.26s  words= 5  pills=2  word-exact
+     0.07- 1.02  أربعة تصدّعات
+     1.08- 2.06  في قرن واحد.
+scene 10:  1.84s  words= 4  pills=2  word-exact
+     0.07- 0.86  سمّاه القرآن
+     0.92- 1.64  سيل العرم.
+scene 11:  3.17s  words= 7  pills=2  word-exact
+     0.07- 1.35  القديم خمسة عشر مترًا
+     1.41- 2.97  والجديد ثمانية وثلاثون.
+scene 12:  3.06s  words= 7  pills=2  word-exact
+     0.07- 1.72  سنة ستة وثمانين وتسعمئة
+     1.78- 2.86  بناه الشيخ زايد.
+scene 13:  2.49s  words= 6  pills=2  word-exact
+     0.07- 0.96  قاعه رمل وحصى
+     1.02- 2.29  عمقه خمسون مترًا.
+scene 14:  2.72s  words= 6  pills=2  word-exact
+     0.07- 1.52  وفي ألفين وثلاثة وعشرين
+     1.58- 2.52  تراث عالمي.
+
+VOICE=ar-JO-TaimNeural  scenes=14  speech=36.93s  projected video=39.17s -> out/words.json

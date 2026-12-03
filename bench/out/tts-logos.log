@@ -1,0 +1,18 @@
+scene 1:  8.38s  words=15  pills=4  word-exact
+     0.08- 1.13  Four logos.
+     1.87- 3.93  Not redrawn, not typed.
+     4.67- 6.02  Each one is a real file
+     6.08- 7.60  from Wikimedia Commons.
+scene 2:  9.82s  words=21  pills=4  word-exact
+     0.08- 1.60  Cloudflare, Notion,
+     1.66- 3.41  Figma, and VS Code.
+     4.16- 6.51  Each file comes from Wikimedia Commons,
+     6.71- 9.05  and each mark is a trademark of its owner.
+scene 3:  4.32s  words=12  pills=3  word-exact
+     0.08- 1.14  Here is the receipt:
+     1.21- 2.32  the exact file,
+     2.38- 3.53  and where it came from.
+scene 4:  3.60s  words=10  pills=1  word-exact
+     0.08- 2.81  Nothing here is a font pretending to be a logo.
+
+VOICE=en-US-AriaNeural  scenes=4  speech=26.11s  projected video=27.11s -> out/words.json

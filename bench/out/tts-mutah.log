@@ -1,0 +1,58 @@
+scene 1:  2.45s  words= 3  pills=1  word-exact
+     0.08- 1.66  سنة ثمانٍ للهجرة.
+scene 2:  2.71s  words= 3  pills=1  word-exact
+     0.08- 1.85  ثلاثة آلاف مقاتل
+scene 3:  1.94s  words= 2  pills=1  word-exact
+     0.08- 1.15  من المدينة.
+scene 4:  2.02s  words= 2  pills=1  word-exact
+     0.08- 1.14  أرض البلقاء،
+scene 5:  2.04s  words= 2  pills=1  word-exact
+     0.08- 1.18  شرق الأردن.
+scene 6:  1.99s  words= 3  pills=1  word-exact
+     0.08- 1.21  تلك هي مؤتة.
+scene 7:  2.62s  words= 3  pills=1  word-exact
+     0.08- 1.75  بدأت بمبعوثٍ قُتل.
+scene 8:  2.90s  words= 3  pills=1  word-exact
+     0.08- 2.10  قتله شرحبيل الغساني.
+scene 9:  2.78s  words= 3  pills=1  word-exact
+     0.08- 1.94  قادهم ثلاثة بالترتيب.
+scene 10:  2.74s  words= 4  pills=1  word-exact
+     0.08- 1.85  زيد بن حارثة أولًا،
+scene 11:  1.92s  words= 2  pills=1  word-exact
+     0.08- 0.95  ثم جعفر،
+scene 12:  2.14s  words= 3  pills=1  word-exact
+     0.08- 1.38  ثم ابن رواحة.
+scene 13:  1.99s  words= 2  pills=1  word-exact
+     0.08- 1.21  قُتل الثلاثة
+scene 14:  2.14s  words= 3  pills=1  word-exact
+     0.08- 1.29  في يوم واحد.
+scene 15:  2.26s  words= 3  pills=1  word-exact
+     0.08- 1.46  ثم أخذ الراية
+scene 16:  2.18s  words= 3  pills=1  word-exact
+     0.08- 1.34  خالد بن الوليد.
+scene 17:  2.06s  words= 3  pills=1  word-exact
+     0.08- 1.25  تكسّر في يده
+scene 18:  1.97s  words= 2  pills=1  word-exact
+     0.08- 1.11  تسعة سيوف.
+scene 19:  2.66s  words= 3  pills=1  word-exact
+     0.08- 1.65  وبقي سيف واحد.
+scene 20:  2.47s  words= 3  pills=1  word-exact
+     0.08- 1.62  ثم انسحب بالجيش.
+scene 21:  2.78s  words= 3  pills=1  word-exact
+     0.08- 1.90  الرواية القديمة تقول
+scene 22:  1.94s  words= 2  pills=1  word-exact
+     0.08- 1.12  مئة ألف.
+scene 23:  2.52s  words= 4  pills=1  word-exact
+     0.08- 1.65  كل نقطة ألف رجل.
+scene 24:  2.62s  words= 2  pills=1  word-exact
+     0.08- 1.74  المحدثون يقولون
+scene 25:  2.18s  words= 2  pills=1  word-exact
+     0.08- 1.33  عشرة آلاف.
+scene 26:  1.87s  words= 2  pills=1  word-exact
+     0.08- 0.88  أو أقل،
+scene 27:  2.74s  words= 3  pills=1  word-exact
+     0.08- 1.90  بفارق عشرة أضعاف.
+scene 28:  2.78s  words= 3  pills=1  word-exact
+     0.08- 1.91  والنتيجة محل خلاف.
+
+VOICE=ar-JO-TaimNeural  scenes=28  speech=65.42s  projected video=72.70s -> out/words.json

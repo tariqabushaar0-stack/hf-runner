@@ -1,0 +1,11 @@
+{
+ "dur": 63.958333,
+ "lufs": -16.14,
+ "tp": -1.46,
+ "captions": 25,
+ "sheet": "out/contact.jpg",
+ "lowest_ink": 1067,
+ "h": 1280,
+ "pass": true,
+ "fails": []
+}

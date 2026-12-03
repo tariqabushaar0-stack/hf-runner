@@ -1,0 +1,11 @@
+stale scenes 1,2,3,4,5,6,7,8,9,10,11,12,13,14 -> dropped 0 frames (kept 0)
+  valid=940 dropped=0
+  frames target=157 drawn=157 reused=0 wall=42.8s total=39.17s
+  frames target=157 drawn=157 reused=0 wall=42.9s total=39.17s
+  frames target=157 drawn=157 reused=0 wall=43.8s total=39.17s
+  frames target=157 drawn=157 reused=0 wall=43.0s total=39.17s
+  frames target=156 drawn=156 reused=0 wall=42.9s total=39.17s
+  frames target=156 drawn=156 reused=0 wall=42.9s total=39.17s
+render 46s shards=6 frames 940/940
+mux 12s  TOTAL 58s
+DONE video_720.mp4

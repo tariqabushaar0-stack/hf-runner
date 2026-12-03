@@ -1,0 +1,49 @@
+{
+ "defects": [
+  "caption  t= 11.10 pill crosses its beat end by -0.02s: '\u0648\u0630\u0631\u0629 \u0643\u0644\u0648\u0631 \u0648\u0627\u062d\u062f\u0629 \u062a\u0642\u062a\u0644 \u0645\u0626\u0629 \u0623\u0644\u0641.'",
+  "caption  t= 20.72 pill crosses its beat end by -0.02s: '\u0648\u064a\u062a\u0633\u0639 \u0643\u0644 \u0631\u0628\u064a\u0639 \u0642\u0637\u0628\u064a.'",
+  "caption  t= 28.83 pill crosses its beat end by -0.02s: '\u0627\u0644\u064a\u0648\u0645: \u0645\u0626\u0629 \u0648\u062b\u0645\u0627\u0646\u064a\u0629 \u0648\u062a\u0633\u0639\u064a\u0646 \u0637\u0631\u0641\u0627.'",
+  "caption  t= 41.88 pill crosses its beat end by -0.02s: '\u0648\u0645\u0646\u0630 \u0639\u0627\u0645 \u0623\u0644\u0641\u064a\u0646\u060c \u0627\u0644\u062b\u0642\u0628 \u064a\u0636\u064a\u0642.'",
+  "caption  t= 50.08 pill crosses its beat end by -0.02s: '\u0648\u0623\u0646\u0642\u0630\u0648\u0627 \u0646\u0635\u0641 \u062f\u0631\u062c\u0629 \u0625\u0644\u0649 \u062f\u0631\u062c\u0629.'",
+  "caption  t= 57.45 pill crosses its beat end by -0.02s: '\u062d\u062a\u0649 \u0627\u0644\u063a\u0627\u0632 \u0627\u0644\u0645\u0647\u0631\u0628 \u0638\u0647\u0631 \u0648\u0627\u0646\u0642\u0637\u0639.'",
+  "caption  t= 59.73 pill crosses its beat end by -0.02s: '\u0627\u0644\u062f\u0631\u0639 \u0631\u0642\u064a\u0642\u060c \u0644\u0643\u0646\u0647 \u064a\u0639\u0648\u062f.'"
+ ],
+ "warnings": [
+  "min_px   t=  5.82 30px: '\u0660'",
+  "min_px   t=  5.82 30px: '\u0661\u0660'",
+  "min_px   t=  5.82 30px: '\u0663\u0660'",
+  "min_px   t=  5.82 30px: '\u0665\u0660'",
+  "min_px   t=  5.82 30px: '\u0643\u0645'",
+  "min_px   t=  5.82 30px: '\u0627\u0644\u062a\u0631\u0648\u0628\u0648\u0633\u0641\u064a\u0631'",
+  "centre   t=  5.82 centre 775 vs 540px (inside a card? not a defect): '\u0627\u0644\u0633\u062a\u0631\u0627\u062a\u0648\u0633\u0641\u064a\u0631'",
+  "centre   t=  5.82 centre 775 vs 540px (inside a card? not a defect): '\u0627\u0644\u062a\u0631\u0648\u0628\u0648\u0633\u0641\u064a\u0631'",
+  "centre   t=  5.82 centre 330 vs 540px (inside a card? not a defect): '\u0669\u0660\u066a'",
+  "centre   t=  5.82 centre 330 vs 540px (inside a card? not a defect): '\u0645\u0646 \u0627\u0644\u0623\u0648\u0632\u0648\u0646\u0650 \u0647\u0646\u0627'",
+  "centre   t= 10.01 centre 500 vs 540px (inside a card? not a defect): '\u0645\u062d\u062c\u0648\u0628: \u0643\u0644\u064f\u0651\u0647\u0627'",
+  "centre   t= 10.01 centre 500 vs 540px (inside a card? not a defect): '\u0645\u062d\u062c\u0648\u0628: \u0645\u0639\u0638\u0645\u064f\u0647\u0627'",
+  "min_px   t= 17.09 26px: 'O3'",
+  "min_px   t= 19.56 28px: '\u0627\u0644\u0642\u0637\u0628\u064f \u0627\u0644\u062c\u0646\u0648\u0628\u064a'",
+  "band     t= 24.86 wide empty strip 272px between y=280 and y=552",
+  "band     t= 25.88 wide empty strip 280px between y=268 and y=548",
+  "band     t= 26.58 wide empty strip 276px between y=268 and y=544",
+  "min_px   t= 27.80 28px: 'Montreal Protocol on Substances'",
+  "centre   t= 43.09 centre 770 vs 540px (inside a card? not a defect): '\u0648\u0623\u0642\u0644\u064f\u0651 \u0639\u0645\u0642\u064b\u0627'",
+  "band     t= 51.14 wide empty strip 272px between y=1152 and y=1424",
+  "band     t= 51.68 wide empty strip 276px between y=1156 and y=1432",
+  "band     t= 51.99 wide empty strip 280px between y=1152 and y=1432",
+  "min_px   t= 56.27 30px: 'HFC'"
+ ],
+ "max_gap": 280.0,
+ "gap_source": "text",
+ "thresholds": {
+  "min_px": 26.0,
+  "warn_px": 32.0,
+  "max_band": 260.0,
+  "band_frac": 0.42,
+  "max_off": 24.0,
+  "fade_min": 0.85,
+  "safe": 20.0
+ },
+ "beats": 25,
+ "samples": 75
+}

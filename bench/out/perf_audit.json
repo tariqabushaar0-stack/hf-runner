@@ -1,0 +1,651 @@
+{
+ "window": [
+  "2026-12-02 18:00:00",
+  "2026-12-03 08:00:00"
+ ],
+ "sessions": {
+  "local-89": {
+   "turns": 941,
+   "msgs": 1934,
+   "first": "2026-12-02 18:00:26.908123",
+   "last": "2026-12-03 07:59:55.828604",
+   "span_min": 839.5
+  }
+ },
+ "model_minutes": 330.5,
+ "tool_minutes_by_tool": {
+  "terminal": 76.6,
+  "vision_analyze": 62.1,
+  "execute_code": 7.6,
+  "process_manage": 6.4,
+  "write_file": 0.3,
+  "read_file": 0.2,
+  "patch": 0.2,
+  "web_extract": 0.2,
+  "search_files": 0.1,
+  "skill_manage": 0.0,
+  "web_search": 0.0,
+  "tool_describe": 0.0,
+  "skill_view": 0.0
+ },
+ "tool_calls_by_tool": {
+  "terminal": 550,
+  "execute_code": 141,
+  "write_file": 58,
+  "read_file": 56,
+  "vision_analyze": 44,
+  "patch": 36,
+  "search_files": 16,
+  "process_manage": 14,
+  "skill_manage": 10,
+  "skill_view": 9,
+  "web_extract": 3,
+  "tool_describe": 2,
+  "web_search": 1
+ },
+ "vision_timeouts": 38,
+ "vision_events": [
+  {
+   "t": "2026-12-02 18:09:07.887383",
+   "failed": false
+  },
+  {
+   "t": "2026-12-02 21:12:48.606126",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:15:16.142799",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:17:52.183945",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:26:54.494932",
+   "failed": false
+  },
+  {
+   "t": "2026-12-02 21:27:56.106733",
+   "failed": false
+  },
+  {
+   "t": "2026-12-02 21:37:04.237657",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:39:22.432946",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:42:13.022834",
+   "failed": false
+  },
+  {
+   "t": "2026-12-02 21:44:20.064671",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:46:46.994844",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:49:00.419556",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:51:26.192292",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 21:57:56.661177",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 22:16:53.877905",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 22:16:53.877905",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 22:44:46.811406",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:11:26.666323",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:13:35.377289",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:15:55.174270",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:18:17.355210",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:21:39.521266",
+   "failed": false
+  },
+  {
+   "t": "2026-12-02 23:37:05.648421",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:39:30.263244",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:48:45.588832",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:48:45.588832",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:50:54.432946",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:50:54.432946",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:53:19.587017",
+   "failed": true
+  },
+  {
+   "t": "2026-12-02 23:53:19.587017",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 00:11:05.258464",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 00:11:05.258464",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 00:14:40.131979",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 00:38:55.119189",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 00:42:15.945976",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 00:58:02.589753",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 01:00:13.468449",
+   "failed": false
+  },
+  {
+   "t": "2026-12-03 01:04:11.653439",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 05:40:00.944492",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 05:40:00.944492",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 05:42:08.383378",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 05:42:08.383378",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 05:44:28.560976",
+   "failed": true
+  },
+  {
+   "t": "2026-12-03 05:44:28.560976",
+   "failed": true
+  }
+ ],
+ "idle_gaps_min": [
+  {
+   "session": "local-89",
+   "from": "2026-12-03 02:40:26.756948",
+   "to": "2026-12-03 05:21:47.722318",
+   "minutes": 161.3
+  },
+  {
+   "session": "local-89",
+   "from": "2026-12-03 05:52:27.598327",
+   "to": "2026-12-03 07:30:05.998838",
+   "minutes": 97.6
+  },
+  {
+   "session": "local-89",
+   "from": "2026-12-03 01:30:32.211855",
+   "to": "2026-12-03 02:20:44.620754",
+   "minutes": 50.2
+  },
+  {
+   "session": "local-89",
+   "from": "2026-12-03 02:26:39.541056",
+   "to": "2026-12-03 02:39:22.605310",
+   "minutes": 12.7
+  },
+  {
+   "session": "local-89",
+   "from": "2026-12-02 23:57:42.973995",
+   "to": "2026-12-03 00:07:14.507176",
+   "minutes": 9.5
+  }
+ ],
+ "idle_total_min": 331.3,
+ "assistant_messages_matching": {
+  "render": 16,
+  "tts": 21,
+  "audit": 19,
+  "sheet": 25,
+  "analysis": 10,
+  "vision": 10
+ },
+ "pipeline_log_steps": [
+  {
+   "log": "gps_build.log",
+   "line": "tts exit=0 35s"
+  },
+  {
+   "log": "gps_build.log",
+   "line": "render 54s"
+  },
+  {
+   "log": "gps_build.log",
+   "line": "mux 13s"
+  },
+  {
+   "log": "gps_build.log",
+   "line": "TOTAL 67s"
+  },
+  {
+   "log": "gps_build.log",
+   "line": "render 67s"
+  },
+  {
+   "log": "gps_build.log",
+   "line": "total 112s"
+  },
+  {
+   "log": "gps_final.log",
+   "line": "tts exit=0 21s"
+  },
+  {
+   "log": "gps_final.log",
+   "line": "render 52s"
+  },
+  {
+   "log": "gps_final.log",
+   "line": "mux 13s"
+  },
+  {
+   "log": "gps_final.log",
+   "line": "TOTAL 65s"
+  },
+  {
+   "log": "gps_final.log",
+   "line": "render 65s"
+  },
+  {
+   "log": "gps_final.log",
+   "line": "total 94s"
+  },
+  {
+   "log": "marib_build.log",
+   "line": "tts exit=1 3s"
+  },
+  {
+   "log": "marib_build.log",
+   "line": "render 41s"
+  },
+  {
+   "log": "marib_build.log",
+   "line": "mux 11s"
+  },
+  {
+   "log": "marib_build.log",
+   "line": "TOTAL 52s"
+  },
+  {
+   "log": "marib_build.log",
+   "line": "render 52s"
+  },
+  {
+   "log": "marib_build.log",
+   "line": "total 61s"
+  },
+  {
+   "log": "marib_colab_build.log",
+   "line": "tts exit=0 935s"
+  },
+  {
+   "log": "marib_colab_build.log",
+   "line": "render 43s"
+  },
+  {
+   "log": "marib_colab_build.log",
+   "line": "mux 9s"
+  },
+  {
+   "log": "marib_colab_build.log",
+   "line": "TOTAL 53s"
+  },
+  {
+   "log": "marib_colab_build.log",
+   "line": "render 53s"
+  },
+  {
+   "log": "marib_colab_build.log",
+   "line": "total 994s"
+  },
+  {
+   "log": "marib_final.log",
+   "line": "tts exit=0 21s"
+  },
+  {
+   "log": "marib_final.log",
+   "line": "render 37s"
+  },
+  {
+   "log": "marib_final.log",
+   "line": "mux 10s"
+  },
+  {
+   "log": "marib_final.log",
+   "line": "TOTAL 47s"
+  },
+  {
+   "log": "marib_final.log",
+   "line": "render 47s"
+  },
+  {
+   "log": "marib_final.log",
+   "line": "total 74s"
+  },
+  {
+   "log": "marib_verified_build.log",
+   "line": "tts exit=0 21s"
+  },
+  {
+   "log": "marib_verified_build.log",
+   "line": "render 43s"
+  },
+  {
+   "log": "marib_verified_build.log",
+   "line": "mux 11s"
+  },
+  {
+   "log": "marib_verified_build.log",
+   "line": "TOTAL 54s"
+  },
+  {
+   "log": "marib_verified_build.log",
+   "line": "render 54s"
+  },
+  {
+   "log": "marib_verified_build.log",
+   "line": "total 82s"
+  }
+ ],
+ "pipeline_step_totals": {
+  "tts": {
+   "runs": 6,
+   "total_s": 1036,
+   "typical_s": 172.7,
+   "detail": [
+    {
+     "log": "gps_build.log",
+     "s": 35
+    },
+    {
+     "log": "gps_final.log",
+     "s": 21
+    },
+    {
+     "log": "marib_build.log",
+     "s": 3
+    },
+    {
+     "log": "marib_colab_build.log",
+     "s": 935
+    },
+    {
+     "log": "marib_final.log",
+     "s": 21
+    },
+    {
+     "log": "marib_verified_build.log",
+     "s": 21
+    }
+   ]
+  },
+  "render": {
+   "runs": 6,
+   "total_s": 270,
+   "typical_s": 45.0,
+   "detail": [
+    {
+     "log": "gps_build.log",
+     "s": 54
+    },
+    {
+     "log": "gps_final.log",
+     "s": 52
+    },
+    {
+     "log": "marib_build.log",
+     "s": 41
+    },
+    {
+     "log": "marib_colab_build.log",
+     "s": 43
+    },
+    {
+     "log": "marib_final.log",
+     "s": 37
+    },
+    {
+     "log": "marib_verified_build.log",
+     "s": 43
+    }
+   ]
+  },
+  "mux": {
+   "runs": 6,
+   "total_s": 67,
+   "typical_s": 11.2,
+   "detail": [
+    {
+     "log": "gps_build.log",
+     "s": 13
+    },
+    {
+     "log": "gps_final.log",
+     "s": 13
+    },
+    {
+     "log": "marib_build.log",
+     "s": 11
+    },
+    {
+     "log": "marib_colab_build.log",
+     "s": 9
+    },
+    {
+     "log": "marib_final.log",
+     "s": 10
+    },
+    {
+     "log": "marib_verified_build.log",
+     "s": 11
+    }
+   ]
+  }
+ },
+ "queue_waits": [
+  {
+   "log": "qr_fill4_poll.log",
+   "from": "02:24:17",
+   "to": "02:38:18",
+   "minutes": 14.0,
+   "timed_out": true
+  }
+ ],
+ "scripted_rounds": [
+  {
+   "ts": "2026-12-03 08:04:41",
+   "project": "qr",
+   "voice": "edge",
+   "total_s": 63.2,
+   "steps": {
+    "stage": 0.01,
+    "voice": 21.27,
+    "config": 0.78,
+    "trim": 0.53,
+    "build": 25.57,
+    "gate": 7.08,
+    "sheet": 4.32,
+    "boxes": 3.57,
+    "lint": 0.05,
+    "archive": 0.02
+   },
+   "gate_ok": true,
+   "lufs": -16.08,
+   "dur": 41.0,
+   "layout_defects": 0,
+   "video_sha16": "c9c29fe1475c7e38"
+  }
+ ],
+ "scripted_step_stats": {
+  "build": {
+   "rounds": 1,
+   "total_s": 25.6,
+   "typical_s": 25.6
+  },
+  "voice": {
+   "rounds": 1,
+   "total_s": 21.3,
+   "typical_s": 21.3
+  },
+  "gate": {
+   "rounds": 1,
+   "total_s": 7.1,
+   "typical_s": 7.1
+  },
+  "sheet": {
+   "rounds": 1,
+   "total_s": 4.3,
+   "typical_s": 4.3
+  },
+  "boxes": {
+   "rounds": 1,
+   "total_s": 3.6,
+   "typical_s": 3.6
+  },
+  "config": {
+   "rounds": 1,
+   "total_s": 0.8,
+   "typical_s": 0.8
+  },
+  "trim": {
+   "rounds": 1,
+   "total_s": 0.5,
+   "typical_s": 0.5
+  },
+  "lint": {
+   "rounds": 1,
+   "total_s": 0.1,
+   "typical_s": 0.1
+  },
+  "archive": {
+   "rounds": 1,
+   "total_s": 0.0,
+   "typical_s": 0.0
+  },
+  "stage": {
+   "rounds": 1,
+   "total_s": 0.0,
+   "typical_s": 0.0
+  }
+ },
+ "project_mtimes": {
+  "cloudflare": {
+   "first": "2026-12-02 04:11:55.876656",
+   "last": "2026-12-02 06:59:11.134692",
+   "span_min": 167.3,
+   "first_file": "contact-sheet.jpg",
+   "last_file": "contact-strip.jpg"
+  },
+  "deadsea": {
+   "first": "2026-12-02 01:58:27.525757",
+   "last": "2026-12-02 02:02:43.947403",
+   "span_min": 4.3,
+   "first_file": "spec.json",
+   "last_file": "scenes.js"
+  },
+  "gps": {
+   "first": "2026-12-02 17:49:52.444923",
+   "last": "2026-12-02 22:13:47.739344",
+   "span_min": 263.9,
+   "first_file": "SCRIPT.md",
+   "last_file": "spec.json"
+  },
+  "logos": {
+   "first": "2026-12-02 04:10:19.072695",
+   "last": "2026-12-02 07:28:04.509847",
+   "span_min": 197.8,
+   "first_file": "contact-sheet.jpg",
+   "last_file": "textboxes.json"
+  },
+  "marib": {
+   "first": "2026-12-02 14:00:14.334133",
+   "last": "2026-12-02 22:13:47.739655",
+   "span_min": 493.6,
+   "first_file": "config.js",
+   "last_file": "spec.json"
+  },
+  "mutah": {
+   "first": "2026-12-02 05:00:46.857159",
+   "last": "2026-12-02 11:34:40.986407",
+   "span_min": 393.9,
+   "first_file": "clean.js",
+   "last_file": "fixed-scene.jpg"
+  },
+  "qr": {
+   "first": "2026-12-03 05:31:01.347943",
+   "last": "2026-12-03 08:04:41.111942",
+   "span_min": 153.7,
+   "first_file": "spec.json",
+   "last_file": "round_summary.json"
+  },
+  "vaccines": {
+   "first": "2026-12-02 03:27:37.176398",
+   "last": "2026-12-02 11:35:48.813707",
+   "span_min": 488.2,
+   "first_file": "vo1.mp3",
+   "last_file": "fixed-scene.jpg"
+  }
+ }
+}

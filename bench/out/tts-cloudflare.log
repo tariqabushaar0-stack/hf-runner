@@ -1,0 +1,16 @@
+scene 1:  7.22s  words=17  pills=4  word-exact
+     0.08- 1.51  This is a real page.
+     2.25- 4.07  Captured from cloudflare dot com
+     4.13- 5.36  with a headless browser,
+     5.47- 6.44  and no login.
+scene 2:  3.94s  words=11  pills=2  word-exact
+     0.08- 1.21  Now move the cursor
+     1.27- 3.18  and click the main call to action.
+scene 3:  8.93s  words=21  pills=5  word-exact
+     0.08- 0.77  Then zoom in
+     0.83- 2.20  on the call to action.
+     2.94- 4.84  One capture, one take.
+     5.58- 6.36  Every word here
+     6.42- 8.15  was rendered by the live site.
+
+VOICE=en-US-AriaNeural  scenes=3  speech=20.09s  projected video=20.84s -> out/words.json
