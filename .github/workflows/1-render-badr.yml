@@ -1,0 +1,47 @@
+name: render-badr
+
+# Renders the Al-Ghazwa (Battle of Badr) project on the Qisas al-Maarik template.
+# Project: badr/al-ghazwa.zip (PNG images + WAV narration, unchanged). Output: private artifact.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System deps (ffmpeg, raqm for Arabic shaping)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          ffmpeg -version | head -1
+      - name: Pillow
+        run: pip install --quiet Pillow
+      - name: Unpack project
+        run: |
+          unzip -q badr/al-ghazwa.zip -d work
+          ls work/al-ghazwa
+          python3 -c "from PIL import features; print('raqm', features.check('raqm'))"
+      - name: Render (build.py, unchanged template)
+        working-directory: work/al-ghazwa
+        run: python3 build.py
+      - name: Check output and stills
+        working-directory: work/al-ghazwa
+        run: |
+          ls -la out
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/film.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=nw=1 out/film.mp4
+          for t in 3 40 120 200 270; do ffmpeg -loglevel error -y -ss $t -i out/film.mp4 -frames:v 1 out/still-$t.png; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: al-ghazwa-film
+          path: |
+            work/al-ghazwa/out/film.mp4
+            work/al-ghazwa/out/still-*.png
+          retention-days: 7
+          compression-level: 0
