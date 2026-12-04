@@ -1,0 +1,77 @@
+name: render-badr
+
+# Al-Ghazwa (Battle of Badr), Qisas al-Maarik template, 1080x1920.
+# Project is stored as 6 zip parts in badr/ (names end in part00/01/02.bin).
+# One job per scene (matrix), then a stream-copy merge: no re-encode between segments.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install --quiet Pillow
+          python3 -c "from PIL import features; print('raqm', features.check('raqm'))"
+      - name: Join and unpack project
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          parts = sorted(glob.glob('badr/*al-ghazwa.zip.part*.bin'), key=lambda p: int(re.search(r'part(\d+)', p).group(1)))
+          print(parts)
+          assert len(parts) == 6
+          with open('al-ghazwa.zip', 'wb') as o:
+              for p in parts: o.write(open(p, 'rb').read())
+          PY
+          echo "5ed8292719dd371af10d0f02573a805268e83504ba697f8e1855a2ae50efa113  al-ghazwa.zip" | sha256sum -c
+          unzip -q al-ghazwa.zip
+      - name: Render scene ${{ matrix.scene }}
+        working-directory: al-ghazwa
+        run: python3 build.py --scene ${{ matrix.scene }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.scene }}
+          path: al-ghazwa/seg/s*.mp4
+          retention-days: 3
+          compression-level: 0
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: segs
+          merge-multiple: true
+      - name: Join segments (stream copy)
+        run: |
+          ls -la segs
+          for f in $(ls segs/s*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          cat list.txt
+          mkdir out
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy out/al-ghazwa-badr.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/al-ghazwa-badr.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=nw=1 out/al-ghazwa-badr.mp4
+          for t in 3 40 120 200 270; do ffmpeg -loglevel error -y -ss $t -i out/al-ghazwa-badr.mp4 -frames:v 1 out/still-$t.png; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: al-ghazwa-film
+          path: out/*
+          retention-days: 7
+          compression-level: 0
