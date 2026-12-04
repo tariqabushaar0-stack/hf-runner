@@ -46,7 +46,6 @@ def beat_overlays(b):
         for k,w in enumerate(ws):
             a=w["a"]; e=ws[k+1]["a"] if k+1<len(ws) else min(w["b"]+0.35,(nxt if nxt else 1e9))
             if a>=t1 or e<=t0: continue
-            if k==0: a=a-0.05
             img,y=sub_state(lines,k,0); res.append((img,y,max(a,t0)-t0,min(e,t1)-t0))
     return res
 def header_for(b):
