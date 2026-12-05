@@ -54,7 +54,7 @@ beats=[]
 for i,(s,p0,p1,img) in enumerate(BEATS,1):
     si=info[s]; maxp=max(w["phr"] for w in si["ws"])
     t0=0.0 if p0==0 else gapmid(s,p0-1,p0)
-    t1=si["dur"]+(GAP if s<NS else TAIL) if p1==maxp else gapmid(s,p1,p1+1)
+    t1=si["dur"]+(GAP if s<NS else TAIL) if p1>=maxp else gapmid(s,p1,p1+1)
     beats.append({"scene":s,"img":img,"first":p0==0,"t0":si["off"]+t0,"t1":si["off"]+t1,"i":i})
 fr=[0]+[round(b["t1"]*FPS) for b in beats]
 for i,b in enumerate(beats): b["f0"]=fr[i]; b["f1"]=fr[i+1]
