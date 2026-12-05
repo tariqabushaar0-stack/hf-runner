@@ -1,0 +1,72 @@
+name: render-ep1-reel
+
+# Ghazwat Uhud, Qisas al-Maarik template, 1080x1920.
+# 30 beats rendered in parallel (video only), then stream-copy join + one continuous narration track.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        beat: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install --quiet Pillow
+      - name: Render beat ${{ matrix.beat }}
+        working-directory: ep1-reel
+        run: python3 build3.py --beat ${{ matrix.beat }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beat-${{ matrix.beat }}
+          path: ep1-reel/seg/b*.mp4
+          retention-days: 3
+          compression-level: 0
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install --quiet Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: beat-*
+          path: ep1-reel/seg
+          merge-multiple: true
+      - name: Master audio and join
+        working-directory: ep1-reel
+        run: |
+          mkdir -p out
+          python3 build3.py --audio
+          python3 build3.py --concat
+          mv out/film.mp4 out/ep1-reel-90.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/ep1-reel-90.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of default=nw=1 out/ep1-reel-90.mp4
+          ffprobe -v error -select_streams a:0 -show_entries stream=duration -of default=nw=1 out/ep1-reel-90.mp4
+          for t in 1 6 12 18 24 30 36 42 48 54 60 66 72 74.5 78.9 80 84 87; do ffmpeg -loglevel error -y -ss $t -i out/ep1-reel-90.mp4 -frames:v 1 out/still-$t.png; done
+          rm -f out/master.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep1-reel-film
+          path: ep1-reel/out/*
+          retention-days: 7
+          compression-level: 0
