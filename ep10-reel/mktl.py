@@ -41,6 +41,9 @@ for s in range(1,NS+1):
     for (w,pi),(a,b) in zip(sw,times):
         a2,b2=snapw(a,b)
         ws.append({"scene":s,"w":w,"a":off+a2,"b":off+b2,"phr":pi,"la":a2,"lb":b2})
+    if s==1 and max(x['phr'] for x in ws)<2:
+        p1=[x for x in ws if x['phr']==1]; h=len(p1)//2
+        for x in p1[h:]: x['phr']=2
     matched=sum(1 for t in times if t in [(x["la"],x["lb"]) for x in ws])
     info[s]={"off":off,"dur":D,"ws":ws,"sil":sil}; words+=ws; sc[s]={"off":off,"dur":D}
     nmatch=sum(1 for x,y in zip(A_,B_) if x==y)
