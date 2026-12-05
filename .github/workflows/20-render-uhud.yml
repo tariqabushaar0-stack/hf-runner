@@ -1,7 +1,7 @@
 name: render-uhud
 
 # Ghazwat Uhud, Qisas al-Maarik template, 1080x1920.
-# 44 beats rendered in parallel (video only), then stream-copy join + one continuous narration track.
+# 30 beats rendered in parallel (video only), then stream-copy join + one continuous narration track.
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        beat: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]
+        beat: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
