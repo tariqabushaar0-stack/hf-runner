@@ -17,7 +17,8 @@ T=json.load(open("timeline.json"))
 FF=B.FF
 def sub_state(lines, gold_idx, first_idx):
     f=B.font(C.FONT_SUB,C.SIZE_SUB); s=Image.new("RGBA",(W,H),(0,0,0,0)); g=ImageDraw.Draw(s)
-    th=len(lines)*(f.size+C.SUB_LINE_GAP)-C.SUB_LINE_GAP; y=C.SUB_BOTTOM_EDGE-th; y0=y-60
+    asc,desc=f.getmetrics(); lh=asc+desc
+    th=len(lines)*lh+(len(lines)-1)*C.SUB_LINE_GAP; y=C.SUB_BOTTOM_EDGE-th; y0=y-60
     g.line([(W/2-C.ACCENT_LINE_HALF,y-40),(W/2+C.ACCENT_LINE_HALF,y-40)],fill=C.GOLD,width=4)
     k=first_idx
     for l in lines:
@@ -25,8 +26,8 @@ def sub_state(lines, gold_idx, first_idx):
         x=W/2+(sum(ws)+sp*(len(words)-1))/2
         for w,wd in zip(words,ws):
             x-=wd; g.text((x,y),w,font=f,fill=C.GOLD if k==gold_idx else C.WHITE,direction="rtl",language="ar"); x-=sp; k+=1
-        y+=f.size+C.SUB_LINE_GAP
-    box=(0,y0,W,C.SUB_BOTTOM_EDGE+30); return s.crop(box), y0
+        y+=lh+C.SUB_LINE_GAP
+    box=(0,y0,W,C.SUB_BOTTOM_EDGE+8); return s.crop(box), y0
 def scene_words(s):
     return [w for w in T["words"] if w["scene"]==s]
 def chunk_plan(s):
@@ -78,8 +79,13 @@ def render_beat(i):
     inputs+=["-loop","1","-t",f"{D:.3f}","-i","ov/bottom.png"]
     zi=(i%2==1); Z=C.ZOOM; nfr=max(nf,1)
     zexpr=f"1.0+{Z}*on/{nfr}" if zi else f"1.0+{Z}-{Z}*on/{nfr}"
+    # camera modes cycle: centered zoom, zoom + gentle lateral drift, zoom + opposite drift
+    mode=i%3
+    if mode==0: xexpr="(iw-iw/zoom)/2"
+    elif mode==1: xexpr=f"(iw-iw/zoom)/2 + (iw-iw/zoom)*0.25*(2*on/{nfr}-1)"
+    else: xexpr=f"(iw-iw/zoom)/2 - (iw-iw/zoom)*0.25*(2*on/{nfr}-1)"
     # upscale 4x first so zoompan integer rounding is sub-pixel (no jitter)
-    chain=[f"[0:v]scale={W*4}:{H*4}:flags=lanczos,zoompan=z='{zexpr}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},format=yuv420p[b]"]
+    chain=[f"[0:v]scale={W*4}:{H*4}:flags=lanczos,zoompan=z='{zexpr}':x='{xexpr}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},format=yuv420p[b]"]
     k=1; last="b"
     if hasH:
         chain.append(f"[{k}:v]format=rgba,fade=t=out:st={C.HEADER_SHOW}:d={C.HEADER_FADE}:alpha=1[hd]"); chain.append(f"[{last}][hd]overlay[c0]"); last="c0"; k+=1
