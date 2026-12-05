@@ -1,7 +1,8 @@
 import json, re, unicodedata, difflib
 from beats import BEATS
 import align as A
-FPS=30; GAP=0.2; TAIL=0.5; NS=11
+import scenes as _SC
+FPS=30; GAP=0.2; TAIL=0.5; NS=len(_SC.SCENES)
 asr=json.load(open("asr.json"))
 def norm(w):
     w="".join(c for c in w if unicodedata.category(c)!="Mn" and c!="ـ")
