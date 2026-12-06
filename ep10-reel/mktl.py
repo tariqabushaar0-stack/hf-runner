@@ -1,7 +1,8 @@
 import json, re, unicodedata, difflib
 from beats import BEATS
 import align as A
-FPS=30; GAP=0.2; TAIL=0.5; NS=11
+import scenes as _SC
+FPS=30; GAP=0.2; TAIL=0.5; NS=len(_SC.SCENES)
 asr=json.load(open("asr.json"))
 def norm(w):
     w="".join(c for c in w if unicodedata.category(c)!="Mn" and c!="ـ")
@@ -41,9 +42,6 @@ for s in range(1,NS+1):
     for (w,pi),(a,b) in zip(sw,times):
         a2,b2=snapw(a,b)
         ws.append({"scene":s,"w":w,"a":off+a2,"b":off+b2,"phr":pi,"la":a2,"lb":b2})
-    if s==1 and max(x['phr'] for x in ws)<2:
-        p1=[x for x in ws if x['phr']==1]; h=len(p1)//2
-        for x in p1[h:]: x['phr']=2
     matched=sum(1 for t in times if t in [(x["la"],x["lb"]) for x in ws])
     info[s]={"off":off,"dur":D,"ws":ws,"sil":sil}; words+=ws; sc[s]={"off":off,"dur":D}
     nmatch=sum(1 for x,y in zip(A_,B_) if x==y)
@@ -53,6 +51,9 @@ total=off
 def gapmid(s,p_prev,p_next):
     ws=info[s]["ws"]; e=[w for w in ws if w["phr"]==p_prev][-1]["lb"]; n=[w for w in ws if w["phr"]==p_next][0]["la"]
     return (e+n)/2
+_w1=info[1]['ws']
+if max(w['phr'] for w in _w1)==1:
+    for w in _w1[-5:]: w['phr']=2
 BEATS=[]; splits={}
 for s in range(1,NS+1):
     si=info[s]; maxp=max(w["phr"] for w in si["ws"]); k=min(range(maxp),key=lambda k:abs(gapmid(s,k,k+1)-si["dur"]/2)) if maxp else 0
