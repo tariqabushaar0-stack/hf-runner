@@ -51,6 +51,9 @@ total=off
 def gapmid(s,p_prev,p_next):
     ws=info[s]["ws"]; e=[w for w in ws if w["phr"]==p_prev][-1]["lb"]; n=[w for w in ws if w["phr"]==p_next][0]["la"]
     return (e+n)/2
+_w1=info[1]['ws']
+if max(w['phr'] for w in _w1)==1:
+    for w in _w1[-5:]: w['phr']=2
 BEATS=[]; splits={}
 for s in range(1,NS+1):
     si=info[s]; maxp=max(w["phr"] for w in si["ws"]); k=min(range(maxp),key=lambda k:abs(gapmid(s,k,k+1)-si["dur"]/2)) if maxp else 0
