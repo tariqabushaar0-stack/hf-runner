@@ -33,7 +33,8 @@ def align(i):
     return D,sp,phrases,out
 if __name__=="__main__":
     res={}
-    for i in range(1,12):
+    import scenes as _SC
+    for i in range(1,len(_SC.SCENES)+1):
         D,sp,ph,out=align(i); res[i]={"dur":D,"speech":sp,"words":out}
         print(f"== {i} dur {D:.1f}")
         for pi,p in enumerate(ph):
