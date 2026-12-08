@@ -34,7 +34,7 @@ jobs:
           pip install --quiet Pillow
       - name: Render beat ${{ matrix.beat }}
         working-directory: ep9-reel
-        run: python3 ep12_build_entry.py --beat ${{ matrix.beat }}
+        run: python3 ep_build_entry.py --beat ${{ matrix.beat }}
       - uses: actions/upload-artifact@v4
         with:
           name: beat-${{ matrix.beat }}
@@ -72,9 +72,9 @@ jobs:
         working-directory: ep9-reel
         run: |
           mkdir -p out
-          python3 ep12_build_entry.py --cover
-          python3 ep12_build_entry.py --audio
-          python3 ep12_build_entry.py --concat
+          python3 ep_build_entry.py --cover
+          python3 ep_build_entry.py --audio
+          python3 ep_build_entry.py --concat
           mv out/film.mp4 out/ep9-reel-90.mp4
           ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/ep9-reel-90.mp4
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of default=nw=1 out/ep9-reel-90.mp4
