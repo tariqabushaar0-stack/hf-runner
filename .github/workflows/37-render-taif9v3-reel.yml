@@ -1,0 +1,89 @@
+name: render-taif9v3-reel
+
+# Ta if episode 9, 1080x1920.
+# 30 beats rendered in parallel (video only), then stream-copy join + one continuous narration track.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        beat: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: taif9v3-reel
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System deps
+        timeout-minutes: 8
+        run: |
+          for a in 1 2 3 4; do
+            sudo timeout 90 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 update -qq || true
+            sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b && break
+            echo "apt attempt $a failed"
+          done
+          command -v ffmpeg && python3 -c "from PIL import features" || true
+          pip install --quiet Pillow
+      - name: Render beat ${{ matrix.beat }}
+        working-directory: taif9v3-reel
+        run: python3 ep_build_entry.py --beat ${{ matrix.beat }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beat-${{ matrix.beat }}
+          path: taif9v3-reel/seg/b*.mp4
+          retention-days: 3
+          compression-level: 0
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: taif9v3-reel
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deps
+        timeout-minutes: 8
+        run: |
+          for a in 1 2 3 4; do
+            sudo timeout 90 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 update -qq || true
+            sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b && break
+            echo "apt attempt $a failed"
+          done
+          command -v ffmpeg && python3 -c "from PIL import features" || true
+          pip install --quiet Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: beat-*
+          path: taif9v3-reel/seg
+          merge-multiple: true
+      - name: Master audio and join
+        working-directory: taif9v3-reel
+        run: |
+          mkdir -p out
+          python3 ep_build_entry.py --cover
+          python3 ep_build_entry.py --audio
+          python3 ep_build_entry.py --concat
+          mv out/film.mp4 out/ep9-taif-v3-reel-90.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/ep9-taif-v3-reel-90.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of default=nw=1 out/ep9-taif-v3-reel-90.mp4
+          ffprobe -v error -select_streams a:0 -show_entries stream=duration -of default=nw=1 out/ep9-taif-v3-reel-90.mp4
+          for t in 0.1 0.5 $(seq 2 4 123); do ffmpeg -loglevel error -y -ss $t -i out/ep9-taif-v3-reel-90.mp4 -frames:v 1 out/still-$t.png || true; done
+          rm -f out/master.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep9-taif-v3-reel-film
+          path: taif9v3-reel/out/*
+          retention-days: 7
+          compression-level: 0
