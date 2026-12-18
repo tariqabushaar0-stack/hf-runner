@@ -1,0 +1,59 @@
+name: Release Episode 10 - Return from Taif Redesign
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha256:
+        description: Independently verified SHA-256 of the redesigned Episode 10 master
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: release-ep10-return-from-taif-redesign
+  cancel-in-progress: false
+jobs:
+  release-exact-master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '50387507231'
+      RENDER_COMMIT: '6b8ea8942226b9f893c232b7d52acd8b2fb0c389'
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+      REPO: ${{ github.repository }}
+      TAG: ep10-return-from-taif-redesign
+    steps:
+      - name: Verify the exact successful render
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '[.conclusion,.path,.event,.head_branch,.head_sha] | @tsv' > source-run.tsv
+          IFS=$'\t' read -r conclusion path event branch commit < source-run.tsv
+          test "$conclusion" = success
+          test "$path" = .github/workflows/39-render-ep10-return-from-taif.yml
+          test "$event" = workflow_dispatch
+          test "$branch" = main
+          test "$commit" = "$RENDER_COMMIT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ep10-return-from-taif-film
+          github-token: ${{ github.token }}
+          run-id: '50387507231'
+          path: checked-output
+      - name: Release the exact verified file without replacing the old release
+        working-directory: checked-output
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=ep10-return-from-taif.mp4
+          test -s "$f"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$f" | sha256sum -c -
+          sha256sum -c ep10-return-from-taif.sha256
+          if gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            echo 'The redesign release already exists; refusing to overwrite.' >&2
+            exit 1
+          fi
+          gh release create "$TAG" "$f" -R "$REPO" --target "$RENDER_COMMIT" --title 'Episode 10 - Return from Taif (Redesign)' --notes 'Revised scene stills. Verified episode master.' --latest=false
+          gh release view "$TAG" -R "$REPO" --json url,assets
