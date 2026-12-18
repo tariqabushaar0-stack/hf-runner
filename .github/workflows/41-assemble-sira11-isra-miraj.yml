@@ -1,0 +1,98 @@
+name: Assemble verified Sira 11 scenes
+on:
+  workflow_dispatch:
+    inputs:
+      release_run:
+        description: 'Blank assembles the eight approved scenes; a successful assembly run ID plus its SHA releases the exact verified film.'
+        required: false
+        type: string
+      expected_sha:
+        description: 'Required only for release: SHA-256 from the verified assembly output.'
+        required: false
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  assemble:
+    if: ${{ inputs.release_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 56bd45a783428d61b6837eaa603c994308d55aa0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /sira11-isra-and-miraj-render.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          github-token: ${{ github.token }}
+          run-id: 50381527790
+          path: scenes
+          merge-multiple: true
+      - name: Assemble the inspected eight H.264 scenes without re-encoding them
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          test "$(find scenes -name 'beat-*.mp4' -type f | wc -l)" -eq 8
+          unzip -p sira11-isra-and-miraj-render.zip narration.wav > narration.wav
+          mkdir out
+          for i in $(seq -w 1 8); do printf "file 'scenes/beat-0%s.mp4'\n" "$i"; done > ordered.txt
+          ffmpeg -y -hide_banner -v error -f concat -safe 0 -i ordered.txt -i narration.wav -map 0:v:0 -map 1:a:0 -t 85 -af apad=whole_dur=85 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 128k -movflags +faststart -use_editlist 0 out/isra-and-miraj-episode-11.mp4
+          p=out/isra-and-miraj-episode-11.mp4
+          ffmpeg -hide_banner -v error -xerror -i "$p" -f null -
+          ffprobe -v error -show_streams -show_format -of json "$p" > out/format.json
+          jq -e '([.streams[]|select(.codec_type=="video")]|length)==1 and ([.streams[]|select(.codec_type=="audio")]|length)==1 and .streams[0].codec_name=="h264" and .streams[0].width==1080 and .streams[0].height==1920 and .streams[0].nb_frames=="2550" and (.streams[0].pix_fmt=="yuv420p" or .streams[0].pix_fmt=="yuvj420p") and .streams[0].r_frame_rate=="30/1" and .streams[0].sample_aspect_ratio=="1:1" and .streams[1].codec_name=="aac" and .streams[1].sample_rate=="48000" and ((.format.duration|tonumber)>=84.95) and ((.format.duration|tonumber)<=85.10)' out/format.json
+          python3 - "$p" <<'PY'
+          import struct,sys
+          with open(sys.argv[1],'rb') as f: data=f.read()
+          def boxes(data):
+              i=0
+              while i+8<=len(data):
+                  n,k=struct.unpack_from('>I4s',data,i); h=8
+                  if n==1:n=struct.unpack_from('>Q',data,i+8)[0];h=16
+                  if n==0:n=len(data)-i
+                  assert h<=n<=len(data)-i
+                  yield k,data[i+h:i+n]
+                  i+=n
+          top=list(boxes(data)); names=[k for k,v in top]
+          assert names.index(b'moov')<names.index(b'mdat')
+          for k,v in next(boxes(v) for k,v in top if k==b'moov'):
+              if k==b'trak':assert b'edts' not in [kk for kk,vv in boxes(v)]
+          print('MP4 fast start and no edit lists verified')
+          PY
+          for s in 0.1 1.0 12 21 30 38 47.8 54 77 82; do ffmpeg -hide_banner -v error -y -ss "$s" -i "$p" -frames:v 1 -vf scale=540:960 "out/qa-$s.jpg"; done
+          (cd out && sha256sum isra-and-miraj-episode-11.mp4 > master.sha256)
+          cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-isra-and-miraj-episode-11
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  release:
+    if: ${{ inputs.release_run != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.release_run }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - name: Release only the named, verified assembly result
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]
+          gh run view "$RUN_ID" --json workflowName,conclusion | jq -e '.workflowName=="Assemble verified Sira 11 scenes" and .conclusion=="success"' >/dev/null
+          gh run download "$RUN_ID" --name verified-isra-and-miraj-episode-11 --dir checked
+          cd checked
+          printf '%s  %s\n' "$EXPECTED_SHA" isra-and-miraj-episode-11.mp4 | sha256sum -c -
+          sha256sum -c master.sha256
+          gh release create ep11-isra-and-miraj isra-and-miraj-episode-11.mp4 --target 56bd45a783428d61b6837eaa603c994308d55aa0 --title 'Episode 11 | Isra and Miraj' --notes 'Maather Sira series. Final video export, 1080 × 1920.' --latest=false
