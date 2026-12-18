@@ -1,0 +1,62 @@
+name: Release Episode 10 - Return from Taif
+on:
+  workflow_dispatch:
+    inputs:
+      verified_run_id:
+        description: ID of the successful, independently checked Episode 10 render run
+        required: true
+        type: string
+      expected_sha256:
+        description: Verified SHA-256 of the Episode 10 master
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: release-ep10-return-from-taif
+  cancel-in-progress: false
+jobs:
+  release-exact-master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.verified_run_id }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+      REPO: ${{ github.repository }}
+      TAG: ep10-return-from-taif
+    steps:
+      - name: Verify the source workflow run
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '[.conclusion,.path,.event,.head_branch] | @tsv' > source-run.tsv
+          IFS=$'\t' read -r conclusion path event branch < source-run.tsv
+          test "$conclusion" = success
+          test "$path" = .github/workflows/39-render-ep10-return-from-taif.yml
+          test "$event" = workflow_dispatch
+          test "$branch" = main
+      - uses: actions/download-artifact@v4
+        with:
+          name: ep10-return-from-taif-film
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.verified_run_id }}
+          path: checked-output
+      - name: Release the exact verified bytes once
+        working-directory: checked-output
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=ep10-return-from-taif.mp4
+          test -s "$f"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$f" | sha256sum -c -
+          sha256sum -c ep10-return-from-taif.sha256
+          if gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            echo 'Exact-tag release already exists; refusing to overwrite.' >&2
+            exit 1
+          fi
+          gh release create "$TAG" "$f" -R "$REPO" --target main --title 'Episode 10 - Return from Taif' --notes 'Verified episode master. Original render, single file.' --latest=false
+          gh release view "$TAG" -R "$REPO" --json url,assets

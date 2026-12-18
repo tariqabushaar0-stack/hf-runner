@@ -1,0 +1,101 @@
+name: Render Episode 10 - Return from Taif
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ep10-return-from-taif
+  cancel-in-progress: false
+jobs:
+  render-episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        beat: [1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ep10-return-from-taif-*.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare renderer inputs
+        run: |
+          set -euo pipefail
+          test -s ep10-return-from-taif-code.zip
+          test -s ep10-return-from-taif-images-a.zip
+          test -s ep10-return-from-taif-images-b.zip
+          test -s ep10-return-from-taif-images-c.zip
+          for z in ep10-return-from-taif-*.zip; do unzip -oq "$z"; done
+          python -m pip install --quiet Pillow
+          python -c 'from PIL import features; assert features.check("raqm")'
+          if ! command -v ffmpeg >/dev/null; then sudo timeout 120 apt-get update -qq; sudo timeout 150 apt-get install -y -qq ffmpeg; fi
+      - name: Render scene
+        working-directory: ep10-return-from-taif
+        run: python ep_build_entry.py --beat ${{ matrix.beat }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep10-return-from-taif-beat-${{ matrix.beat }}
+          path: ep10-return-from-taif/seg/b*.mp4
+          retention-days: 3
+          compression-level: 0
+  merge-episode:
+    needs: render-episode
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ep10-return-from-taif-code.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare merge
+        run: |
+          set -euo pipefail
+          unzip -oq ep10-return-from-taif-code.zip
+          python -m pip install --quiet Pillow
+          if ! command -v ffmpeg >/dev/null; then sudo timeout 120 apt-get update -qq; sudo timeout 150 apt-get install -y -qq ffmpeg; fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep10-return-from-taif-beat-*
+          path: ep10-return-from-taif/seg
+          merge-multiple: true
+      - name: Join once and verify
+        working-directory: ep10-return-from-taif
+        run: |
+          set -euo pipefail
+          test "$(find seg -name 'b*.mp4' -type f | wc -l)" -eq 12
+          python ep_build_entry.py --cover
+          python ep_build_entry.py --audio
+          python ep_build_entry.py --concat
+          mv out/film.mp4 out/ep10-return-from-taif.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of json out/ep10-return-from-taif.mp4
+          ffmpeg -v error -xerror -i out/ep10-return-from-taif.mp4 -f null -
+          for t in 0.2 1.9 8.5 16.5 24.5 33 43 54 61 67 77 84.7; do
+            ffmpeg -v error -y -ss "$t" -i out/ep10-return-from-taif.mp4 -frames:v 1 -vf scale=360:-2 "out/qa-$t.png"
+          done
+          sha256sum out/ep10-return-from-taif.mp4 | sed 's@  out/@  @' > out/ep10-return-from-taif.sha256
+          cat out/ep10-return-from-taif.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep10-return-from-taif-film
+          path: |
+            ep10-return-from-taif/out/ep10-return-from-taif.mp4
+            ep10-return-from-taif/out/ep10-return-from-taif.sha256
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep10-return-from-taif-qa
+          path: ep10-return-from-taif/out/qa-*.png
+          retention-days: 7
+          compression-level: 0
