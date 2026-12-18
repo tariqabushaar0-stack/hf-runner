@@ -1,0 +1,100 @@
+name: Render Sira 11 Isra and Miraj
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_run:
+        description: 'Leave blank to render. To release an already verified result, give its successful run ID.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scenes:
+    if: ${{ inputs.release_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render only this scene
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet Pillow
+          mkdir episode
+          unzip -q sira11-isra-and-miraj-render.zip -d episode
+          cd episode
+          python3 render.py --beat "$SCENE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.scene }}
+          path: episode/segments/beat-*.mp4
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+
+  assemble:
+    needs: scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the authorized episode source
+        run: |
+          set -euo pipefail
+          mkdir episode
+          unzip -q sira11-isra-and-miraj-render.zip -d episode
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          path: episode/segments
+          merge-multiple: true
+      - name: Join in order, mux the untouched narration, and verify
+        working-directory: episode
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet Pillow
+          python3 render.py --merge
+          python3 verify.py out/isra-and-miraj-episode-11.mp4 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isra-and-miraj-episode-11
+          path: episode/out/*
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  release:
+    if: ${{ inputs.release_run != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.release_run }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Ensure the exact episode render succeeded
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]{6,20}$ ]]
+          gh run view "$RUN_ID" --json workflowName,conclusion,headSha | jq -e '(.workflowName == "Render Sira 11 Isra and Miraj") and (.conclusion == "success")' >/dev/null
+          gh run download "$RUN_ID" --name isra-and-miraj-episode-11 --dir builds
+          test -s builds/isra-and-miraj-episode-11.mp4
+      - name: Release only the verified MP4
+        run: |
+          set -euo pipefail
+          target=$(gh run view "$RUN_ID" --json headSha --jq .headSha)
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          gh release create ep11-isra-and-miraj builds/isra-and-miraj-episode-11.mp4 --target "$target" --title 'Episode 11 | Isra and Miraj' --notes 'Maather Sira series. Final video export, 1080 × 1920.' --latest=false
