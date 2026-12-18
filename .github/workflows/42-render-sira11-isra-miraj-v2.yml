@@ -1,0 +1,137 @@
+name: Render Sira 11 Isra and Miraj v2
+on:
+  workflow_dispatch:
+    inputs:
+      release_run:
+        description: 'Leave blank to render and create QA artifacts. To release, enter the verified v2 render run ID.'
+        required: false
+        type: string
+      expected_sha:
+        description: 'Release only. Exact SHA-256 of the visually verified MP4.'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  scenes:
+    if: ${{ inputs.release_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /sira11-isra-and-miraj-v2-render.zip
+      - name: Render approved still and unchanged captions
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet Pillow
+          printf '%s  %s\n' 3390dbad6c526de90db0f5b18977392b213fd175e40076fb84972c667a29c072 sira11-isra-and-miraj-v2-render.zip | sha256sum -c -
+          mkdir episode
+          unzip -q sira11-isra-and-miraj-v2-render.zip -d episode
+          cd episode
+          python3 render.py --beat "$SCENE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep11-v2-scene-${{ matrix.scene }}
+          path: episode/segments/beat-*.mp4
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+  assemble:
+    needs: scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /sira11-isra-and-miraj-v2-render.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep11-v2-scene-*
+          path: scenes
+          merge-multiple: true
+      - name: Assemble and run technical quality checks
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          printf '%s  %s\n' 3390dbad6c526de90db0f5b18977392b213fd175e40076fb84972c667a29c072 sira11-isra-and-miraj-v2-render.zip | sha256sum -c -
+          test "$(find scenes -type f -name 'beat-*.mp4' | wc -l)" -eq 8
+          unzip -p sira11-isra-and-miraj-v2-render.zip narration.wav > narration.wav
+          mkdir out qa
+          for i in $(seq -w 1 8); do printf "file 'scenes/beat-0%s.mp4'\n" "$i"; done > ordered.txt
+          p=out/isra-and-miraj-episode-11-v2.mp4
+          ffmpeg -y -hide_banner -v error -f concat -safe 0 -i ordered.txt -i narration.wav -map 0:v:0 -map 1:a:0 -t 85 -af apad=whole_dur=85 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 128k -movflags +faststart -use_editlist 0 "$p"
+          ffmpeg -hide_banner -v error -xerror -i "$p" -f null -
+          ffprobe -v error -show_streams -show_format -of json "$p" > qa/format.json
+          jq -e '[.streams[]|select(.codec_type=="video")]|length==1' qa/format.json
+          jq -e '[.streams[]|select(.codec_type=="audio")]|length==1' qa/format.json
+          jq -e '.streams[0].codec_name=="h264" and .streams[0].width==1080 and .streams[0].height==1920 and .streams[0].nb_frames=="2550" and (.streams[0].pix_fmt=="yuv420p" or .streams[0].pix_fmt=="yuvj420p") and .streams[0].r_frame_rate=="30/1" and .streams[0].sample_aspect_ratio=="1:1" and .streams[1].codec_name=="aac" and .streams[1].sample_rate=="48000" and .streams[1].channels==2 and ((.format.duration|tonumber)>=84.95) and ((.format.duration|tonumber)<=85.10)' qa/format.json
+          python3 - "$p" <<'PY'
+          import struct,sys
+          with open(sys.argv[1],'rb') as f: data=f.read()
+          def boxes(data):
+              i=0
+              while i+8<=len(data):
+                  n,k=struct.unpack_from('>I4s',data,i); h=8
+                  if n==1:n=struct.unpack_from('>Q',data,i+8)[0];h=16
+                  if n==0:n=len(data)-i
+                  assert h<=n<=len(data)-i
+                  yield k,data[i+h:i+n]
+                  i+=n
+          top=list(boxes(data)); names=[k for k,v in top]
+          assert names.index(b'moov')<names.index(b'mdat')
+          for k,v in next(boxes(v) for k,v in top if k==b'moov'):
+              if k==b'trak':assert b'edts' not in [kk for kk,vv in boxes(v)]
+          PY
+          for s in 0.1 1.0 12 19.7 21 27.8 30 38 47.8 54 77 82; do ffmpeg -hide_banner -v error -y -ss "$s" -i "$p" -frames:v 1 -vf scale=540:960 "qa/frame-$s.jpg"; done
+          (cd out && sha256sum isra-and-miraj-episode-11-v2.mp4 > master.sha256)
+          cp out/master.sha256 qa/
+          cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep11-isra-miraj-v2-film
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep11-isra-miraj-v2-qa
+          path: qa/*
+          if-no-files-found: error
+          retention-days: 7
+  release:
+    if: ${{ inputs.release_run != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.release_run }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - name: Release only the visually verified v2 master
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]
+          gh run view "$RUN_ID" --json workflowName,conclusion,headSha | jq -e '.workflowName=="Render Sira 11 Isra and Miraj v2" and .conclusion=="success"' >/dev/null
+          target=$(gh run view "$RUN_ID" --json headSha --jq .headSha)
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          gh run download "$RUN_ID" --name ep11-isra-miraj-v2-film --dir checked
+          cd checked
+          printf '%s  %s\n' "$EXPECTED_SHA" isra-and-miraj-episode-11-v2.mp4 | sha256sum -c -
+          sha256sum -c master.sha256
+          gh release create ep11-isra-and-miraj-v2 isra-and-miraj-episode-11-v2.mp4 --target "$target" --title 'Episode 11 | Isra and Miraj (v2)' --notes 'Revised 1080 × 1920 export with eight updated scenes.' --latest=false
