@@ -1,0 +1,102 @@
+name: Assemble Episode 12 - First Pledge of Aqaba v3
+on:
+  workflow_dispatch:
+    inputs:
+      release_run:
+        description: Leave blank for render only. Re-dispatch with verified completed run ID to release.
+        type: string
+        default: ''
+      expected_sha:
+        description: Exact SHA-256 of the visually verified master for release only.
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  assemble:
+    if: ${{ inputs.release_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /ep12-aqaba-v3-render-a.zip
+      - name: Stitch exact v2 picture and audio with the approved scene 10
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          printf '%s  %s\n' 2e18119938fe6970641d96b290f8225234ae1e3760a184e36a66095673f75156 ep12-aqaba-v3-render-a.zip | sha256sum -c -
+          gh api --method GET "repos/$GH_REPO/actions/artifacts/17307016075/zip" > scene-10.zip
+          printf '%s  %s\n' a66ba616243a343f596275ae89f2d9edead5d4a471b524b1ca5b66665059188a scene-10.zip | sha256sum -c -
+          mkdir episode out qa
+          unzip -q ep12-aqaba-v3-render-a.zip -d episode
+          unzip -p scene-10.zip beat-10.mp4 > beat-10.mp4
+          test -s beat-10.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,avg_frame_rate -of json beat-10.mp4 | jq -e '.streams == [{width:1080,height:1920,avg_frame_rate:"30/1",nb_frames:"389"}]' >/dev/null
+          curl --fail --silent --show-error --location --retry 3 'https://github.com/tariqabushaar0-stack/hf-runner/releases/download/ep12-first-pledge-of-aqaba-v2/first-pledge-of-aqaba-episode-12-v2.mp4' -o baseline-v2.mp4
+          printf '%s  %s\n' 81d92dc42074fcee21136a8bc900d673e98be09e6cf96477adbc5c455e59af00 baseline-v2.mp4 | sha256sum -c -
+          ffmpeg -hide_banner -v error -y -i baseline-v2.mp4 -map 0:v:0 -frames:v 2265 -c:v copy -video_track_timescale 90000 -use_editlist 0 prefix.mp4
+          printf "file 'prefix.mp4'\nfile 'beat-10.mp4'\n" > ordered.txt
+          p=out/first-pledge-of-aqaba-episode-12-v3.mp4
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i baseline-v2.mp4 -map 0:v:0 -map 1:a:0 -c copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -movflags +faststart "$p"
+          for f in baseline-v2.mp4 "$p"; do
+            ffmpeg -hide_banner -v error -xerror -i "$f" -map 0:a:0 -c:a copy -f hash -hash sha256 - > "${f%.mp4}.audio.sha256"
+            ffmpeg -hide_banner -v error -xerror -i "$f" -map 0:v:0 -frames:v 2265 -c:v rawvideo -pix_fmt yuv420p -threads:v 1 -f hash -hash sha256 - > "${f%.mp4}.scenes-01-09.sha256"
+          done
+          cmp baseline-v2.audio.sha256 "${p%.mp4}.audio.sha256"
+          cmp baseline-v2.scenes-01-09.sha256 "${p%.mp4}.scenes-01-09.sha256"
+          mv "${p%.mp4}.audio.sha256" qa/aac.sha256
+          mv "${p%.mp4}.scenes-01-09.sha256" qa/decoded-scenes-01-09.sha256
+          python3 episode/qa.py "$p" qa episode/timing.json
+          cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep12-aqaba-v3-film
+          path: out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep12-aqaba-v3-qa
+          path: qa/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  release:
+    if: ${{ inputs.release_run != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.release_run }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - name: Release exact verified artifact
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]
+          gh run view "$RUN_ID" --json workflowName,conclusion | jq -e '.workflowName=="Assemble Episode 12 - First Pledge of Aqaba v3" and .conclusion=="success"' >/dev/null
+          target=$(gh run view "$RUN_ID" --json headSha --jq .headSha)
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          gh run download "$RUN_ID" --name ep12-aqaba-v3-film --dir checked
+          cd checked
+          f=first-pledge-of-aqaba-episode-12-v3.mp4
+          printf '%s  %s\n' "$EXPECTED_SHA" "$f" | sha256sum -c -
+          sha256sum -c master.sha256
+          tag=ep12-first-pledge-of-aqaba-v3
+          if gh release view "$tag" >/dev/null 2>&1; then echo 'Release already exists; do not overwrite.'; exit 1; fi
+          gh release create "$tag" "$f" --title 'Episode 12 | First Pledge of Aqaba (v3)' --notes '1080 × 1920 vertical review master.' --target "$target" --latest=false
+          gh release view "$tag" --json url,assets | tee -a "$GITHUB_STEP_SUMMARY"
