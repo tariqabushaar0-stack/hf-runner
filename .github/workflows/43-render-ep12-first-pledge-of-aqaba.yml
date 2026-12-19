@@ -1,0 +1,120 @@
+name: Render Episode 12 - First Pledge of Aqaba
+on:
+  workflow_dispatch:
+    inputs:
+      release_run:
+        description: Leave blank for render only. Re-dispatch with verified completed run ID to release.
+        type: string
+        default: ''
+      expected_sha:
+        description: Exact SHA-256 of the visually verified master for release only.
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  scenes:
+    if: ${{ inputs.release_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ep12-aqaba-render-a.zip
+            /ep12-aqaba-render-b.zip
+      - name: Render scene
+        env:
+          BEAT: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet 'Pillow==12.1.0' 'opencv-python-headless==4.11.0.86' 'numpy==2.2.6'
+          printf '%s  %s\n' f1faac59d6d83c8c3f7c62e6b402358aeea6733bbf025fdb1158af752ae66398 ep12-aqaba-render-a.zip 3ebc5417fa3e1347971319c745236343369466d19b3c3231a0208c30b9f3a1d2 ep12-aqaba-render-b.zip | sha256sum -c -
+          mkdir episode
+          unzip -q ep12-aqaba-render-a.zip -d episode
+          unzip -q ep12-aqaba-render-b.zip -d episode
+          python3 episode/render.py --beat "$BEAT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep12-aqaba-scene-${{ matrix.scene }}
+          path: episode/segments/beat-*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  assemble:
+    needs: scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /ep12-aqaba-render-a.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep12-aqaba-scene-*
+          path: scenes
+          merge-multiple: true
+      - name: Assemble untimed-change master and generate QA
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          printf '%s  %s\n' f1faac59d6d83c8c3f7c62e6b402358aeea6733bbf025fdb1158af752ae66398 ep12-aqaba-render-a.zip | sha256sum -c -
+          test "$(find scenes -type f -name 'beat-*.mp4' | wc -l)" -eq 10
+          mkdir episode out qa
+          unzip -q ep12-aqaba-render-a.zip -d episode
+          for i in $(seq -w 1 10); do test -s "scenes/beat-$i.mp4"; printf "file 'scenes/beat-%s.mp4'\n" "$i"; done > ordered.txt
+          p=out/first-pledge-of-aqaba-episode-12.mp4
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i episode/narration.wav -map 0:v:0 -map 1:a:0 -t 88.466667 -af apad=whole_dur=88.466667 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart -use_editlist 0 "$p"
+          python3 episode/qa.py "$p" qa episode/timing.json
+          cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep12-aqaba-film
+          path: out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep12-aqaba-qa
+          path: qa/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  release:
+    if: ${{ inputs.release_run != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.release_run }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - name: Release exact verified artifact
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]
+          gh run view "$RUN_ID" --json workflowName,conclusion | jq -e '.workflowName=="Render Episode 12 - First Pledge of Aqaba" and .conclusion=="success"' >/dev/null
+          target=$(gh run view "$RUN_ID" --json headSha --jq .headSha)
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          gh run download "$RUN_ID" --name ep12-aqaba-film --dir checked
+          cd checked
+          f=first-pledge-of-aqaba-episode-12.mp4
+          printf '%s  %s\n' "$EXPECTED_SHA" "$f" | sha256sum -c -
+          sha256sum -c master.sha256
+          tag=ep12-first-pledge-of-aqaba-v1
+          if gh release view "$tag" >/dev/null 2>&1; then echo 'Release already exists; do not overwrite.'; exit 1; fi
+          gh release create "$tag" "$f" --title 'Episode 12 | First Pledge of Aqaba (v1)' --notes '1080 × 1920 vertical review master.' --target "$target" --latest=false
+          gh release view "$tag" --json url,assets | tee -a "$GITHUB_STEP_SUMMARY"
