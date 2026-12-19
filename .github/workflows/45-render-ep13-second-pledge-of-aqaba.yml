@@ -1,0 +1,81 @@
+name: Render Episode 13 - Second Pledge of Aqaba
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ep13-aqaba-render-a.zip
+            /ep13-aqaba-render-b.zip
+      - name: Render scene
+        env:
+          BEAT: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet 'Pillow==12.1.0' 'opencv-python-headless==4.11.0.86' 'numpy==2.2.6'
+          printf '%s  %s\n' 10f554a6866b39485747ad29dfda7ca33a175943fc1debff192e34798f53660f ep13-aqaba-render-a.zip 1c17f2c6123948aae97a748e0f50d08a3ef6c52e682ae555e3116df3374ce9dc ep13-aqaba-render-b.zip | sha256sum -c -
+          mkdir -p episode
+          unzip -q ep13-aqaba-render-a.zip -d episode
+          unzip -q ep13-aqaba-render-b.zip -d episode
+          python3 -c 'from PIL import features; assert features.check_feature("raqm"), "Arabic layout requires RAQM"'
+          python3 episode/render.py --beat "$BEAT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep13-aqaba-scene-${{ matrix.scene }}
+          path: episode/segments/beat-*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  assemble:
+    needs: scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /ep13-aqaba-render-a.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep13-aqaba-scene-*
+          path: scenes
+          merge-multiple: true
+      - name: Assemble master without changing timing and generate QA
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          printf '%s  %s\n' 10f554a6866b39485747ad29dfda7ca33a175943fc1debff192e34798f53660f ep13-aqaba-render-a.zip | sha256sum -c -
+          test "$(find scenes -type f -name 'beat-*.mp4' | wc -l)" -eq 10
+          mkdir -p episode out qa
+          unzip -q ep13-aqaba-render-a.zip -d episode
+          for i in $(seq -w 1 10); do test -s "scenes/beat-$i.mp4"; printf "file 'scenes/beat-%s.mp4'\n" "$i"; done > ordered.txt
+          p=out/second-pledge-of-aqaba-episode-13.mp4
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i episode/narration.wav -map 0:v:0 -map 1:a:0 -t 89.400000 -af apad=whole_dur=89.400000 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart "$p"
+          python3 episode/qa.py "$p" qa episode/timing.json
+          cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep13-aqaba-film
+          path: out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep13-aqaba-qa
+          path: qa/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
