@@ -2,6 +2,10 @@ name: Render Episode 12 - First Pledge of Aqaba
 on:
   workflow_dispatch:
     inputs:
+      source_run:
+        description: Successful scene artifacts from the original Episode 12 render run. Set only for assembly recovery.
+        type: string
+        default: ''
       release_run:
         description: Leave blank for render only. Re-dispatch with verified completed run ID to release.
         type: string
@@ -12,9 +16,10 @@ on:
         default: ''
 permissions:
   contents: read
+  actions: read
 jobs:
   scenes:
-    if: ${{ inputs.release_run == '' }}
+    if: ${{ inputs.release_run == '' && inputs.source_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
@@ -49,6 +54,7 @@ jobs:
           retention-days: 3
   assemble:
     needs: scenes
+    if: ${{ always() && !cancelled() && inputs.release_run == '' && (needs.scenes.result == 'success' || inputs.source_run != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,11 +62,30 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: /ep12-aqaba-render-a.zip
+      - name: Verify source scene run
+        if: ${{ inputs.source_run != '' }}
+        env:
+          SOURCE_RUN: ${{ inputs.source_run }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" == 50473939885 ]]
+          gh run view "$SOURCE_RUN" --json headSha,workflowName | jq -e '.headSha=="462aaac3e4043f17109148716eb98a2eb1389d99" and .workflowName=="Render Episode 12 - First Pledge of Aqaba"' >/dev/null
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.source_run == '' }}
         with:
           pattern: ep12-aqaba-scene-*
           path: scenes
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.source_run != '' }}
+        with:
+          pattern: ep12-aqaba-scene-*
+          path: scenes
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
       - name: Assemble untimed-change master and generate QA
         run: |
           set -euo pipefail
@@ -71,7 +96,7 @@ jobs:
           unzip -q ep12-aqaba-render-a.zip -d episode
           for i in $(seq -w 1 10); do test -s "scenes/beat-$i.mp4"; printf "file 'scenes/beat-%s.mp4'\n" "$i"; done > ordered.txt
           p=out/first-pledge-of-aqaba-episode-12.mp4
-          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i episode/narration.wav -map 0:v:0 -map 1:a:0 -t 88.466667 -af apad=whole_dur=88.466667 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart -use_editlist 0 "$p"
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i episode/narration.wav -map 0:v:0 -map 1:a:0 -t 88.466667 -af apad=whole_dur=88.466667 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart "$p"
           python3 episode/qa.py "$p" qa episode/timing.json
           cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
