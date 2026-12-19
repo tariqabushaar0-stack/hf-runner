@@ -1,0 +1,81 @@
+name: Render Episode 14 - Hijra to Yathrib v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ep14-hijra-v2-render-a.zip
+            /ep14-hijra-v2-render-b.zip
+      - name: Render scene
+        env:
+          BEAT: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet 'Pillow==12.1.0' 'opencv-python-headless==4.11.0.86' 'numpy==2.2.6'
+          printf '%s  %s\n' 342b909d98c46b938aeba3b8483e72fd369f9676b4bf97e0de93a08a4fd6baa3 ep14-hijra-v2-render-a.zip 5320d845329651dd2c5e3c231d16b2996c1bd6ac76570d6bea45fb80f4d03dfd ep14-hijra-v2-render-b.zip | sha256sum -c -
+          mkdir -p episode
+          unzip -q ep14-hijra-v2-render-a.zip -d episode
+          unzip -q ep14-hijra-v2-render-b.zip -d episode
+          python3 -c 'from PIL import features; assert features.check_feature("raqm"), "Arabic layout requires RAQM"'
+          python3 episode/render.py --beat "$BEAT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep14-hijra-v2-scene-${{ matrix.scene }}
+          path: episode/segments/beat-*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  assemble:
+    needs: scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /ep14-hijra-v2-render-a.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep14-hijra-v2-scene-*
+          path: scenes
+          merge-multiple: true
+      - name: Assemble master without changing timing and generate QA
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          printf '%s  %s\n' 342b909d98c46b938aeba3b8483e72fd369f9676b4bf97e0de93a08a4fd6baa3 ep14-hijra-v2-render-a.zip | sha256sum -c -
+          test "$(find scenes -type f -name 'beat-*.mp4' | wc -l)" -eq 14
+          mkdir -p episode out qa
+          unzip -q ep14-hijra-v2-render-a.zip -d episode
+          for i in $(seq -w 1 14); do test -s "scenes/beat-$i.mp4"; printf "file 'scenes/beat-%s.mp4'\n" "$i"; done > ordered.txt
+          p=out/hijra-to-yathrib-episode-14-v2.mp4
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i episode/narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1,setts=pts=N*3000:dts=N*3000:duration=3000' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart "$p"
+          python3 episode/qa.py "$p" qa episode/timing.json
+          cat out/master.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep14-hijra-v2-film
+          path: out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep14-hijra-v2-qa
+          path: qa/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
