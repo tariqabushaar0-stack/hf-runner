@@ -1,0 +1,114 @@
+name: Render Episode 17 - Brotherhood in Medina
+on:
+  workflow_dispatch:
+concurrency:
+  group: maather-episode-17
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: ['01','02','03','04','05','06','07','08','09','10','11','12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /maather-ep17-brotherhood-project.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render one HyperFrames scene
+        env:
+          SCENE: ${{ matrix.scene }}
+        run: |
+          set -euo pipefail
+          mkdir -p bundle chunks
+          unzip -q maather-ep17-brotherhood-project.zip -d bundle
+          mkdir -p "bundle/scenes/$SCENE/assets"
+          cp bundle/assets/Amiri-Bold.ttf bundle/assets/gsap.min.js "bundle/assets/$SCENE.webp" "bundle/scenes/$SCENE/assets/"
+          cd "bundle/scenes/$SCENE"
+          npx --yes hyperframes@0.10.56 render --fps 30 --quality high --workers 2 -o "../../../chunks/scene-$SCENE.mp4"
+          test -s "../../../chunks/scene-$SCENE.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep17-scene-${{ matrix.scene }}
+          path: chunks/scene-*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  assemble:
+    needs: scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /maather-ep17-brotherhood-project.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep17-scene-*
+          path: chunks
+          merge-multiple: true
+      - name: Assemble and verify master
+        run: |
+          set -euo pipefail
+          mkdir -p out qa
+          unzip -q maather-ep17-brotherhood-project.zip narration.wav timing.json
+          for s in $(seq -w 1 12); do
+            test -s "chunks/scene-$s.mp4"
+            printf "file '%s/chunks/scene-%s.mp4'\n" "$PWD" "$s"
+          done > ordered.txt
+          master=out/brotherhood-in-medina-episode-17.mp4
+          ffmpeg -hide_banner -v error -y -f concat -safe 0 -i ordered.txt -i narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -aspect 9:16 -bsf:v 'h264_metadata=sample_aspect_ratio=1/1' -video_track_timescale 90000 -c:a aac -ar 48000 -ac 2 -b:a 192k -movflags +faststart "$master"
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          p = next(pathlib.Path('out').glob('*.mp4'))
+          meta = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
+          streams = meta['streams']
+          v = next(x for x in streams if x['codec_type']=='video')
+          a = next(x for x in streams if x['codec_type']=='audio')
+          assert v['codec_name']=='h264' and (v['width'],v['height'])==(1080,1920)
+          assert v['r_frame_rate']=='30/1' and v['display_aspect_ratio']=='9:16'
+          assert abs(float(v['duration'])-102.84)<0.10, v['duration']
+          assert abs(int(v['nb_frames'])-3086)<=2, v['nb_frames']
+          assert abs(float(a['duration'])-102.84)<0.07, a['duration']
+          print(p, meta['format']['duration'], meta['format']['size'])
+          pathlib.Path('qa/probe.json').write_text(json.dumps(meta,indent=2))
+          for i, s in enumerate(json.load(open('timing.json'))['scenes'],1):
+              t = (s['start']+s['end'])/60
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(p),'-frames:v','1','-vf','scale=432:768',f'qa/scene-{i:02}.jpg'],check=True)
+          PY
+          ffmpeg -v error -xerror -i "$master" -f null -
+          sha256sum "$master" > qa/master.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-17-master
+          path: out/*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-17-qa
+          path: qa/*
+          if-no-files-found: error
+          retention-days: 7
+      - name: Stage verified master as a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=ep17-brotherhood-in-medina
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Release already exists; do not overwrite it.' >&2
+            exit 1
+          fi
+          gh release create "$tag" out/brotherhood-in-medina-episode-17.mp4 --draft --target "$GITHUB_SHA" --title 'Episode 17: Brotherhood in Medina' --notes 'Maather Episode 17. Full-quality vertical video, 1080 × 1920.'
